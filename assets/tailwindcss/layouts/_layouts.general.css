@@ -14792,11 +14792,17 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
    pills scroll inside the card instead of pushing the page wider than the screen */
 .c-home-dash .c-home-dash__card--explore { display: flex; min-width: 0; margin: 0; container-type: inline-size; }
 .c-home-dash__card--explore .c-places-explore__card { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 1.6rem 1.75rem 1.4rem; }
-.c-home-dash__card--explore .c-places-explore__head { display: block; }
-.c-home-dash__card--explore .c-places-explore__title { font-family: var(--font-signika, "Signika", sans-serif); font-size: 1.3rem; }
-.c-home-dash__card--explore .c-places-explore__subtitle { margin-top: 0.25rem; font-size: 0.875rem; }
-.c-home-dash__card--explore .c-places-explore__search { width: 100%; margin-top: 1rem; padding: 0 0.9rem; }
-.c-home-dash__card--explore .c-places-explore__search input { height: 2.4rem; font-size: 0.9375rem; }
+.c-home-dash__card--explore .c-places-explore__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title search" "subtitle subtitle"; align-items: center; gap: 0 1rem; }
+.c-home-dash__card--explore .c-places-explore__head > div { display: contents; }
+.c-home-dash__card--explore .c-places-explore__title { grid-area: title; font-family: var(--font-signika, "Signika", sans-serif); font-size: 1.3rem; }
+.c-home-dash__card--explore .c-places-explore__subtitle { grid-area: subtitle; margin-top: 0.25rem; font-size: 0.875rem; }
+/* The search: a small field at the top right, wider once in use */
+.c-home-dash__card--explore .c-places-explore__search { grid-area: search; width: 10.5rem; gap: 0.45rem; padding: 0 0.75rem; border-color: #eef2f6; background: transparent; transition: width 0.2s ease; }
+.c-home-dash__card--explore .c-places-explore__search:hover { border-color: #e2e8f0; }
+.c-home-dash__card--explore .c-places-explore__search:focus-within { width: 13rem; }
+.c-home-dash__card--explore .c-places-explore__search i,
+.c-home-dash__card--explore .c-places-explore__search svg { font-size: 0.8rem; }
+.c-home-dash__card--explore .c-places-explore__search input { height: 2.1rem; font-size: 0.875rem; }
 .c-home-dash__card--explore .c-places-explore__tabs { margin: 1rem 0 0.75rem; }
 .c-home-dash__card--explore .c-places-explore__tab { padding: 0.35rem 0.8rem; font-size: 0.875rem; }
 .c-home-dash__card--explore .c-places-explore__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -14811,9 +14817,13 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .c-home-dash__card--explore .c-places-country svg.c-places-country__go { display: none; }
 .c-home-dash__card--explore .c-places-explore__foot { margin-top: auto; padding-top: 1rem; }
 .c-home-dash__card--explore .c-places-explore__summary { display: none; }
+/* Too narrow for both on one line (phones): the search under the subtitle, full width */
+@container (max-width: 340px) {
+  .c-home-dash__card--explore .c-places-explore__head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "subtitle" "search"; }
+  .c-home-dash__card--explore .c-places-explore__search,
+  .c-home-dash__card--explore .c-places-explore__search:focus-within { width: 100%; margin-top: 0.75rem; }
+}
 @container (min-width: 600px) {
-  .c-home-dash__card--explore .c-places-explore__head { display: flex; align-items: center; }
-  .c-home-dash__card--explore .c-places-explore__search { flex: 0 1 16rem; width: auto; margin-top: 0; }
   .c-home-dash__card--explore .c-places-explore__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.5rem; }
   .c-home-dash__card--explore .c-places-explore__item:last-child .c-places-country { border-bottom: 1px solid #f1f5f9; }
   .c-home-dash__card--explore .c-places-explore__summary { display: inline; font-size: 0.875rem; }

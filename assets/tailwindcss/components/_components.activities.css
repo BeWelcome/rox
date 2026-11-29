@@ -165,6 +165,11 @@
 .p-activities .auto-search-wrapper input.p-activities-input:focus { border-color: #ea7a2e; background-color: #fff; box-shadow: 0 0 0 3px rgba(234, 122, 46, 0.12); }
 .p-activities .p-activities-input::placeholder { color: #94a3b8; }
 .p-activities textarea.p-activities-input { min-height: 9rem; resize: vertical; }
+/* The description editor: the text starts at the top like in the other fields (CKEditor puts its padding
+   plus a paragraph margin above the first line) */
+.p-activities-form .ck.ck-editor__main > .ck-editor__editable { padding: 0.7rem 0.9rem; color: #0f172a; font-size: 0.9375rem; }
+.p-activities-form .ck.ck-editor__main > .ck-editor__editable > :first-child { margin-top: 0; }
+.p-activities-form .ck.ck-editor__main > .ck-editor__editable > :last-child { margin-bottom: 0; }
 .p-activities-field--icon { position: relative; }
 .p-activities-field--icon > i, .p-activities-field--icon > svg { position: absolute; top: 50%; left: 0.9rem; z-index: 1; color: #ea7a2e; transform: translateY(-50%); pointer-events: none; }
 .p-activities .p-activities-field--icon .auto-search-wrapper input.p-activities-input { padding-left: 2.4rem; }

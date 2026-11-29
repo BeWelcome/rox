@@ -180,6 +180,27 @@ class ActivityControllerTest extends WebTestCase
         self::assertStringContainsString(self::TITLE, $crawler->filter('.p-activities__list')->text(''));
     }
 
+    public function testSearchLeavesOutCancelledAndPastActivities(): void
+    {
+        $this->client->loginUser($this->member('member-2'));
+        $crawler = $this->client->request('GET', '/activities/search/controller%20test%20picnic');
+        self::assertStringContainsString(self::TITLE, $crawler->filter('.p-activities__body')->text(''));
+
+        $this->activity()->setStatus(Activity::STATUS_CANCELLED);
+        $this->getEntityManager()->flush();
+        $crawler = $this->client->request('GET', '/activities/search/controller%20test%20picnic');
+        self::assertStringNotContainsString(self::TITLE, $crawler->filter('.p-activities__body')->text(''));
+
+        $this->activity()
+            ->setStatus(Activity::STATUS_ACTIVE)
+            ->setStarts(new DateTime('-2 days 12:00'))
+            ->setEnds(new DateTime('-2 days 15:00'))
+        ;
+        $this->getEntityManager()->flush();
+        $crawler = $this->client->request('GET', '/activities/search/controller%20test%20picnic');
+        self::assertStringNotContainsString(self::TITLE, $crawler->filter('.p-activities__body')->text(''));
+    }
+
     public function testChangingTheRadiusIsSaved(): void
     {
         $member = $this->member('member-3');

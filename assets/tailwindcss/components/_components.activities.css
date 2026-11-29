@@ -16,7 +16,10 @@
 
 /* The white bar: the search, the list shown (a dropdown) and, on near me, the distance; like the groups search */
 .p-activities-bar { display: flex; align-items: center; gap: 0.25rem; min-width: 0; width: 100%; height: 3.25rem; padding: 0 0.4rem 0 1.15rem; border: 1px solid #e4e4e7; border-radius: 999px; background: #fff; }
-.p-activities-bar__search { flex: 1 1 auto; min-width: 6rem; margin: 0; }
+.p-activities-bar__search { display: flex; flex: 1 1 auto; align-items: center; gap: 0.5rem; min-width: 6rem; margin: 0; }
+.p-activities-bar__search .p-activities-bar__field { flex: 1 1 auto; }
+.p-activities-bar__go { flex: none; height: 2.2rem; padding: 0 1rem; border: 0; border-radius: 999px; background: #ea7a2e; color: #fff; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+.p-activities-bar__go:hover { background: #d9691f; }
 .p-activities-bar__field { display: flex; align-items: center; gap: 0.7rem; min-width: 0; margin: 0; }
 .p-activities-bar__field > i, .p-activities-bar__field > svg { flex: none; color: #94a3b8; font-size: 0.9rem; }
 .p-activities-bar__field input { width: 100%; min-width: 0; height: 2.5rem; padding: 0; border: 0; background: transparent; color: #0f172a; font-size: 1rem; }

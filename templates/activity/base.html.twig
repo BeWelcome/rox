@@ -61,6 +61,7 @@
                   <span class="visually-hidden">{{ 'activities.search.placeholder'|trans }}</span>
                   <input type="search" name="q" value="{{ keyword|default('') }}" maxlength="100" enterkeyhint="search" placeholder="{{ 'activities.search.placeholder'|trans }}">
                 </label>
+                <button type="submit" class="p-activities-bar__go">{{ 'search'|trans }}</button>
               </form>
               <div class="dropdown p-activities-bar__view">
                 <button type="button" class="p-activities-bar__filter" data-bs-toggle="dropdown" aria-expanded="false">

@@ -215,7 +215,7 @@ class ActivityRepository extends EntityRepository
 
     /**
      * Activities whose title, address or description, or whose place or country name contains the keyword,
-     * the latest end first.
+     * that have not ended yet and are not cancelled, soonest first (past or cancelled ones are of no use there).
      */
     public function search(string $keyword, int $page, int $items): Pagerfanta
     {
@@ -224,9 +224,13 @@ class ActivityRepository extends EntityRepository
             ->leftJoin('l.country', 'c')
             ->where('a.title LIKE :keyword OR a.address LIKE :keyword OR a.description LIKE :keyword'
                 . ' OR l.name LIKE :keyword OR c.name LIKE :keyword')
+            ->andWhere('a.ends >= :now OR a.starts >= :now')
+            ->andWhere('a.status = :active')
             ->setParameter('keyword', '%' . addcslashes($keyword, '%_\\') . '%')
-            ->orderBy('a.ends', 'DESC')
-            ->addOrderBy('a.id', 'DESC')
+            ->setParameter('now', new DateTime())
+            ->setParameter('active', Activity::STATUS_ACTIVE)
+            ->orderBy('a.starts', 'ASC')
+            ->addOrderBy('a.id', 'ASC')
         ;
 
         return $this->paginate($qb, $page, $items);

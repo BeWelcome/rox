@@ -14,40 +14,17 @@
   {%- endif -%}
 {% endblock %}
 
-{#
-  The controls in the white bar of the head (activity/base.html.twig): near me, the place (it leads to setting
-  one's location) and the distance; search, the words.
-#}
-{% block head_bar %}
+{# Near me: the distance, in the white bar of the head (activity/base.html.twig) #}
+{% block head_bar_extra %}
   {% if tab == 'activitiesnearme' %}
     {% form_theme radiusForm 'activity/_form_theme.html.twig' %}
-    {{ form_start(radiusForm, { attr: { class: 'p-activities-bar' } }) }}
-      <a class="p-activities-bar__place" href="{{ path('profile_set_location_redirect') }}">
-        <i class="fas fa-location-dot" aria-hidden="true"></i>
-        <span>{{ place ?: 'activities.place.set'|trans }}</span>
-      </a>
-      <label class="p-activities-bar__radius">
-        <i class="fas fa-bullseye" aria-hidden="true"></i>
-        <span class="visually-hidden">{{ 'activitiesradiusselectlabel'|trans }}</span>
-        {{ form_widget(radiusForm.radius, { attr: { class: 'p-activities-bar__select', onchange: 'this.form.requestSubmit()' } }) }}
-        <i class="fas fa-chevron-down p-activities-bar__caret" aria-hidden="true"></i>
-      </label>
+    {{ form_start(radiusForm, { attr: { class: 'p-activities-bar__radius' } }) }}
+      <i class="fas fa-bullseye" aria-hidden="true"></i>
+      <span class="visually-hidden">{{ 'activitiesradiusselectlabel'|trans }}</span>
+      {{ form_widget(radiusForm.radius, { attr: { class: 'p-activities-bar__select', onchange: 'this.form.requestSubmit()' } }) }}
+      <i class="fas fa-chevron-down p-activities-bar__caret" aria-hidden="true"></i>
       <noscript><button class="p-activities-btn" type="submit">{{ 'activity.update'|trans }}</button></noscript>
     {{ form_end(radiusForm) }}
-  {% elseif tab == 'search' %}
-    {% form_theme searchForm 'activity/_form_theme.html.twig' %}
-    {{ form_start(searchForm, { attr: { class: 'p-activities-bar p-activities-bar--search', role: 'search' } }) }}
-      <label class="p-activities-bar__field">
-        <i class="fas fa-search" aria-hidden="true"></i>
-        {{ form_widget(searchForm.keyword, { attr: {
-          class: 'p-activities-bar__input',
-          placeholder: 'activities.search.placeholder'|trans,
-          'aria-label': 'activities.search.placeholder'|trans,
-        } }) }}
-      </label>
-      <button class="p-activities-bar__go" type="submit" aria-label="{{ 'activitiessearchbutton'|trans }}"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-    {{ form_end(searchForm) }}
-    {{ form_errors(searchForm.keyword) }}
   {% endif %}
 {% endblock %}
 
@@ -64,8 +41,8 @@
 {% block content %}
   {% set member = app.user %}
   <section class="p-activities__body">
-    {# In the home page's side panel the page head is hidden: the controls come here #}
-    {% if app.request.query.getBoolean('embed') %}{{ block('head_bar') }}{% endif %}
+    {# In the home page's side panel the page head is hidden: the distance comes here #}
+    {% if app.request.query.getBoolean('embed') and tab == 'activitiesnearme' %}<div class="p-activities-bar p-activities-bar--embed">{{ block('head_bar_extra') }}</div>{% endif %}
 
     {% if activities is not null and activities.nbResults > 0 %}
       <p class="p-activities__count"><i class="far fa-calendar-check" aria-hidden="true"></i> {{ 'activities.count'|trans({ count: activities.nbResults }) }}</p>

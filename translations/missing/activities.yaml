@@ -27,15 +27,9 @@ activities.upcoming:
 activities.tab.near.me:
   - 'Near me'
   - 'Tab on the activities pages: upcoming activities around the member''s place'
-activities.near.place:
-  - 'Around {place}'
-  - 'Activities near me: the member''s place the list is about. {place} is the place name'
 activities.title.near:
   - 'Activities around {place}'
   - 'Activities near me: title of the page. {place} is the name of the member''s place'
-activities.place.set:
-  - 'Set your place'
-  - 'Activities near me: in the bar of the page head, when the member has no place yet (it leads to setting it)'
 activities.radius.0:
   - 'Only in this place'
   - 'Activities near me: distance choice, only activities in the member''s place itself'
@@ -161,10 +155,6 @@ activity.description.empty:
 activity.description.too.long:
   - 'The description is too long.'
   - 'Activity form: the description is longer than the database allows'
-  - validators
-activity.keyword.empty:
-  - 'Please enter what you are looking for.'
-  - 'Activity search: the search field is empty'
   - validators
 activities.when.date:
   - 'Date'

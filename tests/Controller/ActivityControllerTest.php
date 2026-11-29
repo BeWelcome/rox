@@ -75,7 +75,9 @@ class ActivityControllerTest extends WebTestCase
         $crawler = $this->client->request('GET', $url);
 
         $this->assertResponseIsSuccessful();
-        self::assertCount(1, $crawler->filter('.p-activities__tabs'));
+        // The head's bar: the search and the dropdown of the lists
+        self::assertCount(1, $crawler->filter('.p-activities__head form.p-activities-bar__search'));
+        self::assertCount(1, $crawler->filter('.p-activities__head .p-activities-menu'));
         self::assertSame($listsTheActivity, str_contains($crawler->filter('.p-activities__body, .p-activities-panel')->text(''), self::TITLE));
     }
 
@@ -167,9 +169,10 @@ class ActivityControllerTest extends WebTestCase
     public function testSearchFormRedirectsToTheResults(): void
     {
         $this->client->loginUser($this->member('member-2'));
-        $crawler = $this->client->request('GET', '/activities/search');
+        // The search is in the head of every list
+        $crawler = $this->client->request('GET', '/activities/upcoming');
 
-        $form = $crawler->filter('form.p-activities-search')->form(['search[keyword]' => 'Berlin']);
+        $form = $crawler->filter('form.p-activities-bar__search')->form(['q' => ' Berlin ']);
         $this->client->submit($form);
 
         $this->assertResponseRedirects('/activities/search/Berlin');
@@ -183,7 +186,7 @@ class ActivityControllerTest extends WebTestCase
         $this->client->loginUser($member);
         $crawler = $this->client->request('GET', '/activities/nearme');
 
-        $form = $crawler->filter('form.p-activities-inline-form')->form(['activities[radius]' => '0']);
+        $form = $crawler->filter('form.p-activities-bar__radius')->form(['activities[radius]' => '0']);
         $this->client->submit($form);
 
         $this->assertResponseRedirects('/activities/nearme');

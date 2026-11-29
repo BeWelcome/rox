@@ -14833,7 +14833,8 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .c-home-dash__card--explore .c-places-explore__search:focus-within { width: 100%; margin-top: 0.75rem; }
 }
 @container (min-width: 600px) {
-  .c-home-dash__card--explore .c-places-explore__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.5rem; }
+  /* As many columns as fit with room for a whole country name (four on a wide screen, three on a smaller one) */
+  .c-home-dash__card--explore .c-places-explore__grid { grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); column-gap: 1.5rem; }
   .c-home-dash__card--explore .c-places-explore__item:last-child .c-places-country { border-bottom: 1px solid #f1f5f9; }
   .c-home-dash__card--explore .c-places-explore__summary { display: inline; font-size: 0.875rem; }
 }

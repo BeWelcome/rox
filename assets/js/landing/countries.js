@@ -2,10 +2,15 @@
 // continent tabs, pages of countries, and a field to find a country on any continent.
 
 // In the home dashboard the block is one card of the grid: next to another card (narrow) it shows 6 countries
-// in one column, alone on its row (wide) 8 in four columns.
+// in one column, alone on its row (wide) two rows of as many columns as fit (three or four).
 function pageSize(root) {
     if (window.matchMedia('(min-width: 992px)').matches) {
-        return root.offsetWidth < 600 ? 6 : 8;
+        if (root.offsetWidth < 600) {
+            return 6;
+        }
+        const grid = root.querySelector('.js-places-grid');
+        const columns = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length : 4;
+        return 2 * Math.max(columns, 1);
     }
     return window.matchMedia('(min-width: 640px)').matches ? 6 : 5;
 }

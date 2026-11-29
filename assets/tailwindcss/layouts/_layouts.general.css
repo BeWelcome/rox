@@ -5548,6 +5548,7 @@ main:has(.p-hero) {
 
 /* position: relative keeps what is absolutely placed in the rows (the hidden "You:", the request icons) inside
    the scrolled list: without it they were placed against the page, which then scrolled the whole list's height */
+.c-inbox-list__bar { flex-shrink: 0; }
 .c-inbox-list__items { position: relative; flex: 1; min-height: 0; overflow-y: auto; }
 .c-inbox-list__empty { margin: 0; padding: 2rem 1rem; color: #64748b; text-align: center; font-size: 0.875rem; }
 .c-inbox-list__pages { padding: 0.25rem 0.75rem; border-top: 1px solid #f1f5f9; }
@@ -14430,6 +14431,8 @@ a.c-home-trip__name:hover { color: #c2410c; }
   .c-inbox__pane .c-inbox-head__menu summary,
   .c-inbox__pane .c-inbox-head__menu summary:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
   .c-inbox__pane .c-inbox-head .c-inbox-avatar--l { box-shadow: 0 0 0 2px #fff; }
+  /* The orange bar, the search and All / Requests / Invitations stay at the top while the list scrolls */
+  .c-inbox--list .c-inbox-list__bar { position: sticky; top: 0; z-index: 20; background: #fff; box-shadow: 0 6px 12px -10px rgba(15, 23, 42, 0.25); }
 }
 
 /* Change password (profile/change.password.html.twig): a line on what happens, then the current

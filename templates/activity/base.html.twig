@@ -37,16 +37,24 @@
     </header>
     {% endblock embed_head %}
     {% else %}
+    {#
+      The head like the groups pages: the title, a white bar for the page's own controls (near me: the place and the
+      distance; search: the words) and Create; under it the tabs as pills. Phones: a round + for Create, the bar on
+      its own line, the tabs scrolling sideways.
+    #}
+    {% set _head_bar %}{% block head_bar %}{% endblock %}{% endset %}
     <header class="p-activities__head">
-      <div class="p-activities__top">
+      <div class="p-activities__top{{ _head_bar|trim ? ' has-bar' }}">
         <a class="p-activities__back" href="{{ path('landingpage') }}">
           <i class="fas fa-chevron-left" aria-hidden="true"></i>
           <span class="visually-hidden">{{ 'back'|trans }}</span>
         </a>
         <h1 class="p-activities__title">{% block page_title %}{{ block('title')|trim|raw }}{% endblock %}</h1>
+        {% if _head_bar|trim %}<div class="p-activities__bar">{{ _head_bar }}</div>{% endif %}
         {% if submenu.active != 'createactivities' %}
-          <a class="p-activities-btn p-activities-btn--primary" href="{{ submenu.items.createactivities.url }}">
-            <i class="fa fa-plus" aria-hidden="true"></i> {{ submenu.items.createactivities.key|trans }}
+          <a class="p-activities__create" href="{{ submenu.items.createactivities.url }}" aria-label="{{ submenu.items.createactivities.key|trans }}">
+            <i class="fa fa-plus" aria-hidden="true"></i>
+            <span class="p-activities__create-long">{{ submenu.items.createactivities.key|trans }}</span>
           </a>
         {% endif %}
       </div>

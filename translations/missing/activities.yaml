@@ -30,6 +30,12 @@ activities.tab.near.me:
 activities.near.place:
   - 'Around {place}'
   - 'Activities near me: the member''s place the list is about. {place} is the place name'
+activities.title.near:
+  - 'Activities around {place}'
+  - 'Activities near me: title of the page. {place} is the name of the member''s place'
+activities.place.set:
+  - 'Set your place'
+  - 'Activities near me: in the bar of the page head, when the member has no place yet (it leads to setting it)'
 activities.radius.0:
   - 'Only in this place'
   - 'Activities near me: distance choice, only activities in the member''s place itself'

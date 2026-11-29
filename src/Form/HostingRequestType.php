@@ -192,7 +192,7 @@ class HostingRequestType extends AbstractType
             'mapped' => false,
         ];
 
-        // a whole number the member enters: the field starts empty, there is no default
+        // a whole number the member enters; a new request starts at 1, the guest alone (the most common case)
         $numberOfTravellersType = IntegerType::class;
         if (null !== $data) {
             if ($options['reply_host']) {
@@ -203,6 +203,7 @@ class HostingRequestType extends AbstractType
                 }
             }
         } else {
+            $numberOfTravellersOptions['data'] = 1;
             $durationOptions['invalid_message'] = 'request.error.duration';
             $durationOptions['constraints'] = [
                 new NotBlank(message: 'request.error.duration'),

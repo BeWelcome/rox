@@ -63,6 +63,9 @@ async function loadList(url, history, onSwap) {
         // The field stays as it is (focus, what was typed meanwhile); what's around it comes from the new list
         const oldSearch = list.querySelector('.c-inbox-search');
         const field = oldSearch && oldSearch.querySelector('.c-inbox-search__field');
+        // Moving the field out of the page takes its focus away: what is typed next would be lost
+        const hadFocus = field && document.activeElement === field;
+        const caret = hadFocus ? [field.selectionStart, field.selectionEnd] : null;
         const fresh = document.importNode(newList, true);
         const newSearch = fresh.querySelector('.c-inbox-search');
         const newField = newSearch && newSearch.querySelector('.c-inbox-search__field');
@@ -81,6 +84,12 @@ async function loadList(url, history, onSwap) {
             newSearch.replaceWith(oldSearch);
         }
         list.replaceChildren(...Array.from(fresh.childNodes));
+        if (hadFocus && field.isConnected) {
+            field.focus({ preventScroll: true });
+            if (caret[0] !== null) {
+                field.setSelectionRange(caret[0], caret[1]);
+            }
+        }
         if (history === 'push') {
             window.history.pushState({ inbox: true }, '', response.url);
         } else if (history === 'replace') {

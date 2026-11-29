@@ -55,3 +55,6 @@ search.start.options:
 search.loading:
     - 'Searching…'
     - Shown over the search results while new results load
+search.order.recommended:
+    - 'Recommended'
+    - "Sort order of the search results, the default: hosts first, then fuller and more recently active profiles, mixed differently for each member every week"

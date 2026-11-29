@@ -2,11 +2,17 @@
 
 namespace App\Tests\Controller;
 
+use App\Entity\Member;
+use App\Entity\Preference;
+use App\Form\CustomDataClass\SearchFormRequest;
 use App\Repository\MemberRepository;
 use DateTimeImmutable;
+use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\DomCrawler\Crawler;
 
 #[Group('integration')]
 class SearchControllerTest extends WebTestCase
@@ -259,5 +265,190 @@ class SearchControllerTest extends WebTestCase
         );
         self::assertSame($found['name'], $crawler->filter('form.p-search input#search_location')->attr('value'));
         self::assertGreaterThan(0, $crawler->filter('main a[href*="/members/' . $found['other'] . '"]')->count(), 'the other member of the place is found');
+    }
+
+    public function testASearchListsTheMembersInTheRecommendedOrder(): void
+    {
+        $client = static::createClient();
+        $crawler = $this->searchAPlace($client);
+
+        self::assertSame((string) MemberRepository::ORDER_RECOMMENDED, $crawler->filter('select#search_order option[selected]')->attr('value'));
+        self::assertSame((string) MemberRepository::ORDER_RECOMMENDED, $crawler->filter('select#search_order option')->first()->attr('value'), 'Recommended is the first choice');
+        self::assertCount(0, $crawler->filter('.js-search-direction-toggle'), 'the recommended order has no direction');
+        self::assertCount(1, $crawler->filter('input.js-search-direction'));
+        self::assertCount(0, $crawler->filter('select#search_direction'));
+    }
+
+    public function testAnotherOrderCanBeTurnedAround(): void
+    {
+        $client = static::createClient();
+        $crawler = $this->searchAPlace($client, ['search[order]' => (string) MemberRepository::ORDER_DISTANCE]);
+
+        self::assertSame((string) MemberRepository::ORDER_DISTANCE, $crawler->filter('select#search_order option[selected]')->attr('value'));
+        self::assertCount(1, $crawler->filter('.js-search-direction-toggle'));
+    }
+
+    /**
+     * Search options saved before the recommended order came have the accommodation order, which was the default:
+     * those searchers get the recommended order too. Another saved order stays.
+     */
+    public function testASavedAccommodationOrderGivesTheRecommendedOrder(): void
+    {
+        $client = static::createClient();
+        $hosts = $this->twoHostsTheOrdersRankApart();
+        $this->saveSearchOptionsWithOrder(MemberRepository::ORDER_ACCOMMODATION);
+
+        $crawler = $this->searchAPlace($client, [], $hosts['place']);
+
+        self::assertSame((string) MemberRepository::ORDER_RECOMMENDED, $crawler->filter('select#search_order option[selected]')->attr('value'));
+        self::assertSame([$hosts['recent'], $hosts['keen']], $this->found($crawler, $hosts));
+    }
+
+    public function testAnotherSavedOrderStays(): void
+    {
+        $client = static::createClient();
+        $this->saveSearchOptionsWithOrder(MemberRepository::ORDER_DISTANCE);
+
+        $crawler = $this->searchAPlace($client);
+
+        self::assertSame((string) MemberRepository::ORDER_DISTANCE, $crawler->filter('select#search_order option[selected]')->attr('value'));
+    }
+
+    public function testTheAccommodationOrderCanStillBePicked(): void
+    {
+        $client = static::createClient();
+        $hosts = $this->twoHostsTheOrdersRankApart();
+        $this->saveSearchOptionsWithOrder(MemberRepository::ORDER_ACCOMMODATION);
+
+        $crawler = $this->searchAPlace($client, ['search[order]' => (string) MemberRepository::ORDER_ACCOMMODATION], $hosts['place']);
+
+        self::assertSame((string) MemberRepository::ORDER_ACCOMMODATION, $crawler->filter('select#search_order option[selected]')->attr('value'));
+        self::assertSame([$hosts['keen'], $hosts['recent']], $this->found($crawler, $hosts));
+    }
+
+    /**
+     * Member-2 searches a place (by default that of another active member), as on the search page.
+     *
+     * @param array<string, string>                                                                          $values
+     * @param array{username: string, geoname_id: int, name: string, latitude: float, longitude: float}|null $place
+     */
+    private function searchAPlace(KernelBrowser $client, array $values = [], ?array $place = null): Crawler
+    {
+        $found = $place ?? $this->aPlaceWithAMember();
+        $client->loginUser(static::getContainer()->get(MemberRepository::class)->loadUserByIdentifier('member-2'));
+        $crawler = $client->request('GET', '/search/locations');
+        $form = $crawler->filter('.p-search__bar .js-search-find')->form([
+            'search[location]' => $found['name'],
+            'search[location_fullname]' => $found['name'],
+            'search[location_name]' => $found['name'],
+            'search[location_geoname_id]' => (string) $found['geoname_id'],
+            'search[location_latitude]' => (string) $found['latitude'],
+            'search[location_longitude]' => (string) $found['longitude'],
+            'search[distance]' => '20',
+            'search[last_active]' => '2400',
+        ]);
+        $form->setValues($values);
+        $crawler = $client->submit($form);
+        $this->assertResponseIsSuccessful();
+
+        return $crawler;
+    }
+
+    /**
+     * Member-2 has saved search options with the given order: the search page's form starts from them.
+     */
+    private function saveSearchOptionsWithOrder(int $order): void
+    {
+        $entityManager = static::getContainer()->get(EntityManagerInterface::class);
+        $member = $entityManager->getRepository(Member::class)->findOneBy(['username' => 'member-2']);
+        $saved = new SearchFormRequest();
+        $saved->order = $order;
+        $preference = $member->getMemberPreference(
+            $entityManager->getRepository(Preference::class)->findOneBy(['codename' => Preference::SEARCH_OPTIONS])
+        );
+        $preference->setValue(serialize($saved));
+        $entityManager->persist($preference);
+        $entityManager->flush();
+    }
+
+    /**
+     * Two hosts in one place with full profiles, so they lead the results. The keen one has the higher hosting
+     * interest but last visited 100 days ago; the recent one has a lower interest in the same band and visited
+     * yesterday. The accommodation order puts the keen one first, the recommended order the recent one.
+     *
+     * @return array{place: array{username: string, geoname_id: int, name: string, latitude: float, longitude: float}, keen: string, recent: string}
+     */
+    private function twoHostsTheOrdersRankApart(): array
+    {
+        $connection = static::getContainer()->get('doctrine.dbal.default_connection');
+        $pair = $connection->fetchAssociative(<<<'SQL'
+                SELECT m.id AS keen_id, m.Username AS keen, o.id AS recent_id, o.Username AS recent,
+                    l.geoname_id, l.name, ST_Y(l.coordinates) AS latitude, ST_X(l.coordinates) AS longitude
+                FROM member m
+                JOIN address a ON a.member_id = m.id AND a.active = 1
+                JOIN location l ON l.geoname_id = a.location
+                JOIN address oa ON oa.location = a.location AND oa.active = 1 AND oa.member_id > m.id
+                JOIN member o ON o.id = oa.member_id AND o.Status = 'Active' AND o.Username <> 'member-2'
+                WHERE m.Status = 'Active' AND m.Username <> 'member-2'
+                ORDER BY m.id LIMIT 1
+            SQL);
+        self::assertNotFalse($pair, 'the test fixtures contain two active members in one place');
+        foreach ([[$pair['keen_id'], 10, '100 DAY'], [$pair['recent_id'], 8, '1 DAY']] as [$id, $interest, $ago]) {
+            $connection->executeStatement(
+                "UPDATE member SET Accommodation = 'yes', MaxGuests = 2, HostingInterest = ?, LastActive = NOW() - INTERVAL {$ago} WHERE id = ?",
+                [$interest, $id],
+            );
+            $connection->executeStatement("INSERT INTO member_photo (member_id, FilePath, created) VALUES (?, 'photo.jpg', NOW())", [$id]);
+            $connection->executeStatement("INSERT INTO member_translation (object_id, locale, field, content) VALUES (?, 'en', 'aboutMe', 'Hello') ON DUPLICATE KEY UPDATE content = 'Hello'", [$id]);
+        }
+
+        return [
+            'place' => [
+                'username' => $pair['keen'],
+                'geoname_id' => (int) $pair['geoname_id'],
+                'name' => $pair['name'],
+                'latitude' => (float) $pair['latitude'],
+                'longitude' => (float) $pair['longitude'],
+            ],
+            'keen' => $pair['keen'],
+            'recent' => $pair['recent'],
+        ];
+    }
+
+    /**
+     * The two hosts in the order the results list them.
+     *
+     * @param array{keen: string, recent: string} $hosts
+     *
+     * @return list<string>
+     */
+    private function found(Crawler $crawler, array $hosts): array
+    {
+        $linked = $crawler->filter('main a[href]')->each(
+            static fn (Crawler $link): string => basename((string) parse_url((string) $link->attr('href'), \PHP_URL_PATH))
+        );
+
+        return array_values(array_unique(array_values(array_filter(
+            $linked,
+            static fn (string $username): bool => \in_array($username, [$hosts['keen'], $hosts['recent']], true)
+        ))));
+    }
+
+    /**
+     * @return array{username: string, geoname_id: int, name: string, latitude: float, longitude: float}
+     */
+    private function aPlaceWithAMember(): array
+    {
+        $found = static::getContainer()->get('doctrine.dbal.default_connection')->fetchAssociative(<<<'SQL'
+                SELECT m.Username AS username, l.geoname_id, l.name, ST_Y(l.coordinates) AS latitude, ST_X(l.coordinates) AS longitude
+                FROM member m
+                JOIN address a ON a.member_id = m.id AND a.active = 1
+                JOIN location l ON l.geoname_id = a.location
+                WHERE m.Status = 'Active' AND m.Username <> 'member-2'
+                ORDER BY m.id LIMIT 1
+            SQL);
+        self::assertNotFalse($found, 'the test fixtures contain an active member with an address');
+
+        return $found;
     }
 }

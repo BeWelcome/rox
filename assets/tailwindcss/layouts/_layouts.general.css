@@ -5546,7 +5546,9 @@ main:has(.p-hero) {
 .c-inbox-filters__pill.is-active { border-color: #fdba74; background: #fff7ed; color: #c2410c; }
 .c-inbox-filters__pill.is-active .c-inbox-filters__dot { background: #f37000; }
 
-.c-inbox-list__items { flex: 1; min-height: 0; overflow-y: auto; }
+/* position: relative keeps what is absolutely placed in the rows (the hidden "You:", the request icons) inside
+   the scrolled list: without it they were placed against the page, which then scrolled the whole list's height */
+.c-inbox-list__items { position: relative; flex: 1; min-height: 0; overflow-y: auto; }
 .c-inbox-list__empty { margin: 0; padding: 2rem 1rem; color: #64748b; text-align: center; font-size: 0.875rem; }
 .c-inbox-list__pages { padding: 0.25rem 0.75rem; border-top: 1px solid #f1f5f9; }
 .c-inbox-list__pages .o-pagination { justify-content: center; padding: 0.25rem 0 !important; }

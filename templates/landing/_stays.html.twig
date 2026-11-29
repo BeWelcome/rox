@@ -1,8 +1,8 @@
 {#
   Upcoming stays: the accepted hosting requests and invitations of the member that aren't over, as host or as
-  guest, soonest first (App\Service\UpcomingStays). Before "Explore by country": on its left on a computer, above it on phones.
+  guest, soonest first (App\Service\UpcomingStays). A card of the home dashboard, before "Explore by country".
   A stay opens its conversation in the side panel. Shown only when there are stays (landing.html.twig).
-  inDash: in the dashboard grid instead, next to Upcoming activities (no Visitors card).
+  inDash: a card of the dashboard grid (always on the home page).
 #}
 <section class="c-home-card c-home-stays{{ inDash ?? false ? ' c-home-dash__card c-home-dash__card--stays' : '' }}" aria-labelledby="home_stays_title">
     <header class="c-home-stays__head">

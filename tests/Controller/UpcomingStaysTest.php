@@ -35,14 +35,15 @@ class UpcomingStaysTest extends WebTestCase
         $crawler = $client->request('GET', '/');
 
         $this->assertResponseIsSuccessful();
-        self::assertCount(1, $crawler->filter('.c-home-stays a[href="/conversation/' . $accepted->getId() . '"]'));
+        // A card of the dashboard, whether a Visitors card is shown or not
+        self::assertCount(1, $crawler->filter('.c-home-dash > .c-home-stays a[href="/conversation/' . $accepted->getId() . '"]'));
         self::assertCount(0, $crawler->filter('.c-home-stays a[href="/conversation/' . $declined->getId() . '"]'));
         self::assertCount(0, $crawler->filter('.c-home-stays a[href="/conversation/' . $past->getId() . '"]'));
 
         // The host sees the same stay
         $client->loginUser($host);
         $crawler = $client->request('GET', '/');
-        self::assertCount(1, $crawler->filter('.c-home-stays a[href="/conversation/' . $accepted->getId() . '"]'));
+        self::assertCount(1, $crawler->filter('.c-home-dash > .c-home-stays a[href="/conversation/' . $accepted->getId() . '"]'));
     }
 
     public function testTheCalendarShowsTheStaysOfTheMonth(): void

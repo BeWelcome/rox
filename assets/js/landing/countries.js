@@ -1,9 +1,11 @@
 // "Explore by country" on the home page (templates/landing/_countries.html.twig):
 // continent tabs, pages of countries, and a field to find a country on any continent.
 
-function pageSize() {
+// In the home dashboard the block is one card of the grid: next to another card (narrow) it shows 6 countries
+// in one column, alone on its row (wide) 8 in four columns.
+function pageSize(root) {
     if (window.matchMedia('(min-width: 992px)').matches) {
-        return 8;
+        return root.offsetWidth < 600 ? 6 : 8;
     }
     return window.matchMedia('(min-width: 640px)').matches ? 6 : 5;
 }
@@ -39,7 +41,7 @@ function initExplore(root) {
 
     function render() {
         const list = matching();
-        const size = pageSize();
+        const size = pageSize(root);
         const pages = Math.max(1, Math.ceil(list.length / size));
         page = Math.min(page, pages - 1);
         const shown = new Set(list.slice(page * size, (page + 1) * size));
@@ -92,15 +94,16 @@ function initExplore(root) {
     prev.addEventListener('click', () => { page -= 1; render(); });
     next.addEventListener('click', () => { page += 1; render(); });
 
-    let lastSize = pageSize();
-    window.addEventListener('resize', () => {
-        const size = pageSize();
+    // The card's own width, not the window's: it changes too when the Visitors card next to it is hidden
+    let lastSize = pageSize(root);
+    new ResizeObserver(() => {
+        const size = pageSize(root);
         if (size !== lastSize) {
             page = Math.floor(page * lastSize / size);
             lastSize = size;
             render();
         }
-    });
+    }).observe(root);
 
     render();
 }

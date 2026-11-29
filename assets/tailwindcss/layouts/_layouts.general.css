@@ -13372,15 +13372,21 @@ body:has(.l-hello) main { background: #fffaf4; }
 .c-home-dash__card--trips { order: 2; }
 .c-home-dash__card--activities { order: 3; }
 .c-home-dash__card--groups { order: 4; }
-.c-home-dash__card--stays { order: 4; }
+.c-home-dash__card--stays { order: 6; }
+.c-home-dash__card--explore { order: 7; }
 .c-home-dash:has(.c-home-dash__card--trips[hidden]) .c-home-dash__card--groups { order: 2; }
 .c-home-dash .c-home-dash__card--activities.is-empty { grid-column: 1 / -1; order: 5; }
 .c-home-dash:not(:has(.c-home-dash__card--trips[hidden])) .c-home-dash__card--activities.is-empty { grid-column: auto; }
-/* An odd number of cards: the last one alone on its row takes the whole width instead of leaving a hole.
-   Messages, groups, activities (nobody coming, no stays in the dashboard): activities is the last one;
-   all five: the stays */
-.c-home-dash:has(.c-home-dash__card--trips[hidden]):not(:has(.c-home-dash__card--stays)) .c-home-dash__card--activities { grid-column: 1 / -1; }
-.c-home-dash:not(:has(.c-home-dash__card--trips[hidden])):has(.c-home-dash__card--stays) .c-home-dash__card--stays { grid-column: 1 / -1; }
+/* Explore by country, the last card: next to the last one when the cards before it are an odd number, alone
+   on its row and laid out wide when they are an even number. Counted: messages and groups, the trips
+   (unless hidden), activities (unless the empty strip, which has its own row: empty and no trips), the stays */
+.c-home-dash:not(:has(.c-home-dash__card--trips[hidden])):not(:has(.c-home-dash__card--stays)) .c-home-dash__card--explore,
+.c-home-dash:has(.c-home-dash__card--trips[hidden]):has(.c-home-dash__card--activities:not(.is-empty)):has(.c-home-dash__card--stays) .c-home-dash__card--explore,
+.c-home-dash:has(.c-home-dash__card--trips[hidden]):has(.c-home-dash__card--activities.is-empty):not(:has(.c-home-dash__card--stays)) .c-home-dash__card--explore { grid-column: 1 / -1; }
+/* No Explore by country (no countries): the last card alone on its row takes the whole width instead */
+.c-home-dash:not(:has(.c-home-dash__card--explore)):has(.c-home-dash__card--trips[hidden]):has(.c-home-dash__card--activities:not(.is-empty)):not(:has(.c-home-dash__card--stays)) .c-home-dash__card--activities,
+.c-home-dash:not(:has(.c-home-dash__card--explore)):not(:has(.c-home-dash__card--trips[hidden])):has(.c-home-dash__card--stays) .c-home-dash__card--stays,
+.c-home-dash:not(:has(.c-home-dash__card--explore)):has(.c-home-dash__card--trips[hidden]):has(.c-home-dash__card--activities.is-empty):has(.c-home-dash__card--stays) .c-home-dash__card--stays { grid-column: 1 / -1; }
 .c-home-dash__card--activities.is-empty .c-home-dash__head { padding-bottom: 0.25rem; }
 .c-home-dash__card--activities.is-empty .c-home-list { min-height: 0; }
 .c-home-dash__card--activities.is-empty .c-home-pane__footer { display: none; }
@@ -14780,15 +14786,39 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .c-home-skeleton__lines span { animation: none; }
 }
 
-/* Home: the member's upcoming stays (landing/_stays.html.twig), then Explore by country next to them on a computer */
-/* minmax(0, 1fr): one column on phones that never grows past the screen (an auto column takes the
-   width of the continent pills, which then pushed the whole page wider than the screen) */
-.c-home-explore-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
-.c-home-explore-row > .c-home-section { min-width: 0; margin-top: 0; }
-@media (min-width: 992px) {
-  .c-home-explore-row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: stretch; }
-  .c-home-explore-row.is-alone { grid-template-columns: minmax(0, 1fr); }
-  .c-home-explore-row .c-places-explore__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Home: Explore by country as the last card of the dashboard (landing/_countries.html.twig, inDash). Laid out
+   by its own width: narrow (next to another card) a list of countries in one column like on phones, wide
+   (alone on its row) the title and the search on one line and four columns. min-width 0: the continent
+   pills scroll inside the card instead of pushing the page wider than the screen */
+.c-home-dash .c-home-dash__card--explore { display: flex; min-width: 0; margin: 0; container-type: inline-size; }
+.c-home-dash__card--explore .c-places-explore__card { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 1.25rem 1.5rem 1.1rem; }
+.c-home-dash__card--explore .c-places-explore__head { display: block; }
+.c-home-dash__card--explore .c-places-explore__title { font-family: var(--font-signika, "Signika", sans-serif); font-size: 1.3rem; }
+.c-home-dash__card--explore .c-places-explore__subtitle { display: none; }
+.c-home-dash__card--explore .c-places-explore__search { width: 100%; margin-top: 0.75rem; }
+.c-home-dash__card--explore .c-places-explore__tabs { margin: 0.75rem 0 0.5rem; }
+.c-home-dash__card--explore .c-places-explore__tab { padding: 0.35rem 0.8rem; font-size: 0.875rem; }
+.c-home-dash__card--explore .c-places-explore__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.c-home-dash__card--explore .c-places-country { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "flag name count" "flag bar bar"; gap: 0.3rem 0.75rem; padding: 0.55rem 0; border-bottom: 1px solid #f1f5f9; border-radius: 0; background: transparent; }
+.c-home-dash__card--explore .c-places-explore__item:last-child .c-places-country { border-bottom: 0; }
+.c-home-dash__card--explore .c-places-country:hover { background: transparent; }
+.c-home-dash__card--explore .c-places-country:hover .c-places-country__name { color: #c2410c; }
+.c-home-dash__card--explore .c-places-country__flag { width: 1.75rem; height: 1.75rem; }
+.c-home-dash__card--explore .c-places-country__name { font-size: 0.9375rem; }
+.c-home-dash__card--explore .c-places-country__word,
+.c-home-dash__card--explore .c-places-country__go,
+.c-home-dash__card--explore .c-places-country svg.c-places-country__go { display: none; }
+.c-home-dash__card--explore .c-places-explore__foot { margin-top: auto; padding-top: 0.75rem; }
+.c-home-dash__card--explore .c-places-explore__summary { display: none; }
+@container (min-width: 600px) {
+  .c-home-dash__card--explore .c-places-explore__head { display: flex; align-items: center; }
+  .c-home-dash__card--explore .c-places-explore__search { width: auto; margin-top: 0; }
+  .c-home-dash__card--explore .c-places-explore__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.5rem; }
+  .c-home-dash__card--explore .c-places-explore__item:last-child .c-places-country { border-bottom: 1px solid #f1f5f9; }
+  .c-home-dash__card--explore .c-places-explore__summary { display: inline; font-size: 0.875rem; }
+}
+@media (max-width: 767px) {
+  .c-home-dash__card--explore .c-places-explore__card { padding: 1.1rem 1.1rem 1rem; }
 }
 .c-home-stays { padding-bottom: 0.6rem; }
 .c-home-stays__head { display: flex; align-items: center; gap: 0.7rem; min-width: 0; padding: 1.25rem 1.5rem 0.6rem; }

@@ -72,7 +72,7 @@ export function initRequests() {
         const max = parseInt(input.max, 10) || 20;
         const buttons = stepper.querySelectorAll('.js-request-step');
 
-        // the field starts empty: the member says how many travel; + then starts at the minimum
+        // If the member clears the field, + starts at the minimum.
         const refresh = () => {
             const value = parseInt(input.value, 10);
             const empty = Number.isNaN(value);

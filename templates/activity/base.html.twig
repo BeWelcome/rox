@@ -46,7 +46,7 @@
     {% set _lists = ['activitiesnearme', 'upcomingactivities', 'upcomingonlineactivities', 'myactivities'] %}
     {% set _with_bar = submenu.active in _lists|merge(['pastactivities', 'search', 'rules']) %}
     <header class="p-activities__head">
-      <div class="p-activities__top{{ _with_bar ? ' has-bar' }}">
+      <div class="p-activities__top">
         <a class="p-activities__back" href="{{ path('landingpage') }}">
           <i class="fas fa-chevron-left" aria-hidden="true"></i>
           <span class="visually-hidden">{{ 'back'|trans }}</span>

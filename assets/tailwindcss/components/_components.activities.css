@@ -4,19 +4,18 @@
 .p-activities { box-sizing: border-box; width: 100%; max-width: 1100px; margin: 1.75rem auto 3rem; padding: 0 1rem; color: #0f172a; }
 .p-activities__head { margin-bottom: 1.5rem; }
 /* Title, the white bar (when the page has one) and Create, like the groups pages (_components.groups-list.css) */
-/* The title takes what is left and wraps (a long place name), the bar and Create keep their width */
-.p-activities__top { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 1.25rem; }
-.p-activities__top:not(.has-bar) { grid-template-columns: minmax(0, 1fr) auto; }
+/* The title and Create on the first line, the bar under them across the width */
+.p-activities__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.1rem 1.25rem; }
 .p-activities__back { display: none; color: #0f172a; }
 .p-activities .p-activities__title { min-width: 0; margin: 0; color: #0f172a; font-family: var(--font-signika, "Signika", sans-serif); font-size: 2.25rem; font-weight: 700; line-height: 1.1; overflow-wrap: anywhere; }
-.p-activities__bar { display: flex; justify-content: flex-end; min-width: 0; }
+.p-activities__bar { display: flex; grid-column: 1 / -1; grid-row: 2; min-width: 0; }
 .p-activities__create,
 .p-activities__create:hover { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 3.25rem; padding: 0 1.4rem; border: 1.5px solid #ea7a2e; border-radius: 999px; background: #fff; color: #c2410c; font-size: 1rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color 0.15s ease; }
 .p-activities__create:hover { background: #fff7ed; color: #9a3412; }
 .p-activities__create i, .p-activities__create svg { font-size: 0.8rem; }
 
 /* The white bar: the search, the list shown (a dropdown) and, on near me, the distance; like the groups search */
-.p-activities-bar { display: flex; align-items: center; gap: 0.25rem; min-width: 0; width: 34rem; max-width: 100%; height: 3.25rem; padding: 0 0.4rem 0 1.15rem; border: 1px solid #e4e4e7; border-radius: 999px; background: #fff; }
+.p-activities-bar { display: flex; align-items: center; gap: 0.25rem; min-width: 0; width: 100%; height: 3.25rem; padding: 0 0.4rem 0 1.15rem; border: 1px solid #e4e4e7; border-radius: 999px; background: #fff; }
 .p-activities-bar__search { flex: 1 1 auto; min-width: 6rem; margin: 0; }
 .p-activities-bar__field { display: flex; align-items: center; gap: 0.7rem; min-width: 0; margin: 0; }
 .p-activities-bar__field > i, .p-activities-bar__field > svg { flex: none; color: #94a3b8; font-size: 0.9rem; }
@@ -32,7 +31,7 @@
 .p-activities-bar__filter > i, .p-activities-bar__filter > svg { color: #ea7a2e; font-size: 0.85rem; }
 .p-activities-bar__filter .p-activities-bar__caret { position: static; color: #94a3b8; font-size: 0.6rem; }
 .p-activities-bar__radius > i:first-child, .p-activities-bar__radius > svg:first-child { position: absolute; left: 1.2rem; color: #94a3b8; font-size: 0.85rem; pointer-events: none; }
-.p-activities .p-activities-bar__select { height: 2.4rem; padding: 0 1.9rem 0 2.05rem; border: 0; border-radius: 999px; background: none; color: #334155; font-family: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.p-activities .p-activities-bar__select { height: 2.4rem; width: 10.5rem; padding: 0 1.9rem 0 2.05rem; overflow: hidden; border: 0; border-radius: 999px; background: none; color: #334155; font-family: inherit; font-size: 0.9375rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; appearance: none; -webkit-appearance: none; }
 .p-activities .p-activities-bar__select:hover, .p-activities .p-activities-bar__select:focus { background: #f4f4f5; outline: none; }
 .p-activities-bar__caret { position: absolute; right: 0.75rem; color: #94a3b8; font-size: 0.6rem; pointer-events: none; }
 .p-activities-bar--embed { width: auto; margin-bottom: 1rem; padding-left: 0.4rem; }
@@ -49,13 +48,6 @@
 .p-activities-menu a.p-activities-menu__minor { color: #64748b; font-size: 0.875rem; font-weight: 500; }
 .p-activities-menu a.p-activities-menu__minor i, .p-activities-menu a.p-activities-menu__minor svg { color: #94a3b8; font-size: 0.8rem; }
 .p-activities-menu a.p-activities-menu__minor.is-active { color: #c2410c; }
-
-/* Medium screens: the bar on its own line under the title */
-@media (max-width: 1099.98px) {
-  .p-activities__top.has-bar { grid-template-columns: minmax(0, 1fr) auto; }
-  .p-activities__bar { grid-column: 1 / -1; grid-row: 2; justify-content: stretch; }
-  .p-activities__bar .p-activities-bar { width: 100%; }
-}
 
 .p-activities-flash { margin-bottom: 1rem; padding: 0.8rem 1.1rem; border-radius: 0.75rem; background: #f1f5f9; color: #334155; font-size: 0.9375rem; }
 .p-activities-flash--success { background: #f0fdf4; color: #15803d; }
@@ -200,11 +192,8 @@
   .p-activities { margin-top: 1rem; }
   .p-activities__back { display: inline-flex; }
   /* Back, the title and a round + on the first line, the bar on its own line */
-  .p-activities__top,
-  .p-activities__top.has-bar,
-  .p-activities__top:not(.has-bar) { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.75rem; }
+  .p-activities__top { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.75rem; }
   .p-activities .p-activities__title { font-size: 1.6rem; }
-  .p-activities__bar { grid-column: 1 / -1; grid-row: 2; justify-content: stretch; }
   /* The bar on two lines: the search, then the list shown and the distance */
   .p-activities__bar .p-activities-bar { flex: 1 1 auto; flex-wrap: wrap; row-gap: 0; width: 100%; max-width: none; height: auto; padding: 0.15rem 0.4rem 0.3rem; border-radius: 1.4rem; }
   .p-activities-bar__search { flex: 1 0 100%; padding: 0 0.6rem; border-bottom: 1px solid #f1f1f3; }

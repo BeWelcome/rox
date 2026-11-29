@@ -87,7 +87,7 @@ class SearchFormRequest
 
     public int $last_active = 24;
 
-    public int $order = 6;
+    public int $order = \App\Repository\MemberRepository::ORDER_RECOMMENDED;
 
     public int $direction = \App\Repository\MemberRepository::DIRECTION_DESCENDING;
 

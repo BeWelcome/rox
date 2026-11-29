@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d80f3fded938e056fc45e0247cd5ac2e",
+    "content-hash": "5ee39c8a0b26561c3b76df7ddc103c98",
     "packages": [
         {
             "name": "anthonymartin/geo-location",

@@ -13378,12 +13378,13 @@ body:has(.l-hello) main { background: #fffaf4; }
 .c-home-dash .c-home-dash__card--activities.is-empty { grid-column: 1 / -1; order: 5; }
 .c-home-dash:not(:has(.c-home-dash__card--trips[hidden])) .c-home-dash__card--activities.is-empty { grid-column: auto; }
 /* Visitors and upcoming stays both shown: short lists most of the time, so one under the other next to the
-   messages (which take the height of both), then groups and activities side by side */
+   messages (which take the height of both), then groups and activities side by side. On phones too the
+   stays come right after the visitors */
+.c-home-dash:not(:has(.c-home-dash__card--trips[hidden])):has(.c-home-dash__card--stays) .c-home-dash__card--stays { order: 3; }
+.c-home-dash:not(:has(.c-home-dash__card--trips[hidden])):has(.c-home-dash__card--stays) .c-home-dash__card--groups { order: 4; }
+.c-home-dash:not(:has(.c-home-dash__card--trips[hidden])):has(.c-home-dash__card--stays) .c-home-dash__card--activities { order: 5; }
 @media (min-width: 768px) {
   .c-home-dash:not(:has(.c-home-dash__card--trips[hidden])):has(.c-home-dash__card--stays) .c-home-dash__card--messages { grid-row: span 2; }
-  .c-home-dash:not(:has(.c-home-dash__card--trips[hidden])):has(.c-home-dash__card--stays) .c-home-dash__card--stays { order: 3; }
-  .c-home-dash:not(:has(.c-home-dash__card--trips[hidden])):has(.c-home-dash__card--stays) .c-home-dash__card--groups { order: 4; }
-  .c-home-dash:not(:has(.c-home-dash__card--trips[hidden])):has(.c-home-dash__card--stays) .c-home-dash__card--activities { order: 5; }
 }
 /* Explore by country, the last card: next to the last one when the cards before it are an odd number, alone
    on its row and laid out wide when they are an even number. Counted: messages and groups, the trips

@@ -13376,6 +13376,11 @@ body:has(.l-hello) main { background: #fffaf4; }
 .c-home-dash:has(.c-home-dash__card--trips[hidden]) .c-home-dash__card--groups { order: 2; }
 .c-home-dash .c-home-dash__card--activities.is-empty { grid-column: 1 / -1; order: 5; }
 .c-home-dash:not(:has(.c-home-dash__card--trips[hidden])) .c-home-dash__card--activities.is-empty { grid-column: auto; }
+/* An odd number of cards: the last one alone on its row takes the whole width instead of leaving a hole.
+   Messages, groups, activities (nobody coming, no stays in the dashboard): activities is the last one;
+   all five: the stays */
+.c-home-dash:has(.c-home-dash__card--trips[hidden]):not(:has(.c-home-dash__card--stays)) .c-home-dash__card--activities { grid-column: 1 / -1; }
+.c-home-dash:not(:has(.c-home-dash__card--trips[hidden])):has(.c-home-dash__card--stays) .c-home-dash__card--stays { grid-column: 1 / -1; }
 .c-home-dash__card--activities.is-empty .c-home-dash__head { padding-bottom: 0.25rem; }
 .c-home-dash__card--activities.is-empty .c-home-list { min-height: 0; }
 .c-home-dash__card--activities.is-empty .c-home-pane__footer { display: none; }

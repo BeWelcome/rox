@@ -2,18 +2,55 @@
    a page head with the title, Create and underlined tabs, white cards with a soft shadow, pill buttons. */
 
 .p-activities { box-sizing: border-box; width: 100%; max-width: 1100px; margin: 1.75rem auto 3rem; padding: 0 1rem; color: #0f172a; }
-.p-activities__head { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
-.p-activities__top { display: flex; align-items: center; gap: 1rem; }
+.p-activities__head { margin-bottom: 1.5rem; }
+/* Title, the white bar (when the page has one) and Create, like the groups pages (_components.groups-list.css) */
+/* The title and Create on the first line, the bar under them across the width */
+.p-activities__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.1rem 1.25rem; }
 .p-activities__back { display: none; color: #0f172a; }
-.p-activities .p-activities__title { flex: 1 1 auto; min-width: 0; margin: 0; color: #0f172a; font-family: var(--font-signika, "Signika", sans-serif); font-size: 2rem; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.p-activities .p-activities__title { min-width: 0; margin: 0; color: #0f172a; font-family: var(--font-signika, "Signika", sans-serif); font-size: 2.25rem; font-weight: 700; line-height: 1.1; overflow-wrap: anywhere; }
+.p-activities__bar { display: flex; grid-column: 1 / -1; grid-row: 2; min-width: 0; }
+.p-activities__create,
+.p-activities__create:hover { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 3.25rem; padding: 0 1.4rem; border: 1.5px solid #ea7a2e; border-radius: 999px; background: #fff; color: #c2410c; font-size: 1rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color 0.15s ease; }
+.p-activities__create:hover { background: #fff7ed; color: #9a3412; }
+.p-activities__create i, .p-activities__create svg { font-size: 0.8rem; }
 
-.p-activities__tabs { display: flex; gap: 1.75rem; overflow-x: auto; border-bottom: 1px solid #e2e8f0; scrollbar-width: none; }
-.p-activities__tabs::-webkit-scrollbar { display: none; }
-.p-activities__tab,
-.p-activities__tab:hover { flex-shrink: 0; margin-bottom: -1px; padding: 0.6rem 0 0.7rem; border-bottom: 3px solid transparent; color: #64748b; font-size: 1rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.p-activities__tab:hover { border-bottom-color: #e2e8f0; color: #334155; }
-.p-activities__tab.is-active { border-bottom-color: #f37000; color: #0f172a; }
-.p-activities__tab:focus-visible { outline: none; box-shadow: inset 0 -3px 0 rgba(243, 112, 0, 0.35); }
+/* The white bar: the search, the list shown (a dropdown) and, on near me, the distance; like the groups search */
+.p-activities-bar { display: flex; align-items: center; gap: 0.25rem; min-width: 0; width: 100%; height: 3.25rem; padding: 0 0.4rem 0 1.15rem; border: 1px solid #e4e4e7; border-radius: 999px; background: #fff; }
+.p-activities-bar__search { display: flex; flex: 1 1 auto; align-items: center; gap: 0.5rem; min-width: 6rem; margin: 0; }
+.p-activities-bar__search .p-activities-bar__field { flex: 1 1 auto; }
+.p-activities-bar__go { flex: none; height: 2.2rem; padding: 0 1rem; border: 0; border-radius: 999px; background: #ea7a2e; color: #fff; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+.p-activities-bar__go:hover { background: #d9691f; }
+.p-activities-bar__field { display: flex; align-items: center; gap: 0.7rem; min-width: 0; margin: 0; }
+.p-activities-bar__field > i, .p-activities-bar__field > svg { flex: none; color: #94a3b8; font-size: 0.9rem; }
+.p-activities-bar__field input { width: 100%; min-width: 0; height: 2.5rem; padding: 0; border: 0; background: transparent; color: #0f172a; font-size: 1rem; }
+.p-activities-bar__field input::placeholder { color: #94a3b8; }
+.p-activities-bar__field input:focus { outline: none; }
+.p-activities-bar__field input::-webkit-search-cancel-button { display: none; }
+.p-activities-bar__view,
+.p-activities-bar__radius { position: relative; display: inline-flex; flex: none; align-items: center; margin: 0; padding-left: 0.5rem; border-left: 1px solid #e4e4e7; }
+.p-activities-bar__filter { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.4rem; padding: 0 0.7rem; border: 0; border-radius: 999px; background: none; color: #334155; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
+.p-activities-bar__filter:hover, .p-activities-bar__filter[aria-expanded="true"] { background: #f4f4f5; }
+.p-activities-bar__filter > span { max-width: 10rem; overflow: hidden; text-overflow: ellipsis; }
+.p-activities-bar__filter > i, .p-activities-bar__filter > svg { color: #ea7a2e; font-size: 0.85rem; }
+.p-activities-bar__filter .p-activities-bar__caret { position: static; color: #94a3b8; font-size: 0.6rem; }
+.p-activities-bar__radius > i:first-child, .p-activities-bar__radius > svg:first-child { position: absolute; left: 1.2rem; color: #94a3b8; font-size: 0.85rem; pointer-events: none; }
+.p-activities .p-activities-bar__select { height: 2.4rem; width: 10.5rem; padding: 0 1.9rem 0 2.05rem; overflow: hidden; border: 0; border-radius: 999px; background: none; color: #334155; font-family: inherit; font-size: 0.9375rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.p-activities .p-activities-bar__select:hover, .p-activities .p-activities-bar__select:focus { background: #f4f4f5; outline: none; }
+.p-activities-bar__caret { position: absolute; right: 0.75rem; color: #94a3b8; font-size: 0.6rem; pointer-events: none; }
+.p-activities-bar--embed { width: auto; margin-bottom: 1rem; padding-left: 0.4rem; }
+.p-activities-bar--embed .p-activities-bar__radius { padding-left: 0; border-left: 0; }
+
+/* The lists in the dropdown; past activities and the guidelines below a line, in grey */
+.p-activities .p-activities-menu { min-width: 14rem; margin-top: 0.4rem !important; padding: 0.35rem; border: 0; border-radius: 0.9rem; background: #fff; box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.06), 0 10px 30px rgba(15, 23, 42, 0.14); }
+.p-activities .p-activities-menu.show { display: flex; flex-direction: column; }
+.p-activities-menu a,
+.p-activities-menu a:hover { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.8rem; border-radius: 0.6rem; color: #334155; font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.p-activities-menu a:hover { background: #f8fafc; color: #0f172a; }
+.p-activities-menu a.is-active { background: #fff7ed; color: #c2410c; }
+.p-activities-menu hr { margin: 0.3rem 0.5rem; border-color: #e4e4e7; opacity: 1; }
+.p-activities-menu a.p-activities-menu__minor { color: #64748b; font-size: 0.875rem; font-weight: 500; }
+.p-activities-menu a.p-activities-menu__minor i, .p-activities-menu a.p-activities-menu__minor svg { color: #94a3b8; font-size: 0.8rem; }
+.p-activities-menu a.p-activities-menu__minor.is-active { color: #c2410c; }
 
 .p-activities-flash { margin-bottom: 1rem; padding: 0.8rem 1.1rem; border-radius: 0.75rem; background: #f1f5f9; color: #334155; font-size: 0.9375rem; }
 .p-activities-flash--success { background: #f0fdf4; color: #15803d; }
@@ -21,22 +58,12 @@
 .p-activities-flash--notice { background: #fff7ed; color: #c2410c; }
 
 /* Lists */
-.p-activities__toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; }
-.p-activities .p-activities__lead { margin: 0; color: #334155; font-weight: 600; }
-.p-activities__lead i, .p-activities__lead svg { margin-right: 0.25rem; color: #ea7a2e; }
 .p-activities .p-activities__count { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0 0 0.75rem; color: #64748b; font-size: 0.875rem; font-weight: 600; }
 .p-activities__list { display: flex; flex-direction: column; gap: 1rem; }
 .p-activities__pager { display: flex; justify-content: center; margin-top: 1.5rem; }
 .p-activities__empty { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding: 3rem 1.5rem; border: 1px dashed #e2e8f0; border-radius: 1rem; background: #fff; color: #64748b; text-align: center; }
 .p-activities__empty i, .p-activities__empty svg { color: #cbd5e1; font-size: 2.25rem; }
 .p-activities__empty p { margin: 0; }
-
-.p-activities-inline-form { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0; padding: 0.35rem 0.4rem 0.35rem 1rem; border: 1px solid #e2e8f0; border-radius: 999px; background: #fff; }
-.p-activities-inline-form .p-activities-select { width: auto; padding: 0.35rem 2rem 0.35rem 0.75rem; border-radius: 999px; font-size: 0.875rem; }
-
-.p-activities-search { position: relative; display: flex; gap: 0.6rem; margin-bottom: 1rem; }
-.p-activities-search__icon { position: absolute; top: 50%; left: 1rem; color: #94a3b8; transform: translateY(-50%); pointer-events: none; }
-.p-activities .p-activities-search__input { flex: 1 1 auto; padding-left: 2.6rem; border-radius: 999px; }
 
 /* One activity in a list */
 .p-activities-card { display: flex; align-items: flex-start; gap: 1.25rem; padding: 1.4rem 1.5rem; border-radius: 1.25rem; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 18px rgba(15, 23, 42, 0.04); }
@@ -138,6 +165,11 @@
 .p-activities .auto-search-wrapper input.p-activities-input:focus { border-color: #ea7a2e; background-color: #fff; box-shadow: 0 0 0 3px rgba(234, 122, 46, 0.12); }
 .p-activities .p-activities-input::placeholder { color: #94a3b8; }
 .p-activities textarea.p-activities-input { min-height: 9rem; resize: vertical; }
+/* The description editor: the text starts at the top like in the other fields (CKEditor puts its padding
+   plus a paragraph margin above the first line) */
+.p-activities-form .ck.ck-editor__main > .ck-editor__editable { padding: 0.7rem 0.9rem; color: #0f172a; font-size: 0.9375rem; }
+.p-activities-form .ck.ck-editor__main > .ck-editor__editable > :first-child { margin-top: 0; }
+.p-activities-form .ck.ck-editor__main > .ck-editor__editable > :last-child { margin-bottom: 0; }
 .p-activities-field--icon { position: relative; }
 .p-activities-field--icon > i, .p-activities-field--icon > svg { position: absolute; top: 50%; left: 0.9rem; z-index: 1; color: #ea7a2e; transform: translateY(-50%); pointer-events: none; }
 .p-activities .p-activities-field--icon .auto-search-wrapper input.p-activities-input { padding-left: 2.4rem; }
@@ -167,7 +199,18 @@
 @media (max-width: 767px) {
   .p-activities { margin-top: 1rem; }
   .p-activities__back { display: inline-flex; }
-  .p-activities .p-activities__title { font-size: 1.5rem; }
+  /* Back, the title and a round + on the first line, the bar on its own line */
+  .p-activities__top { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.75rem; }
+  .p-activities .p-activities__title { font-size: 1.6rem; }
+  /* The bar on two lines: the search, then the list shown and the distance */
+  .p-activities__bar .p-activities-bar { flex: 1 1 auto; flex-wrap: wrap; row-gap: 0; width: 100%; max-width: none; height: auto; padding: 0.15rem 0.4rem 0.3rem; border-radius: 1.4rem; }
+  .p-activities-bar__search { flex: 1 0 100%; padding: 0 0.6rem; border-bottom: 1px solid #f1f1f3; }
+  .p-activities-bar__view { padding-left: 0; border-left: 0; }
+  .p-activities__create,
+  .p-activities__create:hover { width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: #f5e6da; color: #9a3412; }
+  .p-activities__create:hover { background: #fde4cc; }
+  .p-activities__create i, .p-activities__create svg { font-size: 1rem; }
+  .p-activities__create-long { display: none; }
   .p-activity-layout { grid-template-columns: minmax(0, 1fr); }
   .p-activity-hero { flex-wrap: wrap; }
   .p-activity-hero__actions { flex-direction: row; flex-wrap: wrap; width: 100%; }
@@ -180,9 +223,6 @@
   .p-activities-card__date { width: 3.25rem; height: 3.25rem; }
   .p-activities-card__day { font-size: 1.25rem; }
   .p-activities-panel { padding: 1.1rem; }
-  .p-activities-search { flex-wrap: wrap; }
-  .p-activities-search .p-activities-btn { width: 100%; }
-  .p-activities-inline-form { width: 100%; justify-content: space-between; }
 }
 
 .p-activities .p-activities-errors { margin: 0.1rem 0 0; padding: 0; color: #dc2626; font-size: 0.8125rem; font-weight: 600; list-style: none; }

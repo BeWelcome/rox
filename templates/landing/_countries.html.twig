@@ -3,6 +3,8 @@
   sorted by number of members, a field to find any country. A country opens its
   own page (places/country.html.twig). The paging and the search are in
   assets/js/landing/countries.js.
+  inDash: the last card of the home dashboard grid, next to the last card when there is an odd number of
+  them, else alone on its row (landing.html.twig).
 #}
 {% set address = app.user.activeAddress %}
 {% set myCountry = address and address.location ? address.location.countryId : null %}
@@ -11,7 +13,7 @@
     {% for country in list %}{% if country.code == myCountry %}{% set activeContinent = continent %}{% endif %}{% endfor %}
 {% endfor %}
 
-<section class="c-home-section c-places-explore js-places-explore" id="countries">
+<section class="c-home-section c-places-explore js-places-explore{{ inDash ?? false ? ' c-home-dash__card c-home-dash__card--explore' : '' }}" id="countries">
     <div class="c-places-explore__card">
         <div class="c-places-explore__head">
             <div>

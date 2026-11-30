@@ -19,7 +19,7 @@ class RequestRepository extends EntityRepository
 {
     /**
      * Number of stay requests the member received as host that are still open
-     * and not over yet, and not answered yet (last message not from the member).
+     * and not expired (arrival not passed), and not answered yet (last message not from the member).
      * Invitations (sent by the host) are left out.
      */
     public function getRequestsToAnswerCount(Member $member): int
@@ -45,8 +45,10 @@ class RequestRepository extends EntityRepository
     }
 
     /**
-     * Stay requests sent to the member, still open and not over, whose last message is
+     * Stay requests sent to the member, still open and not expired, whose last message is
      * not from the member: an answer in words counts, like accepting or declining.
+     * Expired as in BaseRequestModel::hasExpired() and the conversation lists: the arrival
+     * has passed, nobody can answer any more (a stay already started is not to answer).
      */
     private function requestsToAnswer(Member $member): QueryBuilder
     {
@@ -56,7 +58,7 @@ class RequestRepository extends EntityRepository
             ->andWhere('m.initiator <> :member')
             ->andWhere('r.status = :open')
             ->andWhere('r.inviteForLeg IS NULL')
-            ->andWhere('r.departure >= :today')
+            ->andWhere('r.arrival >= :today')
             ->andWhere('NOT EXISTS (SELECT reply.id FROM ' . Message::class . ' reply WHERE reply.request = r AND reply.sender = :member AND reply.id > m.id)')
             ->setParameter('member', $member)
             ->setParameter('open', HostingRequest::REQUEST_OPEN)

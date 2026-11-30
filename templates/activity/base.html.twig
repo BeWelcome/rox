@@ -37,6 +37,14 @@
     </header>
     {% endblock embed_head %}
     {% else %}
+    {#
+      The head like the groups pages: the title, one white bar and Create. In the bar on the lists: the search (any
+      list sends its words to the search page), the list shown as a dropdown (near me, upcoming, online, mine; past and
+      the guidelines at the bottom) and, on near me, the distance (block head_bar_extra). Phones: a round + for Create,
+      the bar on its own line.
+    #}
+    {% set _lists = ['activitiesnearme', 'upcomingactivities', 'upcomingonlineactivities', 'myactivities'] %}
+    {% set _with_bar = submenu.active in _lists|merge(['pastactivities', 'search', 'rules']) %}
     <header class="p-activities__head">
       <div class="p-activities__top">
         <a class="p-activities__back" href="{{ path('landingpage') }}">
@@ -44,19 +52,47 @@
           <span class="visually-hidden">{{ 'back'|trans }}</span>
         </a>
         <h1 class="p-activities__title">{% block page_title %}{{ block('title')|trim|raw }}{% endblock %}</h1>
+        {% if _with_bar %}
+          <div class="p-activities__bar">
+            <div class="p-activities-bar">
+              <form class="p-activities-bar__search" method="get" action="{{ path('activities_search') }}" role="search">
+                <label class="p-activities-bar__field">
+                  <i class="fas fa-search" aria-hidden="true"></i>
+                  <span class="visually-hidden">{{ 'activities.search.placeholder'|trans }}</span>
+                  <input type="search" name="q" value="{{ keyword|default('') }}" maxlength="100" enterkeyhint="search" placeholder="{{ 'activities.search.placeholder'|trans }}">
+                </label>
+                <button type="submit" class="p-activities-bar__go">{{ 'search'|trans }}</button>
+              </form>
+              <div class="dropdown p-activities-bar__view">
+                <button type="button" class="p-activities-bar__filter" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="fas fa-sliders" aria-hidden="true"></i>
+                  <span>{{ submenu.items[submenu.active].key|trans }}</span>
+                  <i class="fas fa-chevron-down p-activities-bar__caret" aria-hidden="true"></i>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end p-activities-menu">
+                  {% for name in _lists %}
+                    <a class="{{ submenu.active == name ? 'is-active' }}" href="{{ submenu.items[name].url }}"{% if submenu.active == name %} aria-current="page"{% endif %}>{{ submenu.items[name].key|trans }}</a>
+                  {% endfor %}
+                  <hr>
+                  <a class="p-activities-menu__minor{{ submenu.active == 'pastactivities' ? ' is-active' }}" href="{{ submenu.items.pastactivities.url }}">
+                    <i class="fas fa-clock-rotate-left fa-fw" aria-hidden="true"></i> {{ submenu.items.pastactivities.key|trans }}
+                  </a>
+                  <a class="p-activities-menu__minor{{ submenu.active == 'rules' ? ' is-active' }}" href="{{ submenu.items.rules.url }}">
+                    <i class="fas fa-book-open fa-fw" aria-hidden="true"></i> {{ submenu.items.rules.key|trans }}
+                  </a>
+                </div>
+              </div>
+              {% block head_bar_extra %}{% endblock %}
+            </div>
+          </div>
+        {% endif %}
         {% if submenu.active != 'createactivities' %}
-          <a class="p-activities-btn p-activities-btn--primary" href="{{ submenu.items.createactivities.url }}">
-            <i class="fa fa-plus" aria-hidden="true"></i> {{ submenu.items.createactivities.key|trans }}
+          <a class="p-activities__create" href="{{ submenu.items.createactivities.url }}" aria-label="{{ submenu.items.createactivities.key|trans }}">
+            <i class="fa fa-plus" aria-hidden="true"></i>
+            <span class="p-activities__create-long">{{ submenu.items.createactivities.key|trans }}</span>
           </a>
         {% endif %}
       </div>
-      <nav class="p-activities__tabs" aria-label="{{ 'activities'|trans }}">
-        {% for name, item in submenu.items %}
-          {% if name != 'createactivities' %}
-            <a class="p-activities__tab{% if submenu.active == name %} is-active{% endif %}" href="{{ item.url }}"{% if submenu.active == name %} aria-current="page"{% endif %}>{{ item.key|trans }}</a>
-          {% endif %}
-        {% endfor %}
-      </nav>
     </header>
     {% endif %}
 

@@ -35,14 +35,15 @@ class UpcomingStaysTest extends WebTestCase
         $crawler = $client->request('GET', '/');
 
         $this->assertResponseIsSuccessful();
-        self::assertCount(1, $crawler->filter('.c-home-stays a[href="/conversation/' . $accepted->getId() . '"]'));
+        // A card of the dashboard, whether a Visitors card is shown or not
+        self::assertCount(1, $crawler->filter('.c-home-dash > .c-home-stays a[href="/conversation/' . $accepted->getId() . '"]'));
         self::assertCount(0, $crawler->filter('.c-home-stays a[href="/conversation/' . $declined->getId() . '"]'));
         self::assertCount(0, $crawler->filter('.c-home-stays a[href="/conversation/' . $past->getId() . '"]'));
 
         // The host sees the same stay
         $client->loginUser($host);
         $crawler = $client->request('GET', '/');
-        self::assertCount(1, $crawler->filter('.c-home-stays a[href="/conversation/' . $accepted->getId() . '"]'));
+        self::assertCount(1, $crawler->filter('.c-home-dash > .c-home-stays a[href="/conversation/' . $accepted->getId() . '"]'));
     }
 
     public function testTheCalendarShowsTheStaysOfTheMonth(): void
@@ -74,11 +75,13 @@ class UpcomingStaysTest extends WebTestCase
         $guest = $members->findOneBy(['username' => 'member-2']);
         $host = $members->findOneBy(['username' => 'member-5']);
         $stranger = $members->findOneBy(['username' => 'member-3']);
-        $stay = $this->request($guest, $host, HostingRequest::REQUEST_ACCEPTED, Carbon::today()->addDays(4));
+        $arrival = Carbon::today()->addDays(4);
+        $stay = $this->request($guest, $host, HostingRequest::REQUEST_ACCEPTED, $arrival);
         $requestId = $stay->getRequest()->getId();
 
         $client->loginUser($guest);
-        $crawler = $client->request('GET', '/stays');
+        // The month of the stay: in the last days of a month it is already in the next one
+        $crawler = $client->request('GET', '/stays', ['month' => $arrival->format('Y-m')]);
         self::assertCount(1, $crawler->filter('.p-stays__add a[href="/stays/' . $requestId . '/calendar.ics"]'));
 
         $client->request('GET', '/stays/' . $requestId . '/calendar.ics');

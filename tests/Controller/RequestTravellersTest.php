@@ -13,8 +13,9 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\DomCrawler\Crawler;
 
 /**
- * The number of travellers of a new request: the field starts empty, the member enters it. Anything but a whole
- * number from 1 to 20 is a form error, not a server error (rox #526: a text reached the setter, which takes an int).
+ * The number of travellers of a new request: the field starts at 1 (the guest alone), the member changes it.
+ * Anything but a whole number from 1 to 20 is a form error, not a server error (rox #526: a text reached the
+ * setter, which takes an int).
  * The test database has no translations: a message is its key.
  */
 #[Group('integration')]
@@ -40,14 +41,14 @@ final class RequestTravellersTest extends WebTestCase
         $this->client->loginUser($members->findOneBy(['username' => 'member-2']));
     }
 
-    public function testTheFieldStartsEmpty(): void
+    public function testTheFieldStartsAtOne(): void
     {
         $crawler = $this->client->request('GET', '/new/request/member-5');
 
         self::assertResponseIsSuccessful();
         $field = $this->travellersField($crawler);
         self::assertSame('number', $field->attr('type'));
-        self::assertSame('', (string) $field->attr('value'));
+        self::assertSame('1', (string) $field->attr('value'));
     }
 
     /**

@@ -172,6 +172,8 @@
     {% set unreadParams = options.unreadOnly ? filterParams|filter((v, k) => k != 'unread_only') : filterParams|merge({ unread_only: 1 }) %}
     {% set unreadCounts = inbox_unread_counts() %}
 
+    {# The head, the search and the filters: they stay at the top of the screen on phones while the list scrolls #}
+    <div class="c-inbox-list__bar">
     <div class="c-inbox-list__head">
         {# On mobile the site header is hidden on the inbox, so this leads back to the home page. #}
         <a class="c-inbox-list__back" href="{{ path('landingpage') }}">
@@ -258,6 +260,7 @@
         {% if folder not in ['spam', 'deleted'] %}
             <a class="c-inbox-filters__pill c-inbox-filters__unread{{ options.unreadOnly ? ' is-active' : '' }}" href="{{ inbox.filter_url(folder, unreadParams, linkBase) }}"{% if options.unreadOnly %} aria-current="true"{% endif %}>{{ 'conversations.unread'|trans }}</a>
         {% endif %}
+    </div>
     </div>
     {% if titles[folder] is defined or initiator != 2 %}
         {# Where the list stands when it isn't one of the three types: a folder of the "⋯" menu or who started it #}

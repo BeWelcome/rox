@@ -7,7 +7,6 @@ use App\Entity\Activity;
 use App\Entity\Member;
 use App\Form\ActivityAttendType;
 use App\Form\ActivityRadiusType;
-use App\Form\ActivitySearchType;
 use App\Form\ActivityType;
 use App\Model\ActivityModel;
 use App\Repository\ActivityRepository;
@@ -129,12 +128,10 @@ class ActivityController extends AbstractController
     #[Route(path: '/activities/search/{keyword}/page/{page}', name: 'activities_search_results_pages', requirements: ['page' => '\d+'])]
     public function search(Request $request, string $keyword = '', int $page = 1): Response
     {
-        $searchForm = $this->createForm(ActivitySearchType::class, ['keyword' => $keyword]);
-        $searchForm->handleRequest($request);
-        if ($searchForm->isSubmitted() && $searchForm->isValid()) {
-            return $this->redirectToRoute('activities_search_results', [
-                'keyword' => trim((string) $searchForm->get('keyword')->getData()),
-            ]);
+        // The search field in the head of every list (activity/base.html.twig) sends its words as ?q=
+        $words = trim(mb_substr((string) $request->query->get('q', ''), 0, 100));
+        if ('' !== $words) {
+            return $this->redirectToRoute('activities_search_results', ['keyword' => $words]);
         }
 
         $keyword = trim($keyword);
@@ -144,7 +141,6 @@ class ActivityController extends AbstractController
         }
 
         return $this->renderList('search', $request, $page, $results, [
-            'searchForm' => $searchForm->createView(),
             'keyword' => $keyword,
         ]);
     }

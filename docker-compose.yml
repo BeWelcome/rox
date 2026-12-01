@@ -31,7 +31,7 @@ services:
       - php
 
   db:
-    image: mariadb:12.3
+    image: docker.io/library/mariadb:12.3
     environment:
       MYSQL_ROOT_PASSWORD: bewelcome_root_dev
       MYSQL_DATABASE: bewelcome
@@ -42,7 +42,7 @@ services:
 
   manticore:
     container_name: manticore
-    image: manticoresearch/manticore:6.3.8
+    image: docker.io/manticoresearch/manticore:6.3.8
     restart: always
     ports:
       - 127.0.0.1:9306:9306
@@ -60,7 +60,7 @@ services:
       - ./data:/var/lib/manticore
 
   mailer:
-    image: axllent/mailpit
+    image: docker.io/axllent/mailpit
     environment:
       MP_SMTP_BIND_ADDR: "0.0.0.0:25"
       MP_UI_BIND_ADDR: "0.0.0.0:80"

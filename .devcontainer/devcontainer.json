@@ -2,8 +2,7 @@
     "name": "BeWelcome Rox (Docker Master)",
     "dockerComposeFile": [
         "../docker-compose.yml",
-        "../docker-compose.override.yml.dist",
-        "../container-compose.yml"
+        "../docker-compose.override.yml.dist"
     ],
     "service": "php",
     "workspaceFolder": "/srv/bewelcome",

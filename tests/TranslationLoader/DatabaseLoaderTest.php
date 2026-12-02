@@ -17,6 +17,7 @@ use Symfony\Component\Translation\MessageCatalogue;
 
 /**
  * @SuppressWarnings(PHPMD.StaticAccess)
+ * @SuppressWarnings(PHPMD.TooManyPublicMethods)
  */
 class DatabaseLoaderTest extends TestCase
 {

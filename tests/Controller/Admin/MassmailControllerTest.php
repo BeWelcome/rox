@@ -10,6 +10,7 @@ use App\Repository\MemberRepository;
 use App\Service\Mailer;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
+use RuntimeException;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -62,6 +63,9 @@ class MassmailControllerTest extends TestCase
         return $entityManager;
     }
 
+    /**
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     */
     public function testAnUntranslatedNewsletterIsReportedAsAFlashAndTheLoopGoesOn(): void
     {
         $flashes = [];
@@ -100,9 +104,9 @@ class MassmailControllerTest extends TestCase
     {
         $flashes = [];
         $mailer = $this->createStub(Mailer::class);
-        $mailer->method('sendNewsletterEmail')->willThrowException(new \RuntimeException('SMTP is down'));
+        $mailer->method('sendNewsletterEmail')->willThrowException(new RuntimeException('SMTP is down'));
 
-        $this->expectException(\RuntimeException::class);
+        $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('SMTP is down');
 
         $this->controller($flashes)->testMassmailSending(

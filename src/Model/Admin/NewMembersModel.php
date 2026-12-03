@@ -21,18 +21,34 @@ class NewMembersModel
     public const int LOCAL_GREETING = 1;
     public const int GLOBAL_GREETING = 2;
 
-    /** The profile filter: everybody, a photo or text, neither */
+    /** The profile filter: everybody, a photo and a text, a photo only, a text only, neither */
     public const string PROFILE_ALL = 'all';
-    public const string PROFILE_FULL = 'full';
+    public const string PROFILE_COMPLETE = 'complete';
+    public const string PROFILE_PHOTO = 'photo';
+    public const string PROFILE_TEXT = 'text';
     public const string PROFILE_EMPTY = 'empty';
-    public const array PROFILES = [self::PROFILE_ALL, self::PROFILE_FULL, self::PROFILE_EMPTY];
+    public const array PROFILES = [self::PROFILE_ALL, self::PROFILE_COMPLETE, self::PROFILE_PHOTO, self::PROFILE_TEXT, self::PROFILE_EMPTY];
 
     /** The levels at which a member speaks a language of the language filter: a greeting in it can be understood */
     public const array LANGUAGE_LEVELS = ['mother.tongue', 'expert', 'fluent', 'intermediate'];
 
     private const int DAYS = 90;
-    /** neither a profile picture nor a text about them */
-    private const string EMPTY_PROFILE = "NOT EXISTS (SELECT 1 FROM member_photo p WHERE p.member_id = m.id) AND TRIM(COALESCE(m.AboutMe, '')) = ''";
+    /** a profile picture */
+    private const string HAS_PHOTO = 'EXISTS (SELECT 1 FROM member_photo p WHERE p.member_id = m.id)';
+    /**
+     * an "About me" in one of the profile's languages: the profile keeps it in member_translation (some rows have the
+     * field as "aboutMe", the lookup ignores case), the AboutMe column only holds what old profiles had there
+     */
+    private const string HAS_TEXT = "(EXISTS (SELECT 1 FROM member_translation mt WHERE mt.object_id = m.id AND mt.field = 'AboutMe'
+            AND TRIM(REGEXP_REPLACE(mt.content, '<[^>]*>|&nbsp;', '')) <> '')
+        OR TRIM(COALESCE(m.AboutMe, '')) <> '')";
+    /** the members each profile filter shows */
+    private const array PROFILE_CONDITIONS = [
+        self::PROFILE_COMPLETE => self::HAS_PHOTO . ' AND ' . self::HAS_TEXT,
+        self::PROFILE_PHOTO => self::HAS_PHOTO . ' AND NOT ' . self::HAS_TEXT,
+        self::PROFILE_TEXT => 'NOT ' . self::HAS_PHOTO . ' AND ' . self::HAS_TEXT,
+        self::PROFILE_EMPTY => 'NOT ' . self::HAS_PHOTO . ' AND NOT ' . self::HAS_TEXT,
+    ];
     /** the member's country, from the active address */
     private const string FROM = 'member m
             LEFT JOIN address a ON a.member_id = m.id AND a.active = 1
@@ -117,17 +133,18 @@ class NewMembersModel
      */
     public function getProfileCounts(bool $all, array $countries, array $languages = []): array
     {
+        // "all" is a reserved word: the columns are profile_<filter>
+        $sums = '';
+        foreach (self::PROFILE_CONDITIONS as $profile => $condition) {
+            $sums .= ', SUM(' . $condition . ') AS profile_' . $profile;
+        }
         $row = $this->connection->fetchAssociative(
-            'SELECT COUNT(*) AS total, SUM(' . self::EMPTY_PROFILE . ') AS empty FROM ' . self::FROM . ' WHERE ' . $this->where($all, $countries, self::PROFILE_ALL, $languages),
+            'SELECT COUNT(*) AS profile_' . self::PROFILE_ALL . $sums . ' FROM ' . self::FROM . ' WHERE ' . $this->where($all, $countries, self::PROFILE_ALL, $languages),
             $this->parameters($all, $countries, $languages),
             $this->types(),
-        ) ?: ['total' => 0, 'empty' => 0];
+        ) ?: [];
 
-        return [
-            self::PROFILE_ALL => (int) $row['total'],
-            self::PROFILE_FULL => (int) $row['total'] - (int) $row['empty'],
-            self::PROFILE_EMPTY => (int) $row['empty'],
-        ];
+        return array_combine(self::PROFILES, array_map(static fn (string $profile): int => (int) ($row['profile_' . $profile] ?? 0), self::PROFILES));
     }
 
     /**
@@ -157,8 +174,10 @@ class NewMembersModel
     {
         $rows = $this->connection->fetchAllAssociative(
             'SELECT m.id, m.Username AS username, m.created, m.Status AS status, m.Email AS email,
-                m.bewelcomed, m.AboutMe AS about_me, ' . $this->placeName('g') . ' AS place, ' . $this->placeName('c') . ' AS country,
-                EXISTS (SELECT 1 FROM member_photo p WHERE p.member_id = m.id) AS has_photo
+                m.bewelcomed, ' . self::HAS_PHOTO . ' AS has_photo, ' . self::HAS_TEXT . ' AS has_text,
+                COALESCE((SELECT mt.content FROM member_translation mt WHERE mt.object_id = m.id AND mt.field = \'AboutMe\'
+                    AND TRIM(mt.content) <> \'\' ORDER BY mt.locale = :locale DESC, mt.locale = \'en\' DESC LIMIT 1), m.AboutMe) AS about_me,
+                ' . $this->placeName('g') . ' AS place, ' . $this->placeName('c') . ' AS country
             FROM ' . self::FROM . '
             WHERE ' . $this->where($all, $countries, $profile, $languages) . '
             ORDER BY m.created ' . ($all ? 'ASC' : 'DESC') . '
@@ -176,7 +195,7 @@ class NewMembersModel
             'languages' => $languages[(int) $row['id']] ?? [],
             'signed_up' => new Carbon((string) $row['created']),
             'has_photo' => (bool) $row['has_photo'],
-            'has_text' => '' !== trim((string) $row['about_me']),
+            'has_text' => (bool) $row['has_text'],
         ], $rows);
     }
 
@@ -224,11 +243,7 @@ class NewMembersModel
             . ($all ? '' : ' AND m.bewelcomed < ' . (self::LOCAL_GREETING | self::GLOBAL_GREETING))
             . ([] === $countries ? '' : ' AND c.geoname_id IN (:countries)')
             . ([] === $languages ? '' : ' AND EXISTS (SELECT 1 FROM member_language_level fl WHERE fl.member_id = m.id AND fl.language IN (:languages) AND fl.level IN (:levels))')
-            . match ($profile) {
-                self::PROFILE_EMPTY => ' AND ' . self::EMPTY_PROFILE,
-                self::PROFILE_FULL => ' AND NOT (' . self::EMPTY_PROFILE . ')',
-                default => '',
-            };
+            . (isset(self::PROFILE_CONDITIONS[$profile]) ? ' AND ' . self::PROFILE_CONDITIONS[$profile] : '');
     }
 
     /**

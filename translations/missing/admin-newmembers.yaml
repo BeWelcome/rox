@@ -61,15 +61,18 @@ admin.newmembers.profile:
 admin.newmembers.profile.all:
   - 'All'
   - 'New members: profile filter, all members.'
-admin.newmembers.profile.full:
-  - 'Filled in'
-  - 'New members: profile filter, members with a photo or a profile text.'
+admin.newmembers.profile.complete:
+  - 'Photo & text'
+  - 'New members: profile filter, members with a photo and an About me text.'
+admin.newmembers.profile.photo:
+  - 'Photo, no text'
+  - 'New members: profile filter, members with a photo but without an About me text.'
+admin.newmembers.profile.text:
+  - 'Text, no photo'
+  - 'New members: profile filter, members with an About me text but without a photo.'
 admin.newmembers.profile.empty:
   - 'Not filled in'
   - 'New members: profile filter, members without a photo and without a profile text.'
-admin.newmembers.profile.hint:
-  - 'Not filled in: no photo and no profile text'
-  - 'New members: explains the profile filter.'
 admin.newmembers.select.all:
   - '{count, plural, one {Select the one shown} other {Select all # shown}}'
   - 'New members: the checkbox that selects every member on the page.'

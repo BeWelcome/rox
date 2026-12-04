@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d80f3fded938e056fc45e0247cd5ac2e",
+    "content-hash": "5ee39c8a0b26561c3b76df7ddc103c98",
     "packages": [
         {
             "name": "anthonymartin/geo-location",
@@ -5693,7 +5693,7 @@
         },
         {
             "name": "symfony/clock",
-            "version": "v8.2.0-BETA1",
+            "version": "v8.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/clock.git",
@@ -5746,7 +5746,7 @@
                 "time"
             ],
             "support": {
-                "source": "https://github.com/symfony/clock/tree/v8.2.0-BETA1"
+                "source": "https://github.com/symfony/clock/tree/v8.2.0"
             },
             "funding": [
                 {
@@ -5767,7 +5767,7 @@
                 }
             ],
             "time": "2026-10-12T14:32:11+00:00",
-            "published-time": "2026-11-04T12:36:04+00:00"
+            "published-time": "2026-11-28T12:13:22+00:00"
         },
         {
             "name": "symfony/config",

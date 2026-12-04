@@ -108,6 +108,7 @@ doctrine:
                 ST_X: LongitudeOne\Spatial\ORM\Query\AST\Functions\Standard\StX
                 ST_Y: LongitudeOne\Spatial\ORM\Query\AST\Functions\Standard\StY
             string_functions:
+                md5: DoctrineExtensions\Query\Mysql\Md5
                 ST_GeomFromText: LongitudeOne\Spatial\ORM\Query\AST\Functions\Standard\StGeomFromText
                 ST_Envelope: LongitudeOne\Spatial\ORM\Query\AST\Functions\Standard\StEnvelope
                 ST_Contains: LongitudeOne\Spatial\ORM\Query\AST\Functions\Standard\StContains

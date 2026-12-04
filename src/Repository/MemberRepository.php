@@ -32,6 +32,7 @@ class MemberRepository extends ServiceEntityRepository implements UserLoaderInte
     public const int ORDER_MEMBERSHIP = 10;
     public const int ORDER_COMMENTS = 12;
     public const int ORDER_DISTANCE = 14;
+    public const int ORDER_RECOMMENDED = 16;
 
     public const int DIRECTION_ASCENDING = 1;
     public const int DIRECTION_DESCENDING = 2;

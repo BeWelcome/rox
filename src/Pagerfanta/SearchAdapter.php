@@ -15,20 +15,51 @@ use App\Repository\MemberRepository;
 use App\Repository\MessageRepository;
 use App\Repository\PlacesInRectangle;
 use DateTimeImmutable;
+use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
 use Pagerfanta\Adapter\AdapterInterface;
+use Psr\Clock\ClockInterface;
 
 class SearchAdapter implements AdapterInterface
 {
+    /**
+     * The hosting interest bands of the recommended order (the slider goes from 1 to 10): 8 to 10, 4 to 7, then the
+     * rest with the members who did not set it. Provisional until the spread of the slider is known (#902).
+     */
+    private const int HOSTING_INTEREST_HIGH = 8;
+    private const int HOSTING_INTEREST_MEDIUM = 4;
+
+    /**
+     * The last visit groups of the recommended order, in days (months differ in length): within 30 days, within 180,
+     * then longer ago or never.
+     */
+    private const int RECENT_VISIT_DAYS = 30;
+    private const int LAPSED_VISIT_DAYS = 180;
+
     /** @var list<int>|null */
     private ?array $placesInRectangle = null;
+
+    /**
+     * The ISO week the recommended order is shuffled for, read once: a page runs the sorting twice (the ids, then
+     * the members), and both must use the same week.
+     */
+    private readonly string $week;
+
+    /**
+     * Monday 00:00 UTC of that week: the last visits are counted back from it, so nobody changes group mid-week.
+     */
+    private readonly DateTimeImmutable $weekStart;
 
     public function __construct(
         private readonly SearchFormRequest $searchRequest,
         private readonly EntityManagerInterface $entityManager,
         private readonly Member $currentUser,
+        ClockInterface $clock,
     ) {
+        $now = DateTimeImmutable::createFromInterface($clock->now())->setTimezone(new DateTimeZone('UTC'));
+        $this->week = $now->format('o-\\WW');
+        $this->weekStart = $now->setISODate((int) $now->format('o'), (int) $now->format('W'))->setTime(0, 0);
     }
 
     public function getNbResults(): int
@@ -332,6 +363,24 @@ class SearchAdapter implements AdapterInterface
         $direction = (MemberRepository::DIRECTION_ASCENDING === $this->searchRequest->direction) ? 'ASC' : 'DESC';
 
         switch ($this->searchRequest->order) {
+            case MemberRepository::ORDER_RECOMMENDED:
+                // Hosts first, then the fuller profiles, then the most willing to host, then the
+                // most recently active; within each of those groups, an order of its own for
+                // each searcher, the same all week.
+                $qb->orderBy("CASE WHEN m.accommodation = 'yes' THEN 1 ELSE 0 END", 'DESC')
+                    ->addOrderBy($this->profileCompletenessDql(), 'DESC')
+                    ->addOrderBy(\sprintf(
+                        'CASE WHEN m.hostingInterest >= %d THEN 2 WHEN m.hostingInterest >= %d THEN 1 ELSE 0 END',
+                        self::HOSTING_INTEREST_HIGH,
+                        self::HOSTING_INTEREST_MEDIUM
+                    ), 'DESC')
+                    ->addOrderBy('CASE WHEN m.lastActive >= :recentVisit THEN 2 WHEN m.lastActive >= :lapsedVisit THEN 1 ELSE 0 END', 'DESC')
+                    ->addOrderBy("MD5(CONCAT(m.id, ':', :recommendedSeed))", 'ASC')
+                    ->addOrderBy('m.id', 'ASC')
+                    ->setParameter('recommendedSeed', $this->currentUser->getId() . ':' . $this->week)
+                    ->setParameter('recentVisit', $this->weekStart->modify('-' . self::RECENT_VISIT_DAYS . ' days'))
+                    ->setParameter('lapsedVisit', $this->weekStart->modify('-' . self::LAPSED_VISIT_DAYS . ' days'));
+                break;
             case MemberRepository::ORDER_USERNAME:
                 $qb->orderBy('m.username', $direction);
                 break;

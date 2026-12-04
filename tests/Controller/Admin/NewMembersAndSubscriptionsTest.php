@@ -230,15 +230,51 @@ class NewMembersAndSubscriptionsTest extends WebTestCase
 
     public function testTheProfileFilterShowsMembersWithoutPhotoAndText(): void
     {
-        $this->connection()->executeStatement("UPDATE member SET AboutMe = '' WHERE id = ?", [$this->newMember]);
-        $this->connection()->executeStatement('DELETE FROM member_photo WHERE member_id = ?', [$this->newMember]);
+        $this->setProfile(photo: false, text: null);
         $this->client->loginUser($this->member('member-2'));
 
         $crawler = $this->client->request('GET', '/admin/newmembers?profile=empty');
         $this->assertResponseIsSuccessful();
         self::assertStringContainsString('is-empty', (string) $this->row($crawler, 'member-6')->attr('class'));
 
-        $crawler = $this->client->request('GET', '/admin/newmembers?profile=full');
+        foreach (['complete', 'photo', 'text'] as $profile) {
+            $crawler = $this->client->request('GET', '/admin/newmembers?profile=' . $profile);
+            self::assertCount(0, $crawler->filter('.js-new-member[data-username="member-6"]'), $profile);
+        }
+    }
+
+    /**
+     * The profile keeps its About me in member_translation, not in the old AboutMe column.
+     */
+    public function testTheProfileFilterFindsTheAboutMeTextOfTheProfile(): void
+    {
+        $this->setProfile(photo: true, text: '<p>I love hiking and cooking for guests.</p>');
+        $this->client->loginUser($this->member('member-2'));
+
+        $crawler = $this->client->request('GET', '/admin/newmembers?profile=complete');
+        $this->assertResponseIsSuccessful();
+        $row = $this->row($crawler, 'member-6');
+        self::assertStringContainsString('I love hiking and cooking for guests.', $row->filter('.c-newmembers__summary')->text());
+        self::assertCount(0, $row->filter('.c-newmembers__summary.is-missing'));
+
+        $crawler = $this->client->request('GET', '/admin/newmembers?profile=photo');
+        self::assertCount(0, $crawler->filter('.js-new-member[data-username="member-6"]'));
+    }
+
+    public function testTheProfileFilterSeparatesAPhotoWithoutTextAndATextWithoutPhoto(): void
+    {
+        $this->client->loginUser($this->member('member-2'));
+
+        $this->setProfile(photo: true, text: null);
+        $crawler = $this->client->request('GET', '/admin/newmembers?profile=photo');
+        self::assertCount(1, $this->row($crawler, 'member-6')->filter('.c-newmembers__summary.is-missing'));
+        $crawler = $this->client->request('GET', '/admin/newmembers?profile=text');
+        self::assertCount(0, $crawler->filter('.js-new-member[data-username="member-6"]'));
+
+        $this->setProfile(photo: false, text: 'Hello from Jayapura');
+        $crawler = $this->client->request('GET', '/admin/newmembers?profile=text');
+        self::assertStringContainsString('Hello from Jayapura', $this->row($crawler, 'member-6')->text());
+        $crawler = $this->client->request('GET', '/admin/newmembers?profile=photo');
         self::assertCount(0, $crawler->filter('.js-new-member[data-username="member-6"]'));
     }
 
@@ -408,6 +444,26 @@ class NewMembersAndSubscriptionsTest extends WebTestCase
         $this->client->request('GET', '/admin/subscriptions');
 
         $this->assertResponseStatusCodeSame(403);
+    }
+
+    /**
+     * The new member with or without a photo, and with this About me text (in English) or none.
+     */
+    private function setProfile(bool $photo, ?string $text): void
+    {
+        $connection = $this->connection();
+        $connection->executeStatement("UPDATE member SET AboutMe = '' WHERE id = ?", [$this->newMember]);
+        $connection->executeStatement("DELETE FROM member_translation WHERE object_id = ? AND field = 'AboutMe'", [$this->newMember]);
+        if (null !== $text) {
+            $connection->executeStatement(
+                "INSERT INTO member_translation (object_id, locale, field, content) VALUES (?, 'en', 'AboutMe', ?)",
+                [$this->newMember, $text],
+            );
+        }
+        $connection->executeStatement('DELETE FROM member_photo WHERE member_id = ?', [$this->newMember]);
+        if ($photo) {
+            $connection->executeStatement("INSERT INTO member_photo (member_id, FilePath, created) VALUES (?, 'zztest.jpg', NOW())", [$this->newMember]);
+        }
     }
 
     private function row(Crawler $crawler, string $username): Crawler

@@ -124,3 +124,4 @@
   .c-newmembers-dialog { width: 100%; max-width: none; margin: auto 0 0; border-radius: 1.25rem 1.25rem 0 0; }
   .c-newmembers-dialog__box { padding: 1.25rem; }
 }
+@media (max-width: 575.98px) { .c-newmembers__filter .c-newmembers__segments { border-radius: 1rem; } }

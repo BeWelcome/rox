@@ -448,6 +448,11 @@
 .p-act-who__faces img { width: 2.5rem; height: 2.5rem; margin-left: -0.6rem; border: 2px solid #fff; border-radius: 999px; object-fit: cover; }
 .p-act-who__faces img:first-child { margin-left: 0; }
 .p-act-who__text { display: flex; flex-direction: column; min-width: 0; gap: 0.1rem; }
+/* the ⋯ menu of the activity (Share, Edit, Cancel, Leave) at the right of the organiser */
+.p-act-who__menu { position: relative; flex-shrink: 0; margin-left: auto; }
+.p-act-who__menu .p-act-menu__list { right: 0; left: auto; z-index: 6; }
+.p-act-who__copied { position: absolute; top: calc(100% + 0.4rem); right: 0; z-index: 2; padding: 0.3rem 0.65rem; border-radius: 999px; background: #0f172a; color: #fff; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.p-act-who__copied[hidden] { display: none; }
 .p-act-who__text strong { color: #0f172a; font-size: 1rem; font-weight: 700; }
 .p-act-who__text small { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; color: #64748b; font-size: 0.875rem; }
 .p-act-who__text small a { color: #c2410c; font-weight: 700; text-decoration: none; }

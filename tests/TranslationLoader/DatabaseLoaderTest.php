@@ -93,6 +93,15 @@ class DatabaseLoaderTest extends TestCase
         $loader->load(null, 'en');
     }
 
+    public function testEntitiesBecomeCharacters(): void
+    {
+        $this->assertSame("Langues\u{a0}", DatabaseLoader::withCharacters('Langues&nbsp;'));
+        $this->assertSame("Note\u{a0}: «\u{a0}x\u{a0}» ’", DatabaseLoader::withCharacters('Note&nbsp: &laquo;&nbsp;x&nbsp;&raquo; &rsquo;'));
+        // the markup characters and ICU's braces keep their entities
+        $this->assertSame('&lt;b&gt; &amp; &quot; &#39; &#123;', DatabaseLoader::withCharacters('&lt;b&gt; &amp; &quot; &#39; &#123;'));
+        $this->assertSame('&nbspx &unknown;', DatabaseLoader::withCharacters('&nbspx &unknown;'));
+    }
+
     public function testCheckReturnedObjectTypeEnglish(): void
     {
         $english = new Word();

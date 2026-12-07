@@ -240,7 +240,7 @@ class TranslationModel
         // the database is a resource of the domains that have a file for the locale (translations/messages.de.db)
         $resource = \sprintf('%s/%s.%s.db', $this->translationsDirectory, $english->getDomain(), $locale);
 
-        return null !== $text && is_file($resource) ? $text : null;
+        return null !== $text && is_file($resource) ? DatabaseLoader::withCharacters($text) : null;
     }
 
     private function removeAndWarmupCache(string $locale): void

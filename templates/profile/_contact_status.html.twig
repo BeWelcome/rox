@@ -6,9 +6,12 @@
   (phones, above Send and Request stay) or preview (the search preview).
   Expects conversation (InboxFolders::getConversationWith) and member; link_class (the class that opens the side
   panel, js-contact-open by default).
+  A request or invitation whose stay is over (its last day before today) isn't shown: it no longer helps.
 #}
 {% set _m = conversation %}
 {% set _stay = _m.request %}
+{% set _over = _stay and (_stay.departure ?? _stay.arrival)|date('Y-m-d') < 'now'|date('Y-m-d') %}
+{% if not _over %}
 {% set _strip = (place ?? '') == 'strip' %}
 {% set _unread = _m.receiver == app.user and (_m.firstRead is null or _m.firstRead == '0000-00-00 00:00.00') %}
 {% if _stay %}
@@ -50,3 +53,4 @@
     {% if _strip %}<span class="p-pro-contact-status__open">{{ 'profile.contact.open'|trans }}</span>{% endif %}
     <i class="fas fa-chevron-right p-pro-contact-status__arrow" aria-hidden="true"></i>
 </a>
+{% endif %}

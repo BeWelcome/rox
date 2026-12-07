@@ -151,16 +151,14 @@ if (where && locationInput) {
         }
         event.preventDefault();
         event.stopPropagation();
-        if (document.activeElement === locationInput) {
-            if (locationSuggest && locationSuggest.autoComplete) {
-                locationSuggest.autoComplete.reset();
-            } else {
-                locationInput.value = '';
-            }
-            locationInput.focus();
+        // Always empty the text: clicking the cross moves the focus to it first, so the field
+        // is never the active element here, and a typed text (no place picked yet) stayed.
+        if (locationSuggest && locationSuggest.autoComplete) {
+            locationSuggest.autoComplete.reset();
         } else {
-            locationInput.focus();
+            locationInput.value = '';
         }
+        locationInput.focus();
     }, true);
     updateWhereDisplay();
 }

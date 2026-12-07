@@ -13,26 +13,38 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\NotNull;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class LanguageType extends AbstractType
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly LanguageNames $languageNames,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
+        // the languages in the language the site is read in
         $choiceLoader = function (Options $options): ChoiceLoaderInterface {
-            return ChoiceList::loader($this, new LanguageChoiceLoader($options, $this->entityManager, $this->languageNames));
+            $display = $this->translator->getLocale();
+
+            return ChoiceList::loader(
+                $this,
+                new LanguageChoiceLoader($options, $this->entityManager, $this->languageNames, $display),
+                [$display, $options['written'], $options['spoken'], $options['signed']],
+            );
         };
 
         $resolver->setDefaults([
             'choice_loader' => $choiceLoader,
-            // the language's own name (intl: "Français"), not language.Name, some of which are still HTML entities
-            // from the old site
-            'choice_label' => fn (Language $language): string => $this->languageNames->native($language->getShortCode()),
+            // the name in the site's language with the language's own name after it (intl: "Chinois (中文)"), not
+            // language.Name, some of which are still HTML entities from the old site
+            'choice_label' => fn (Language $language): string => $this->languageNames->listed(
+                $language->getShortCode(),
+                $this->translator->getLocale(),
+            ),
             'choice_value' => 'shortcode',
             'label' => 'label.language',
             'label_translation_domain' => 'messages',

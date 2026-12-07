@@ -10,7 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 /**
  * The tabs under the profile's head: on the own profile they include My notes (with the number of notes) and, for
  * members who show profile visits, the profile views after it; nobody else sees them. The notes are a tab of the
- * profile, under its head; the member menu doesn't have them any more.
+ * profile, under its head; the member menu doesn't have them any more. A single tab isn't shown.
  */
 #[Group('integration')]
 final class ProfileTabsTest extends WebTestCase
@@ -84,6 +84,21 @@ final class ProfileTabsTest extends WebTestCase
             self::assertResponseIsSuccessful();
             self::assertCount(1, $crawler->filter('.p-profile-main .p-tab-empty'), $tab);
             self::assertCount($actions, $crawler->filter('.p-tab-empty .p-tab-empty__action'), $tab);
+        }
+    }
+
+    /**
+     * A single tab (the profile alone, someone else's profile without comments, photos...) is not shown: there is
+     * nothing to switch to.
+     */
+    public function testASingleTabIsNotShown(): void
+    {
+        $client = static::createClient();
+        $client->loginUser($this->getMember('member-1'));
+        foreach (range(2, 10) as $number) {
+            $crawler = $client->request('GET', '/members/member-' . $number);
+            self::assertResponseIsSuccessful();
+            self::assertNotCount(1, $crawler->filter('.p-hero__tabs .p-hero__tab'), 'member-' . $number);
         }
     }
 

@@ -21,6 +21,7 @@ use App\Model\TripModel;
 use App\Repository\ActivityRepository;
 use App\Repository\LegRepository;
 use App\Repository\RequestRepository;
+use App\Service\VisitorsCount;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use Hidehalo\Nanoid\Client;
@@ -78,7 +79,7 @@ class LandingController extends AbstractController
 
     #[Route(path: '/widget/visitors', name: '/widget/visitors')]
     #[ReleasesSession]
-    public function getVisitors(Request $request, TripModel $tripModel): Response
+    public function getVisitors(Request $request, TripModel $tripModel, VisitorsCount $visitorsCount): Response
     {
         /** @var Member $member */
         $member = $this->getUser();
@@ -88,6 +89,7 @@ class LandingController extends AbstractController
             $radius = $tripModel->getTripsRadius($member);
         } else {
             $tripModel->setTripsRadius($member, $radius);
+            $visitorsCount->forget($member);
         }
 
         $tripLegs = $this->landingModel->getTravellersInAreaOfMember($member, $radius);

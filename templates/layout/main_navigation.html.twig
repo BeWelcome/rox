@@ -120,10 +120,12 @@
                         <span class="member-menu__label">{{ 'trips.mytrips' | trans }}</span>
                         <i class="fas fa-chevron-right member-menu__chevron" aria-hidden="true"></i>
                     </a></li>
-                    {# Visitors: the public trips of travellers coming near the member, its own page (no tab under My trips) #}
+                    {# Visitors: the public trips of travellers coming near the member, its own page (no tab under My trips), with their number #}
                     <li><a class="member-menu__item" href="{{ url('visitors') }}">
                         <span class="member-menu__icon member-menu__icon--warm" aria-hidden="true"><i class="fas fa-suitcase-rolling"></i></span>
                         <span class="member-menu__label">{{ 'trips.visitors' | trans }}</span>
+                        {% set _visitorsCount = visitors_count(loggedInMember) %}
+                        {% if _visitorsCount > 0 %}<span class="member-menu__count">{{ _visitorsCount > 99 ? '99+' : _visitorsCount }}</span>{% endif %}
                         <i class="fas fa-chevron-right member-menu__chevron" aria-hidden="true"></i>
                     </a></li>
                     {# My groups and Activities (the community menu of the top bar before) #}

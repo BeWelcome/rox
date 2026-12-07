@@ -13203,6 +13203,8 @@ body:has(.l-hello) main { background: #fffaf4; }
 #member_menu .member-menu__icon--warm { background: rgba(234, 122, 46, 0.2); color: #f39a5a; }
 #member_menu .member-menu__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #member_menu .member-menu__chevron { display: none; color: #71717a; font-size: 0.7rem; }
+/* the number of visitors next to Visitors */
+#member_menu .member-menu__count { flex-shrink: 0; min-width: 1.5rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: #f37000; color: #fff; font-size: 0.75rem; font-weight: 700; line-height: 1.3; text-align: center; }
 #member_menu.dropdown-menu.show .member-menu__logout-item { padding: 0; }
 #member_menu.dropdown-menu.show .member-menu__logout,
 #member_menu.dropdown-menu.show .member-menu__logout:hover { display: flex; justify-content: flex-start; gap: 0.75rem; width: 100%; padding: 0.45rem 0.5rem; border: 0; border-radius: 0.65rem; background: transparent; box-shadow: none; color: #a1a1aa; font-size: 0.9375rem; font-weight: 600; }

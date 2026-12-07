@@ -43,6 +43,42 @@
   {% set _langCount = 0 %}
   {% for _l in _langs %}{% if _translations[_l]|length >= _minFields %}{% set _langCount = _langCount + 1 %}{% endif %}{% endfor %}
 
+  {# Gallery third: photos matter. On someone else's profile an empty tab is hidden (unless it is the page being
+     shown); the owner keeps them all, to add content. My notes and the visitors are the owner's only (the submenu has
+     them on the own profile). A single tab (Profile alone) isn't shown: there is nothing to switch to, and the
+     language switch goes up to the actions of the head. #}
+  {% set _tabKeys = [] %}
+  {% for key in ['profile', 'comments', 'gallery', 'friends', 'forum_posts', 'mynotes', 'visitors'] %}
+    {% set _empty = items[key] is defined and items[key].count is defined and items[key].count == 0 %}
+    {% if items[key] is defined and not (_empty and not own and activeItem != key) %}
+      {% set _tabKeys = _tabKeys|merge([key]) %}
+    {% endif %}
+  {% endfor %}
+  {# The language switch: after the tabs, or with the actions of the head when there are no tabs #}
+  {% set _langSwitch %}
+          {% set _reqLang = app.request.query.get('language') %}
+          {% set _active = _reqLang is not null and _reqLang in _langs ? _reqLang : (locale in _langs ? locale : 'en') %}
+          <div class="p-lang-switch dropdown">
+            <button type="button" class="p-lang-switch__toggle dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"
+                    aria-label="{{ 'menu.language.toggle'|trans }}">
+              <i class="fas fa-globe p-lang-switch__globe" aria-hidden="true"></i>
+              <span class="p-lang-switch__prefix">{{ 'profile.in.language'|trans }}</span>
+              <span class="p-lang-switch__name" data-lang-current-name>{{ language_name(_active) }}</span>
+              <span class="p-lang-switch__code" data-lang-current-code>{{ _active|upper }}</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end p-hero__dropdown">
+              {% for _l in _langs %}
+                {% if _translations[_l]|length >= _minFields %}
+                  <li>
+                    <button type="button" class="dropdown-item p-hero__dropdown-item p-lang-option{% if _l is same as(_active) %} p-lang-option--active{% endif %}"
+                            data-lang="{{ _l }}" lang="{{ _l }}">{{ language_name(_l) }}</button>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+  {% endset %}
+
   <div class="p-pro__wrap container-lg">
 
     <div class="p-pro__head">
@@ -184,6 +220,8 @@
             </div>
           {% endif %}
         {% endif %}
+        {# No tabs under the head (the profile alone): the language switch comes here #}
+        {% if _tabKeys|length <= 1 and _langCount > 1 %}<div class="p-pro__lang-alone">{{ _langSwitch }}</div>{% endif %}
       </div>
 
       {# ── What members trust: hosting on the left, the comments by quality on the right ── #}
@@ -242,21 +280,10 @@
 </div>{# /.p-pro #}
 
 {# ── Tabs: outside the header block so that on phones they stay stuck to the top all the way down ── #}
-{# Gallery third: photos matter. On someone else's profile an empty tab is hidden (unless it is the page being
-   shown); the owner keeps them all, to add content. My notes and the visitors are the owner's only (the submenu has
-   them on the own profile). A single tab (Profile alone) isn't shown: there is nothing to switch to. #}
-{% set _tabKeys = [] %}
-{% for key in ['profile', 'comments', 'gallery', 'friends', 'forum_posts', 'mynotes', 'visitors'] %}
-  {% set _empty = items[key] is defined and items[key].count is defined and items[key].count == 0 %}
-  {% if items[key] is defined and not (_empty and not own and activeItem != key) %}
-    {% set _tabKeys = _tabKeys|merge([key]) %}
-  {% endif %}
-{% endfor %}
-{% if _tabKeys|length > 1 or _langCount > 1 %}
-  <div class="p-pro__tabs-wrap{{ _tabKeys|length > 1 ? '' : ' p-pro__tabs-wrap--no-tabs' }}">
+{% if _tabKeys|length > 1 %}
+  <div class="p-pro__tabs-wrap">
     <div class="container-lg">
       <div class="p-pro__tabs-row">
-      {% if _tabKeys|length > 1 %}
       <div class="p-hero__tabs-scroller" data-tabs-scroller>
         <button type="button" class="p-hero__tabs-arrow p-hero__tabs-arrow--prev" data-tabs-scroll="-1" tabindex="-1" aria-hidden="true">
           <i class="fas fa-chevron-left"></i>
@@ -277,31 +304,8 @@
           <i class="fas fa-chevron-right"></i>
         </button>
       </div>
-      {% endif %}
         {# The profile's languages, one shown at a time: right after the tabs #}
-        {% if _langCount > 1 %}
-          {% set _reqLang = app.request.query.get('language') %}
-          {% set _active = _reqLang is not null and _reqLang in _langs ? _reqLang : (locale in _langs ? locale : 'en') %}
-          <div class="p-lang-switch dropdown">
-            <button type="button" class="p-lang-switch__toggle dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"
-                    aria-label="{{ 'menu.language.toggle'|trans }}">
-              <i class="fas fa-globe p-lang-switch__globe" aria-hidden="true"></i>
-              <span class="p-lang-switch__prefix">{{ 'profile.in.language'|trans }}</span>
-              <span class="p-lang-switch__name" data-lang-current-name>{{ language_name(_active) }}</span>
-              <span class="p-lang-switch__code" data-lang-current-code>{{ _active|upper }}</span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end p-hero__dropdown">
-              {% for _l in _langs %}
-                {% if _translations[_l]|length >= _minFields %}
-                  <li>
-                    <button type="button" class="dropdown-item p-hero__dropdown-item p-lang-option{% if _l is same as(_active) %} p-lang-option--active{% endif %}"
-                            data-lang="{{ _l }}" lang="{{ _l }}">{{ language_name(_l) }}</button>
-                  </li>
-                {% endif %}
-              {% endfor %}
-            </ul>
-          </div>
-        {% endif %}
+        {% if _tabKeys|length > 1 and _langCount > 1 %}{{ _langSwitch }}{% endif %}
       </div>
       {# The active tab in the middle of the row before the page shows (phones, where the tabs scroll): done later by
          profile.js, the row jumped after every switch #}

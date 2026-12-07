@@ -9681,8 +9681,6 @@ a.p-pro__tile--comments:hover { border-color: #e2e8f0; background: #f8fafc; }
 .p-pro__tabs-row { display: flex; align-items: center; min-width: 0; }
 .p-pro__tabs-row > .p-hero__tabs-scroller { flex: 0 1 auto; min-width: 0; }
 .p-pro__tabs-row > .p-lang-switch { position: static; z-index: auto; flex: none; margin-left: 0.6rem; }
-/* Profile alone (no other tab): no tabs, only the language switch, on the right */
-.p-pro__tabs-wrap--no-tabs .p-pro__tabs-row { justify-content: flex-end; padding: 0.35rem 0; }
 .p-pro__tabs-row .p-lang-switch__toggle { gap: 0.4rem; padding: 0.4rem 0.6rem; border: 0; border-radius: 999px; background: none; backdrop-filter: none; color: #64748b; font-size: 0.875rem; font-weight: 600; }
 .p-pro__tabs-row .p-lang-switch__toggle:hover, .p-pro__tabs-row .p-lang-switch__toggle[aria-expanded="true"] { background: #f1f5f9; color: #0f172a; }
 .p-pro__tabs-row .p-lang-switch__toggle::after { margin-left: 0.1rem; border: 0; width: 0.4rem; height: 0.4rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-0.15rem) rotate(45deg); opacity: 0.6; vertical-align: middle; }
@@ -14977,3 +14975,15 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .p-stays__list-head { padding: 1rem 1.1rem 0.4rem; }
   .p-stays__add { margin-right: 0.85rem; }
 }
+
+/* Profile alone (no tab bar): the language switch with the actions of the head, as small as in the tab bar */
+.p-pro .p-pro__lang-alone { display: flex; justify-content: flex-end; }
+.p-pro .p-pro__lang-alone .p-lang-switch { flex-basis: auto; }
+.p-pro .p-pro__lang-alone .p-lang-switch__toggle { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.25rem; padding: 0.4rem 0.75rem; border: 1px solid #e2e8f0; border-radius: 999px; background: #fff; color: #64748b; font-size: 0.875rem; font-weight: 600; }
+.p-pro .p-pro__lang-alone .p-lang-switch__toggle:hover,
+.p-pro .p-pro__lang-alone .p-lang-switch__toggle[aria-expanded="true"] { background: #f1f5f9; color: #0f172a; }
+.p-pro .p-pro__lang-alone .p-lang-switch__prefix,
+.p-pro .p-pro__lang-alone .p-lang-switch__name { display: none; }
+.p-pro .p-pro__lang-alone .p-lang-switch__code { display: inline; }
+.p-pro .p-pro__lang-alone .p-lang-switch__globe,
+.p-pro .p-pro__lang-alone .p-lang-switch__toggle .fa-globe { display: inline-block; color: #94a3b8; font-size: 0.8rem; }

@@ -8,10 +8,13 @@
 #}
 {% set address = app.user.activeAddress %}
 {% set myCountry = address and address.location ? address.location.countryId : null %}
-{% set activeContinent = countries|keys|first %}
+{# The tabs: the member's own continent first, so it is never cut at the end of the row, then the others by number of members #}
+{% set tabs = countries|sort((a, b) => b|reduce((sum, country) => sum + country.count, 0) <=> a|reduce((sum, country) => sum + country.count, 0)) %}
+{% set activeContinent = tabs|keys|first %}
 {% for continent, list in countries %}
     {% for country in list %}{% if country.code == myCountry %}{% set activeContinent = continent %}{% endif %}{% endfor %}
 {% endfor %}
+{% if tabs is not empty %}{% set tabs = { (activeContinent): tabs[activeContinent] }|merge(tabs) %}{% endif %}
 
 <section class="c-home-section c-places-explore js-places-explore{{ inDash ?? false ? ' c-home-dash__card c-home-dash__card--explore' : '' }}" id="countries">
     <div class="c-places-explore__card">
@@ -27,7 +30,7 @@
         </div>
 
         <div class="c-places-explore__tabs" role="tablist">
-            {% for continent, list in countries %}
+            {% for continent, list in tabs %}
                 {% set name = ('places.continent.' ~ continent|lower)|trans %}
                 <button type="button" role="tab" class="c-places-explore__tab js-places-tab{% if continent == activeContinent %} is-active{% endif %}"
                         aria-selected="{{ continent == activeContinent ? 'true' : 'false' }}"

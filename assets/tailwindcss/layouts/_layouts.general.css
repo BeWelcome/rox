@@ -14380,8 +14380,9 @@ a.c-home-trip__name:hover { color: #c2410c; }
   .c-home-activity .c-home-activity__title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; -webkit-line-clamp: none; }
 }
 
-/* Activity panel title: up to 3 lines, never cut on one line (wins over .p-ped .p-ped-head__title) */
-.p-ped .p-ped-head__title.p-act-head__title { display: -webkit-box; overflow: hidden; line-height: 1.2; text-overflow: clip; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow-wrap: anywhere; }
+/* Activity panel title: the whole title, on as many lines as it takes (wins over .p-ped .p-ped-head__title and the
+   2-line clamp of _components.activities.css): a cut title hid what the activity is */
+.p-ped .p-ped-head__title.p-act-head__title { display: block; overflow: visible; line-height: 1.2; text-overflow: clip; white-space: normal; -webkit-line-clamp: unset; overflow-wrap: anywhere; }
 
 /* Visitors card, a row: the dates in orange, the nights in grey brackets, the title and text in grey */
 .c-home-dash .c-home-visit__when { gap: 0 0.4rem; }

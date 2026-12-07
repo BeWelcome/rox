@@ -377,7 +377,6 @@ class CommentController extends AbstractController
         $commentCounts = $commentRepository->getCommentsCountMemberByQuality($member);
 
         return $this->render('profile/comments.html.twig', [
-            'use_lightbox' => false,
             'status_form' => $profileModel->getStatusForm($loggedInMember, $member),
             'type' => $type,
             'member' => $member,

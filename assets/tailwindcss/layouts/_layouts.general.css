@@ -8755,29 +8755,11 @@ main:has(.l-hello) { margin-top: 0 !important; margin-bottom: 0; padding-bottom:
   .l-hello__stat-go { display: none; }
 }
 
-/* Trips pages (visitors, new and edit trip): page head with the trips tabs, white cards. */
+/* Trips pages (my trips, visitors, new and edit trip): page head, white cards. */
 .p-trips { box-sizing: border-box; max-width: 992px; margin: 1.5rem auto 3rem; padding: 0 1rem; color: #0f172a; }
 .p-trips__head { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem; }
 .p-trips__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .p-trips .p-trips__title { margin: 0; color: #0f172a; font-size: 1.75rem; font-weight: 700; }
-/* Tabs underlined like the home page ones (My trips, Visitors) */
-.p-trips__tabs { display: flex; gap: 1.75rem; overflow-x: auto; border-bottom: 1px solid #e2e8f0; scrollbar-width: none; }
-.p-trips__tabs::-webkit-scrollbar { display: none; }
-.p-trips__tab,
-.p-trips__tab:hover {
-  flex-shrink: 0;
-  margin-bottom: -1px;
-  padding: 0.6rem 0 0.7rem;
-  border-bottom: 3px solid transparent;
-  color: #64748b;
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.p-trips__tab:hover { border-bottom-color: #e2e8f0; color: #334155; }
-.p-trips__tab.is-active { border-bottom-color: #f37000; color: #0f172a; }
-.p-trips__tab:focus-visible { outline: none; box-shadow: inset 0 -3px 0 rgba(243, 112, 0, 0.35); }
 .p-trips__new,
 .p-trips__new:hover {
   display: inline-flex;

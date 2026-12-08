@@ -21,6 +21,8 @@ use App\Model\TripModel;
 use App\Repository\ActivityRepository;
 use App\Repository\LegRepository;
 use App\Repository\RequestRepository;
+use App\Service\VisitorsCount;
+use App\Utilities\AllowContactCheck;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use Hidehalo\Nanoid\Client;
@@ -78,7 +80,7 @@ class LandingController extends AbstractController
 
     #[Route(path: '/widget/visitors', name: '/widget/visitors')]
     #[ReleasesSession]
-    public function getVisitors(Request $request, TripModel $tripModel): Response
+    public function getVisitors(Request $request, TripModel $tripModel, VisitorsCount $visitorsCount): Response
     {
         /** @var Member $member */
         $member = $this->getUser();
@@ -88,6 +90,7 @@ class LandingController extends AbstractController
             $radius = $tripModel->getTripsRadius($member);
         } else {
             $tripModel->setTripsRadius($member, $radius);
+            $visitorsCount->forget($member);
         }
 
         $tripLegs = $this->landingModel->getTravellersInAreaOfMember($member, $radius);
@@ -179,6 +182,7 @@ class LandingController extends AbstractController
         PlacesModel $placesModel,
         Request $request,
         FormFactoryInterface $formFactory,
+        AllowContactCheck $allowContactCheck,
     ): Response {
         if (!$this->isGranted('IS_AUTHENTICATED_REMEMBERED')) {
             throw $this->createAccessDeniedException();
@@ -234,6 +238,8 @@ class LandingController extends AbstractController
             'visitorsCount' => $this->getVisitorsCount($tripModel, $member),
             'activityCount' => $this->getUpcomingAroundLocationCount($member, $onlineActivities),
             'groupsTodayCount' => $this->landingModel->getGroupThreadsWithPostsTodayCount($member),
+            // No profile picture: a line under the banner asks for one (landing/widget/photo_alert.html.twig)
+            'hasProfilePicture' => $allowContactCheck->checkIfMemberHasProfilePicture($member),
         ] + $this->getRequestAlert($member));
 
         return $content;

@@ -44,6 +44,8 @@
       {% include 'profile/edit.header.html.twig' with {profile_languages: profile_languages, active_locale: active_locale} %}
 
       <div class="p-pe__body container-lg">
+        {# No profile picture yet: the same line as on the home asks for one #}
+        {% if hasProfilePicture is defined and not hasProfilePicture %}<div class="p-pe__photo-alert">{% include 'landing/widget/photo_alert.html.twig' %}</div>{% endif %}
         {% for profile_language in profile_languages %}
           {% include 'profile/edit.content.html.twig' with {profile_language: profile_language, translated_fields: translated_fields, active_locale: active_locale} %}
         {% endfor %}

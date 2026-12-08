@@ -8,6 +8,12 @@ export function initializeTomSelects(cssClass = ".js-tom-select") {
     document
         .querySelectorAll(cssClass)
         .forEach((element) => {
+            // Once only, and only on the field itself: Tom Select gives its wrapper the field's classes, so a second
+            // call (this bundle starts them on load, a page may call again) made a second, broken box from the
+            // wrapper: no texts ("undefined" for no results) and an empty field under the real one.
+            if (element.tomselect || !['SELECT', 'INPUT'].includes(element.tagName)) {
+                return;
+            }
             try {
                 const tomSelectOptions = element.dataset;
 

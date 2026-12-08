@@ -220,3 +220,150 @@ if (dialog) {
 }
 
 updateSelection();
+
+/* The filters' fold: open or closed as the volunteer left it */
+document.querySelectorAll('.js-newmembers-fold').forEach((fold) => {
+    const key = 'newmembers.filters.open';
+    try {
+        if (localStorage.getItem(key) === '1') {
+            fold.open = true;
+        }
+        fold.addEventListener('toggle', () => localStorage.setItem(key, fold.open ? '1' : '0'));
+    } catch {
+        // no storage (private mode): closed each time
+    }
+});
+
+/* Select mode: "Select" shows the checkboxes and the greeting bar, "Cancel" hides them and clears the selection */
+const card = document.querySelector('.js-newmembers-card');
+const selectToggle = document.querySelector('.js-newmembers-select');
+if (card && selectToggle) {
+    const label = selectToggle.querySelector('span');
+    card.classList.add('has-select-mode');
+    selectToggle.hidden = false;
+    selectToggle.addEventListener('click', () => {
+        const on = card.classList.toggle('is-selecting');
+        selectToggle.classList.toggle('is-active', on);
+        selectToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+        label.textContent = on ? selectToggle.dataset.cancel : selectToggle.dataset.select;
+        if (!on) {
+            picks.forEach((pick) => {
+                pick.checked = false;
+            });
+            updateSelection();
+        }
+    });
+}
+
+/* A long text: three lines, then Read more / Show less */
+document.querySelectorAll('.js-newmembers-summary').forEach((summary) => {
+    const more = summary.parentElement.querySelector('.js-newmembers-more');
+    if (!more || summary.scrollHeight <= summary.clientHeight + 1) {
+        return;
+    }
+    more.hidden = false;
+    more.addEventListener('click', () => {
+        const open = summary.parentElement.classList.toggle('is-open');
+        more.textContent = open ? more.dataset.less : more.dataset.more;
+    });
+});
+
+/* Display: the details the cards show, everything by default; the hidden ones are kept in the browser */
+const display = document.querySelector('.js-newmembers-display');
+if (card && display) {
+    const key = 'newmembers.display.hidden';
+    const boxes = [...display.querySelectorAll('input[type="checkbox"]')];
+    let hidden = [];
+    try {
+        hidden = JSON.parse(localStorage.getItem(key) || '[]');
+    } catch {
+        hidden = [];
+    }
+    const apply = () => {
+        boxes.forEach((box) => {
+            card.classList.toggle(`hide-${box.value}`, !box.checked);
+        });
+    };
+    boxes.forEach((box) => {
+        box.checked = !hidden.includes(box.value);
+        box.addEventListener('change', () => {
+            apply();
+            try {
+                localStorage.setItem(key, JSON.stringify(boxes.filter((item) => !item.checked).map((item) => item.value)));
+            } catch {
+                // no storage (private mode): for this visit only
+            }
+        });
+    });
+    apply();
+    display.hidden = false;
+    document.addEventListener('click', (event) => {
+        if (display.open && !display.contains(event.target)) {
+            display.open = false;
+        }
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && display.open) {
+            display.open = false;
+            display.querySelector('summary').focus();
+        }
+    });
+}
+
+/* The searched text marked on the cards, as the server finds it (anywhere, case aside); a bio with a mark opens */
+const findField = document.querySelector('#c-newmembers-q');
+const searched = findField ? findField.value.trim() : '';
+if (searched !== '') {
+    const regexp = new RegExp(searched.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'giu');
+    document.querySelectorAll('.c-newmembers__name a, .c-newmembers__meta, .c-newmembers__email, .c-newmembers__summary').forEach((part) => {
+        const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) {
+            nodes.push(walker.currentNode);
+        }
+        nodes.forEach((node) => {
+            const text = node.nodeValue;
+            regexp.lastIndex = 0;
+            if (!regexp.test(text)) {
+                return;
+            }
+            const fragment = document.createDocumentFragment();
+            let last = 0;
+            text.replace(regexp, (match, offset) => {
+                fragment.append(text.slice(last, offset));
+                const mark = document.createElement('mark');
+                mark.className = 'c-newmembers__mark';
+                mark.textContent = match;
+                fragment.append(mark);
+                last = offset + match.length;
+                return match;
+            });
+            fragment.append(text.slice(last));
+            node.replaceWith(fragment);
+        });
+    });
+    document.querySelectorAll('.c-newmembers__bio').forEach((bio) => {
+        const more = bio.querySelector('.js-newmembers-more');
+        if (bio.querySelector('.c-newmembers__mark') && more && !more.hidden) {
+            more.click();
+        }
+    });
+}
+
+/* The search's cross: shown with text in the field; empties it, or shows the whole list again after a search */
+const findClear = document.querySelector('.js-newmembers-find-clear');
+if (findField && findClear) {
+    findField.addEventListener('input', () => {
+        findClear.hidden = findField.value === '' && findClear.dataset.searched !== '1';
+    });
+    findClear.addEventListener('click', () => {
+        if (findClear.dataset.searched === '1') {
+            window.location.href = findClear.dataset.href;
+
+            return;
+        }
+        findField.value = '';
+        findClear.hidden = true;
+        findField.focus();
+    });
+}

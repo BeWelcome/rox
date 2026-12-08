@@ -12,6 +12,7 @@ use App\Form\TripRadiusType;
 use App\Form\TripType;
 use App\Model\TripModel;
 use App\Repository\LegRepository;
+use App\Service\VisitorsCount;
 use App\Utilities\ActiveMemberTrait;
 use App\Utilities\TranslatedFlashTrait;
 use App\Utilities\TranslatorTrait;
@@ -230,11 +231,12 @@ class TripController extends AbstractController
 
     #[Route(path: '/trip/leg/{id}/hide', name: 'trip_hide', requirements: ['id' => '\d+'], methods: ['POST'])]
     #[IsCsrfTokenValid('hide_leg')]
-    public function hideLeg(Request $request, Leg $leg): RedirectResponse
+    public function hideLeg(Request $request, Leg $leg, VisitorsCount $visitorsCount): RedirectResponse
     {
         /** @var Member $member */
         $member = $this->getUser();
         $this->tripModel->markLegAsHidden($member, $leg);
+        $visitorsCount->forget($member);
 
         if ('homepage' === $request->request->get('redirectTo')) {
             return $this->redirectToRoute('homepage', ['_fragment' => 'visitors']);
@@ -249,10 +251,13 @@ class TripController extends AbstractController
     #[Route(path: '/visitors/{page}', name: 'visitors', requirements: ['page' => '\d+'])]
     public function tripsInArea(
         Request $request,
+        VisitorsCount $visitorsCount,
         int $page = 1,
     ): Response {
         /** @var Member $host */
         $host = $this->getUser();
+        // the count in the member menu is counted again on this page (new radius, new trips)
+        $visitorsCount->forget($host);
 
         $radius = $this->tripModel->getTripsRadius($host);
         $radiusForm = $this->createForm(TripRadiusType::class, [

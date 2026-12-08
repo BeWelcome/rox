@@ -8,7 +8,11 @@ import 'croppie/croppie.css';
  * a 500 px square; then the edit page is loaded again (the whole window when the page is
  * in the side panel of the edit page).
  */
-const member = document.getElementById('member').value;
+const memberField = document.getElementById('member');
+const member = memberField.value;
+// Without a picture yet the frame starts empty (not the site's empty avatar) and asks to choose one
+const hasPicture = memberField.dataset.hasPicture !== '0';
+const editor = document.querySelector('.p-avatar-edit');
 const avatarContainer = document.getElementById('avatar_container');
 const stage = avatarContainer.parentElement;
 const editUrl = '/members/' + member + '/edit';
@@ -36,7 +40,7 @@ const start = () => {
     const size = Math.max(160, Math.min(width, height) - 56);
     try {
         croppie = new Croppie(avatarContainer, {
-            url: '/members/avatar/' + member + '/original',
+            ...(hasPicture ? { url: '/members/avatar/' + member + '/original' } : {}),
             viewport: { width: size, height: size, type: 'circle' },
             boundary: { width, height },
             enableOrientation: true,
@@ -73,9 +77,23 @@ const startWhenSized = () => {
     });
     observer.observe(stage);
 };
-startWhenSized();
+// Without a picture the frame starts once one is picked: the empty zone is taller than the frame's stage
+if (hasPicture) {
+    startWhenSized();
+}
 
-const bind = (url) => (croppie ? croppie.bind({ url }).then(paintZoomer).catch((error) => console.error('[avatar] the photo could not be shown', error)) : null);
+const bind = (url) => {
+    if (editor.classList.contains('is-empty')) {
+        editor.classList.remove('is-empty');
+        if (!croppie) {
+            start();
+        }
+    }
+    if (!croppie) {
+        return null;
+    }
+    return croppie.bind({ url }).then(paintZoomer).catch((error) => console.error('[avatar] the photo could not be shown', error));
+};
 
 document.getElementById('avatar-rotate').addEventListener('click', () => croppie && croppie.rotate(-90));
 
@@ -87,14 +105,14 @@ document.querySelectorAll('[data-image-id]').forEach((image) => {
     });
 });
 
-document.getElementById('avatar-file').addEventListener('change', (event) => {
+document.querySelectorAll('.js-avatar-file').forEach((field) => field.addEventListener('change', (event) => {
     const input = event.target;
     if (input.files && input.files[0]) {
         const reader = new FileReader();
         reader.onload = (loaded) => bind(loaded.target.result);
         reader.readAsDataURL(input.files[0]);
     }
-});
+}));
 
 const save = document.getElementById('avatar-update');
 save.addEventListener('click', () => {

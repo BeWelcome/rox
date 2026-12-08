@@ -18,13 +18,25 @@
   The profile picture: the photo in a round frame to drag and zoom, a rotate button, the
   photos of the gallery to pick from, then "Choose another" (a file) and "Save photo"
   (profile/avatar.js).
+  Without a picture yet (hasPicture): no empty avatar to crop, the frame asks to choose a photo; the tools
+  and Save show once one is picked (a file or one of the gallery).
 #}
 {% block subpage_body %}
-  <div class="p-avatar-edit">
-    <input id="member" name="member" type="hidden" value="{{ member.username }}">
+  <div class="p-avatar-edit{% if not hasPicture %} is-empty{% endif %}">
+    <input id="member" name="member" type="hidden" value="{{ member.username }}" data-has-picture="{{ hasPicture ? '1' : '0' }}">
     <div class="p-avatar-edit__stage">
       <div id="avatar_container" class="p-avatar-edit__crop"></div>
       <span class="p-avatar-edit__hint"><i class="fas fa-crosshairs" aria-hidden="true"></i> {{ 'profile.edit.avatar.drag'|trans }}</span>
+      {% if not hasPicture %}
+        <label class="p-avatar-edit__empty">
+          <span class="p-avatar-edit__empty-icon" aria-hidden="true"><i class="fas fa-camera"></i></span>
+          <strong class="p-avatar-edit__empty-title">{{ 'profile.edit.avatar.empty'|trans }}</strong>
+          <span class="p-avatar-edit__empty-text">{{ 'profile.edit.avatar.empty.hint'|trans }}</span>
+          <span class="p-avatar-edit__empty-btn"><i class="fas fa-images" aria-hidden="true"></i> {{ 'profile.edit.avatar.choose.first'|trans }}</span>
+          {# Hidden (no "No file chosen" tooltip): the whole zone is its label #}
+          <input class="visually-hidden js-avatar-file" type="file" accept="image/*">
+        </label>
+      {% endif %}
     </div>
 
     <div class="p-avatar-edit__tools">
@@ -52,7 +64,7 @@
     <div class="p-avatar-edit__actions p-ped-foot">
       <label class="p-ped-foot__cancel p-avatar-edit__choose">
         <i class="fas fa-images" aria-hidden="true"></i> {{ 'profile.edit.avatar.choose'|trans }}
-        <input id="avatar-file" class="p-avatar-edit__file" type="file" accept="image/*">
+        <input id="avatar-file" class="p-avatar-edit__file js-avatar-file" type="file" accept="image/*">
       </label>
       <button type="button" id="avatar-update" class="o-button p-ped-foot__save">
         <i class="fas fa-check" aria-hidden="true"></i> {{ 'profile.edit.avatar.save'|trans }}

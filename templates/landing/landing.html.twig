@@ -129,6 +129,8 @@
 
 {# Requests to answer: reloaded by landing.js when the side panel closes #}
 <div class="l-hello-alert-wrap js-home-alert">{% include 'landing/widget/request_alert.html.twig' %}</div>
+{# No profile picture yet: asks for one #}
+{% if hasProfilePicture is defined and not hasProfilePicture %}<div class="l-hello-alert-wrap">{% include 'landing/widget/photo_alert.html.twig' %}</div>{% endif %}
 
 {#
   The cards of the dashboard: messages, members coming to the member's area (one trip at a

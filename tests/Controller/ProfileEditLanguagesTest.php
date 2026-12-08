@@ -4,6 +4,7 @@ namespace App\Tests\Controller;
 
 use App\Entity\Member;
 use App\Service\LanguageNames;
+use Collator;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\Group;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -75,9 +76,10 @@ class ProfileEditLanguagesTest extends WebTestCase
         });
     }
 
-    public function testTheAddLanguagePageNamesTheLanguagesByTheirOwnNames(): void
+    public function testTheAddLanguagePageNamesTheLanguagesInTheSiteLanguage(): void
     {
-        // a new profile language: the written languages by their own names, without the HTML entities of language.Name
+        // a new profile language: the written languages by their name in the site's language with their own name after
+        // it ("German (Deutsch)"), sorted by it as the old site did, without the HTML entities of language.Name
         $client = static::createClient();
         $member = static::getContainer()->get(EntityManagerInterface::class)
             ->getRepository(Member::class)->findOneBy(['username' => 'member-2']);
@@ -90,13 +92,13 @@ class ProfileEditLanguagesTest extends WebTestCase
         $options = $crawler->filter('select[name="add_language_form[language]"] option[value!=""]');
         self::assertGreaterThan(0, $options->count());
         $labels = $options->each(static function ($option) use ($names) {
-            self::assertSame($names->native((string) $option->attr('value')), trim($option->text()));
+            self::assertSame($names->listed((string) $option->attr('value'), 'en'), trim($option->text()));
             self::assertStringNotContainsString('&#', $option->html());
 
             return trim($option->text());
         });
         $sorted = $labels;
-        sort($sorted);
+        new Collator('en')->sort($sorted);
         self::assertSame($sorted, $labels);
         self::assertSame(
             static::getContainer()->get(TranslatorInterface::class)->trans('profile.edit.add.translation'),

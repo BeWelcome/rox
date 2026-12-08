@@ -8755,29 +8755,11 @@ main:has(.l-hello) { margin-top: 0 !important; margin-bottom: 0; padding-bottom:
   .l-hello__stat-go { display: none; }
 }
 
-/* Trips pages (visitors, new and edit trip): page head with the trips tabs, white cards. */
+/* Trips pages (my trips, visitors, new and edit trip): page head, white cards. */
 .p-trips { box-sizing: border-box; max-width: 992px; margin: 1.5rem auto 3rem; padding: 0 1rem; color: #0f172a; }
 .p-trips__head { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem; }
 .p-trips__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .p-trips .p-trips__title { margin: 0; color: #0f172a; font-size: 1.75rem; font-weight: 700; }
-/* Tabs underlined like the home page ones (My trips, Visitors) */
-.p-trips__tabs { display: flex; gap: 1.75rem; overflow-x: auto; border-bottom: 1px solid #e2e8f0; scrollbar-width: none; }
-.p-trips__tabs::-webkit-scrollbar { display: none; }
-.p-trips__tab,
-.p-trips__tab:hover {
-  flex-shrink: 0;
-  margin-bottom: -1px;
-  padding: 0.6rem 0 0.7rem;
-  border-bottom: 3px solid transparent;
-  color: #64748b;
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.p-trips__tab:hover { border-bottom-color: #e2e8f0; color: #334155; }
-.p-trips__tab.is-active { border-bottom-color: #f37000; color: #0f172a; }
-.p-trips__tab:focus-visible { outline: none; box-shadow: inset 0 -3px 0 rgba(243, 112, 0, 0.35); }
 .p-trips__new,
 .p-trips__new:hover {
   display: inline-flex;
@@ -9612,7 +9594,7 @@ main:has(.p-pro) { margin-top: 0 !important; background: #f4f5f7; }
 .p-pro__place a:hover { text-decoration: underline; }
 .p-pro__place .p-pro__city { color: #0f172a; font-weight: 700; }
 .p-pro__place--empty { color: #94a3b8; }
-.p-pro__occupation { color: #334155; }
+.p-pro__occupation { color: #9a3412; font-weight: 600; }
 .p-pro .p-pro__activity { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.75rem; margin: 0.35rem 0 0; color: #64748b; font-size: 0.9375rem; }
 .p-pro .p-pro__meta { color: #334155; font-size: 1rem; }
 .p-pro__status { display: inline-flex; align-items: center; gap: 0.4rem; color: #475569; }
@@ -11708,6 +11690,8 @@ svg.p-pe-account__eye-on, svg.p-pe-account__eye-off { display: none; }
 .p-sf .p-location-search .o-input { height: 3rem; border-radius: 0.9rem; background: #f8fafc; }
 .p-sf .p-location-search .o-input:focus { background: #fff; }
 .p-sf-map { margin-bottom: 1.5rem; }
+/* Its own stacking context: the map's layers (Leaflet z-index 400 to 1000) stay under the sticky Save bar */
+.p-sf .p-sf-map { isolation: isolate; }
 .p-sf .p-sf-map .p-location-map { height: 16rem; }
 
 /* Can you host? and how keen (the steps of the window of the edit page, in the page) */
@@ -13221,6 +13205,8 @@ body:has(.l-hello) main { background: #fffaf4; }
 #member_menu .member-menu__icon--warm { background: rgba(234, 122, 46, 0.2); color: #f39a5a; }
 #member_menu .member-menu__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #member_menu .member-menu__chevron { display: none; color: #71717a; font-size: 0.7rem; }
+/* the number of visitors next to Visitors: a round badge (a pill from two digits) */
+#member_menu .member-menu__count { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; box-sizing: border-box; min-width: 1.375rem; height: 1.375rem; padding: 0 0.3rem; border-radius: 999px; background: #f37000; color: #fff; font-size: 0.75rem; font-weight: 700; line-height: 1; }
 #member_menu.dropdown-menu.show .member-menu__logout-item { padding: 0; }
 #member_menu.dropdown-menu.show .member-menu__logout,
 #member_menu.dropdown-menu.show .member-menu__logout:hover { display: flex; justify-content: flex-start; gap: 0.75rem; width: 100%; padding: 0.45rem 0.5rem; border: 0; border-radius: 0.65rem; background: transparent; box-shadow: none; color: #a1a1aa; font-size: 0.9375rem; font-weight: 600; }
@@ -14396,8 +14382,9 @@ a.c-home-trip__name:hover { color: #c2410c; }
   .c-home-activity .c-home-activity__title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; -webkit-line-clamp: none; }
 }
 
-/* Activity panel title: up to 3 lines, never cut on one line (wins over .p-ped .p-ped-head__title) */
-.p-ped .p-ped-head__title.p-act-head__title { display: -webkit-box; overflow: hidden; line-height: 1.2; text-overflow: clip; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow-wrap: anywhere; }
+/* Activity panel title: the whole title, on as many lines as it takes (wins over .p-ped .p-ped-head__title and the
+   2-line clamp of _components.activities.css): a cut title hid what the activity is */
+.p-ped .p-ped-head__title.p-act-head__title { display: block; overflow: visible; line-height: 1.2; text-overflow: clip; white-space: normal; -webkit-line-clamp: unset; overflow-wrap: anywhere; }
 
 /* Visitors card, a row: the dates in orange, the nights in grey brackets, the title and text in grey */
 .c-home-dash .c-home-visit__when { gap: 0 0.4rem; }
@@ -14990,4 +14977,73 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .p-stays__bar-avatar, .p-stays__bar-name { display: none; }
   .p-stays__list-head { padding: 1rem 1.1rem 0.4rem; }
   .p-stays__add { margin-right: 0.85rem; }
+}
+
+/* Profile alone (no tab bar): the language switch with the actions of the head, as small as in the tab bar */
+.p-pro .p-pro__lang-alone { display: flex; justify-content: flex-end; }
+.p-pro .p-pro__lang-alone .p-lang-switch { flex-basis: auto; }
+.p-pro .p-pro__lang-alone .p-lang-switch__toggle { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.25rem; padding: 0.4rem 0.75rem; border: 1px solid #e2e8f0; border-radius: 999px; background: #fff; color: #64748b; font-size: 0.875rem; font-weight: 600; }
+.p-pro .p-pro__lang-alone .p-lang-switch__toggle:hover,
+.p-pro .p-pro__lang-alone .p-lang-switch__toggle[aria-expanded="true"] { background: #f1f5f9; color: #0f172a; }
+.p-pro .p-pro__lang-alone .p-lang-switch__prefix,
+.p-pro .p-pro__lang-alone .p-lang-switch__name { display: none; }
+.p-pro .p-pro__lang-alone .p-lang-switch__code { display: inline; }
+.p-pro .p-pro__lang-alone .p-lang-switch__globe,
+.p-pro .p-pro__lang-alone .p-lang-switch__toggle .fa-globe { display: inline-block; color: #94a3b8; font-size: 0.8rem; }
+/* Phones (not tablets), profile tab: the photo edge to edge at the top of the page (profile/header.html.twig),
+   held in place while the white panel of the profile, rounded on top, slides up over it. No hosting ring
+   there: "Can host" says it under the name. */
+.p-pro-photo { display: none; }
+@media (max-width: 575.98px) {
+  /* Held under the site bar (sticky, 64px high) */
+  .p-pro-photo { position: sticky; top: 64px; z-index: 0; display: block; aspect-ratio: 1 / 1; background: #e2e8f0; }
+  .p-pro-photo__link { display: block; height: 100%; cursor: zoom-in; }
+  .p-pro-photo__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* Everything after the photo goes over it */
+  .p-pro-photo ~ .p-pro,
+  .p-pro-photo ~ .container-lg { position: relative; z-index: 1; }
+  .p-pro-photo ~ .container-lg { background: var(--bs-body-bg, #fff); }
+  .p-pro-photo + .p-pro { margin-top: -1.5rem; border-radius: 1.5rem 1.5rem 0 0; background: #fff; box-shadow: 0 -6px 18px rgba(15, 23, 42, 0.12); }
+  .p-pro-photo + .p-pro .p-pro__wrap { padding-top: 1.25rem; }
+  .p-pro-photo + .p-pro .p-pro__avatar { display: none; }
+  /* Half-pixel heights left hairlines of the photo between the panel, the tabs and the content: white edges cover them */
+  .p-pro-photo ~ .p-pro__tabs-wrap { box-shadow: 0 -1px 0 #fff, 0 1px 0 #fff; }
+  .p-pro-photo + .p-pro .p-pro__head { grid-template-areas: "info actions" "trust trust" "facts facts" "admin admin"; grid-template-columns: minmax(0, 1fr) auto; }
+}
+/* Profile picture editor without a picture yet: the frame asks to choose a photo, the tools and Save come once one is picked */
+.p-avatar-edit__empty { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; padding: 1.5rem; background: #f8fafc; color: #334155; text-align: center; cursor: pointer; }
+.p-avatar-edit__empty:hover { background: #fff8f1; }
+.p-avatar-edit__empty-icon { display: inline-flex; align-items: center; justify-content: center; width: 5.5rem; height: 5.5rem; margin-bottom: 0.4rem; border: 2px dashed #f3b882; border-radius: 50%; background: #fff; color: #ea7a2e; font-size: 1.8rem; }
+.p-avatar-edit__empty-title { color: #0f172a; font-size: 1.15rem; font-weight: 700; }
+.p-avatar-edit__empty-text { max-width: 18rem; color: #64748b; font-size: 0.9rem; line-height: 1.4; }
+/* The zone takes the height of the window (the side panel), the button says what a tap does */
+.p-avatar-edit.is-empty .p-avatar-edit__stage { height: calc(100dvh - 13rem); min-height: 22rem; }
+.p-avatar-edit__empty-btn { display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 1rem; padding: 0.85rem 1.6rem; border-radius: 999px; background: #ea7a2e; color: #fff; font-size: 1rem; font-weight: 700; box-shadow: 0 4px 12px rgba(234, 122, 46, 0.3); }
+.p-avatar-edit__empty:hover .p-avatar-edit__empty-btn { background: #c2410c; }
+.p-avatar-edit:not(.is-empty) .p-avatar-edit__empty,
+.p-avatar-edit.is-empty .p-avatar-edit__hint,
+.p-avatar-edit.is-empty .p-avatar-edit__tools,
+.p-avatar-edit.is-empty .p-avatar-edit__actions { display: none; }
+/* Profile gallery: "+N" over the 4th tile when the member has more photos (the viewer shows them all) */
+.p-pro-gallery__item[hidden] { display: none; }
+.p-pro-gallery__item--more { position: relative; overflow: hidden; }
+.p-pro-gallery__more { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: inherit; background: rgba(15, 23, 42, 0.5); color: #fff; font-size: 1.5rem; font-weight: 700; }
+.p-pro-gallery__item--more:hover .p-pro-gallery__more { background: rgba(15, 23, 42, 0.6); }
+/* Phones, profile photo: as the panel slides up, the photo zooms in and darkens (a little blur at the end), tied
+   to the page scroll. Browsers without scroll-driven animations keep it still. */
+@media (max-width: 575.98px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .p-pro-photo { overflow: hidden; background: #0f172a; }
+    .p-pro-photo__img {
+      transform-origin: 50% 35%;
+      animation: p-pro-photo-back linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vw;
+    }
+  }
+}
+@keyframes p-pro-photo-back {
+  0% { transform: scale(1); filter: brightness(1) blur(0); }
+  70% { filter: brightness(0.55) blur(0); }
+  100% { transform: scale(1.25); filter: brightness(0.3) blur(3px); }
 }

@@ -10,40 +10,6 @@
 {% set _can_edit = is_granted('ACTIVITY_EDIT', activity) %}
 {% set _can_cancel = is_granted('ACTIVITY_CANCEL', activity) %}
 {% set _can_leave = attendee and not activity.organizer(member) %}
-{#- The organiser's buttons under the facts; for the others, ⋯ alone goes to the end (Share is in the head, by the cross) -#}
-{% set _has_actions = _can_edit or _can_cancel or _can_leave %}
-{% set _actions %}
-<div class="p-act-actions{{ _can_edit ? '' : ' p-act-actions--end' }}">
-    {% if _can_edit %}
-        <a class="p-act-btn p-act-btn--wide" href="{{ path('activities_edit', { id: activity.id }|merge(_embed)) }}"><i class="fas fa-pen" aria-hidden="true"></i> {{ 'activities.panel.edit'|trans }}</a>
-    {% endif %}
-    {% if (_can_cancel) or _can_leave %}
-        <div class="p-act-menu">
-            <button type="button" class="p-act-btn p-act-btn--round js-act-menu" aria-haspopup="true" aria-expanded="false" aria-label="{{ 'activities.panel.more'|trans }}">
-                <i class="fas fa-ellipsis" aria-hidden="true"></i>
-            </button>
-            <div class="p-act-menu__list" hidden>
-                {% if _can_cancel %}
-                    {% if activity.cancelled %}
-                        <form method="post" action="{{ path('activity_reactivate', { id: activity.id }|merge(_embed)) }}">
-                            <input type="hidden" name="_token" value="{{ csrf_token('activity_reactivate') }}">
-                            <button type="submit" class="p-act-menu__item"><i class="fas fa-rotate-left" aria-hidden="true"></i> {{ 'activityuncancel'|trans }}</button>
-                        </form>
-                    {% else %}
-                        <button type="button" class="p-act-menu__item p-act-menu__item--danger" data-micromodal-trigger="cancelActivity"><i class="fas fa-ban" aria-hidden="true"></i> {{ 'activitycancel'|trans }}</button>
-                    {% endif %}
-                {% endif %}
-                {% if _can_leave %}
-                    <form method="post" action="{{ path('activity_leave', { id: activity.id }|merge(_embed)) }}">
-                        <input type="hidden" name="_token" value="{{ csrf_token('activity_leave') }}">
-                        <button type="submit" class="p-act-menu__item p-act-menu__item--danger"><i class="fas fa-right-from-bracket" aria-hidden="true"></i> {{ 'activityleave'|trans }}</button>
-                    </form>
-                {% endif %}
-            </div>
-        </div>
-    {% endif %}
-</div>
-{% endset %}
 
 
 {% if activity.cancelled %}
@@ -131,9 +97,39 @@
             </small>
         {% endif %}
     </div>
+    {#- The menu of the activity: Share (the phone's share sheet, else the link copied), and the organiser's or the
+        member's actions: Edit, Cancel (or Reactivate), Leave -#}
+    <div class="p-act-who__menu">
+        <div class="p-act-menu">
+            <button type="button" class="p-act-btn p-act-btn--round js-act-menu" aria-haspopup="true" aria-expanded="false" aria-label="{{ 'activities.panel.more'|trans }}">
+                <i class="fas fa-ellipsis" aria-hidden="true"></i>
+            </button>
+            <div class="p-act-menu__list" hidden>
+                <button type="button" class="p-act-menu__item js-act-share" data-url="{{ url('activities_show', { id: activity.id }) }}" data-title="{{ activity.title }}"><i class="fas fa-share-nodes" aria-hidden="true"></i> {{ 'activities.panel.share'|trans }}</button>
+                {% if _can_edit %}
+                    <a class="p-act-menu__item" href="{{ path('activities_edit', { id: activity.id }|merge(_embed)) }}"><i class="fas fa-pen" aria-hidden="true"></i> {{ 'activities.panel.edit'|trans }}</a>
+                {% endif %}
+                {% if _can_cancel %}
+                    {% if activity.cancelled %}
+                        <form method="post" action="{{ path('activity_reactivate', { id: activity.id }|merge(_embed)) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('activity_reactivate') }}">
+                            <button type="submit" class="p-act-menu__item"><i class="fas fa-rotate-left" aria-hidden="true"></i> {{ 'activityuncancel'|trans }}</button>
+                        </form>
+                    {% else %}
+                        <button type="button" class="p-act-menu__item p-act-menu__item--danger" data-micromodal-trigger="cancelActivity"><i class="fas fa-ban" aria-hidden="true"></i> {{ 'activitycancel'|trans }}</button>
+                    {% endif %}
+                {% endif %}
+                {% if _can_leave %}
+                    <form method="post" action="{{ path('activity_leave', { id: activity.id }|merge(_embed)) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('activity_leave') }}">
+                        <button type="submit" class="p-act-menu__item p-act-menu__item--danger"><i class="fas fa-right-from-bracket" aria-hidden="true"></i> {{ 'activityleave'|trans }}</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+        <span class="p-act-share-done p-act-who__copied js-act-share-done" role="status" hidden>{{ 'activities.panel.copied'|trans }}</span>
+    </div>
 </div>
-
-{% if _can_edit %}{{ _actions }}{% endif %}
 
 <section class="p-act-section">
     <h2 class="p-act-section__title">{{ 'activities.panel.about'|trans }}</h2>
@@ -179,8 +175,6 @@
         <p class="p-activities-muted">{{ 'activities.attendees.none'|trans }}</p>
     {% endif %}
 </section>
-
-{% if not _can_edit and _has_actions %}{{ _actions }}{% endif %}
 
 {% if answerForm %}
     {% form_theme answerForm 'activity/_form_theme.html.twig' %}
@@ -235,6 +229,7 @@
     if (share) {
       share.addEventListener('click', function () {
         var url = share.dataset.url;
+        closeMenus(null);
         if (navigator.share) {
           navigator.share({ title: share.dataset.title, url: url }).catch(function () {});
           return;

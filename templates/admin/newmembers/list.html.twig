@@ -2,11 +2,12 @@
 {#
   The new members (Admin\NewMembersController): who signed up in the last 90 days. The greeting team sees the members
   who still wait for a greeting, the safety team and the checkers (all) everybody and change a status. The volunteer's
-  countries and languages (saved for them; a member must match both) and the profile filter narrow the list; members
+  countries and languages (saved for them; a member must match both), a text search and the profile filter narrow the list; members
   can be selected for one standard greeting (the dialog, a message to each of them).
   Expects members (pager), all, can_change_status, statuses, chosen and addable ({id, name, count}), chosen_languages
-  and addable_languages ({code, name, count}, counted in the chosen countries), profile, profile_counts (by profile),
-  waiting and bulk_limit.
+  and addable_languages ({code, name, count}, counted in the chosen countries), profile, search (the text searched),
+  profile_counts (by profile),
+  waiting and bulk_limit. Newest members first, for every team.
 #}
 {% set token = csrf_token(constant('App\\Controller\\Admin\\NewMembersController::TOKEN')) %}
 {% set page = members.currentPage %}
@@ -22,12 +23,62 @@
             <div class="c-vtools__head-main">
                 <p class="c-page-head__eyebrow">{{ (all ? 'admin.newmembers.eyebrow.safety' : 'admin.newmembers.eyebrow.greeting')|trans }}</p>
                 <h1 class="c-page-head__title">{{ 'admin.newmembers.title'|trans }}</h1>
-                <p class="c-vtools__description">{{ (all ? 'admin.newmembers.description.safety' : 'admin.newmembers.description.greeting')|trans }}</p>
             </div>
-            <span class="c-newmembers__waiting">{{ 'admin.newmembers.waiting'|trans({count: waiting}) }}</span>
+            <div class="c-newmembers__head-side">
+                <span class="c-newmembers__waiting">{{ 'admin.newmembers.waiting'|trans({count: waiting}) }}</span>
+                {# Select mode (admin/newmembers.js): the checkboxes and the greeting bar show only after this button #}
+                {% if members.nbResults > 0 %}
+                    {# Display (admin/newmembers.js): which details the cards show, everything by default, kept in the browser #}
+                    {% set _display = {status: 'status', date: 'date', ago: 'ago', place: 'place'}|merge(all ? {email: 'email'} : {})|merge({completion: 'completion', bio: 'bio', languages: 'languages', greetings: 'greetings'})|merge(can_change_status ? {change: 'change'} : {}) %}
+                    <div class="c-newmembers__tools">
+                    <details class="c-newmembers__display js-newmembers-display" hidden>
+                        <summary class="c-newmembers__select-toggle"><i class="fas fa-eye" aria-hidden="true"></i><span>{{ 'admin.newmembers.display'|trans }}</span></summary>
+                        <div class="c-newmembers__display-menu">
+                            {% for key in _display %}
+                                <label class="c-newmembers__check"><input type="checkbox" value="{{ key }}" checked> {{ ('admin.newmembers.display.' ~ key)|trans }}</label>
+                            {% endfor %}
+                        </div>
+                    </details>
+                    <button type="button" class="c-newmembers__select-toggle js-newmembers-select" aria-pressed="false" hidden data-select="{{ 'admin.newmembers.select.mode'|trans }}" data-cancel="{{ 'cancel'|trans }}">
+                        <i class="far fa-square-check" aria-hidden="true"></i><span>{{ 'admin.newmembers.select.mode'|trans }}</span>
+                    </button>
+                    </div>
+                    {# before the first paint (no jump while admin/newmembers.js loads): the two buttons show #}
+                    <script>document.querySelectorAll('.js-newmembers-display, .js-newmembers-select').forEach(function (el) { el.hidden = false; });</script>
+                {% endif %}
+            </div>
         </header>
 
-        <section class="c-newmembers__card">
+            {# always in sight, above the filters: a text anywhere in the profile: username, About me and the other texts, place, country (email for the safety team) #}
+            <form class="c-newmembers__find" method="get" action="{{ path('newmembers') }}" role="search">
+                <label class="visually-hidden" for="c-newmembers-q">{{ 'admin.newmembers.search'|trans }}</label>
+                <div class="c-newmembers__find-box">
+                    <i class="fas fa-magnifying-glass c-newmembers__find-icon" aria-hidden="true"></i>
+                    <input type="search" id="c-newmembers-q" name="q" value="{{ search }}" maxlength="100" placeholder="{{ 'admin.newmembers.search.placeholder'|trans }}" autocomplete="off" enterkeyhint="search">
+                    {% if profile != 'all' %}<input type="hidden" name="profile" value="{{ profile }}">{% endif %}
+                    {# the cross empties the field; with a search on, it shows the whole list again (admin/newmembers.js) #}
+                    <button type="button" class="c-newmembers__find-clear js-newmembers-find-clear"{% if search == '' %} hidden{% endif %} data-href="{{ path('newmembers', profile == 'all' ? {} : {profile: profile}) }}" data-searched="{{ search != '' ? '1' : '0' }}" aria-label="{{ 'admin.newmembers.search.clear'|trans }}"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+                    <button type="submit" class="c-newmembers__find-go">{{ 'admin.newmembers.search'|trans }}</button>
+                </div>
+            </form>
+
+            {# The filters, in their own card above the list, fold away to save room: closed, one line with the active ones (countries, languages, the profile
+               when not All) and their number; open, the three rows. Open or closed is remembered (admin/newmembers.js). #}
+            {% set _activeFilters = chosen|length + chosen_languages|length + (profile != 'all' ? 1 : 0) %}
+            <details class="c-newmembers__fold js-newmembers-fold">
+                <summary class="c-newmembers__fold-head">
+                    <span class="c-newmembers__fold-title"><i class="fas fa-sliders" aria-hidden="true"></i> {{ 'admin.newmembers.filters'|trans }}</span>
+                    {% if _activeFilters > 0 %}<span class="c-newmembers__fold-count">{{ _activeFilters }}</span>{% endif %}
+                    <span class="c-newmembers__fold-chips">
+                        {% for country in chosen %}<span class="c-newmembers__fold-chip"><i class="fas fa-earth-europe" aria-hidden="true"></i> {{ country.name }}</span>{% endfor %}
+                        {% for language in chosen_languages %}<span class="c-newmembers__fold-chip"><i class="fas fa-language" aria-hidden="true"></i> {{ language.name }}</span>{% endfor %}
+                        {% if profile != 'all' %}<span class="c-newmembers__fold-chip"><i class="fas fa-id-card" aria-hidden="true"></i> {{ ('admin.newmembers.profile.short.' ~ profile)|trans }}</span>{% endif %}
+                        {% if _activeFilters == 0 %}<span class="c-newmembers__fold-none">{{ 'admin.newmembers.filters.none'|trans }}</span>{% endif %}
+                    </span>
+                    <i class="fas fa-chevron-down c-newmembers__fold-arrow" aria-hidden="true"></i>
+                </summary>
+                {# before the first paint: open if the volunteer left it open #}
+                <script>try { if (localStorage.getItem('newmembers.filters.open') === '1') { document.currentScript.parentElement.open = true; } } catch (e) {}</script>
             <div class="c-newmembers__filters">
                 <div class="c-newmembers__filter" role="group" aria-labelledby="c-newmembers-countries">
                     <span class="c-newmembers__label" id="c-newmembers-countries">{{ 'admin.newmembers.countries'|trans }}</span>
@@ -37,6 +88,7 @@
                                 <input type="hidden" name="_token" value="{{ token }}">
                                 <input type="hidden" name="remove" value="{{ country.id }}">
                                 <input type="hidden" name="profile" value="{{ profile }}">
+                                <input type="hidden" name="q" value="{{ search }}">
                                 <span>{{ country.name }} ({{ country.count }})</span>
                                 <button type="submit" aria-label="{{ 'admin.newmembers.countries.remove'|trans({country: country.name}) }}"><i class="fas fa-xmark" aria-hidden="true"></i></button>
                             </form>
@@ -45,6 +97,7 @@
                             <form class="c-newmembers__add" method="post" action="{{ path('newmembers_countries') }}">
                                 <input type="hidden" name="_token" value="{{ token }}">
                                 <input type="hidden" name="profile" value="{{ profile }}">
+                                <input type="hidden" name="q" value="{{ search }}">
                                 <i class="fas fa-plus" aria-hidden="true"></i>
                                 <select name="add" class="js-newmembers-add" aria-label="{{ 'admin.newmembers.countries.add'|trans }}">
                                     <option value="">{{ 'admin.newmembers.countries.add'|trans }}</option>
@@ -66,6 +119,7 @@
                                 <input type="hidden" name="_token" value="{{ token }}">
                                 <input type="hidden" name="remove" value="{{ language.code }}">
                                 <input type="hidden" name="profile" value="{{ profile }}">
+                                <input type="hidden" name="q" value="{{ search }}">
                                 <span>{{ language.name }} ({{ language.count }})</span>
                                 <button type="submit" aria-label="{{ 'admin.newmembers.languages.remove'|trans({language: language.name}) }}"><i class="fas fa-xmark" aria-hidden="true"></i></button>
                             </form>
@@ -74,6 +128,7 @@
                             <form class="c-newmembers__add" method="post" action="{{ path('newmembers_languages') }}">
                                 <input type="hidden" name="_token" value="{{ token }}">
                                 <input type="hidden" name="profile" value="{{ profile }}">
+                                <input type="hidden" name="q" value="{{ search }}">
                                 <i class="fas fa-plus" aria-hidden="true"></i>
                                 <select name="add" class="js-newmembers-add" aria-label="{{ 'admin.newmembers.languages.add'|trans }}">
                                     <option value="">{{ 'admin.newmembers.languages.add'|trans }}</option>
@@ -88,17 +143,24 @@
                     </div>
                 </div>
                 <div class="c-newmembers__filter" role="group" aria-labelledby="c-newmembers-profile">
-                    <span class="c-newmembers__label" id="c-newmembers-profile">{{ 'admin.newmembers.profile'|trans }}</span>
-                    <nav class="c-newmembers__segments">
+                    {# what the members filled in on their profile: a photo, an About me text; icons say which #}
+                    <span class="c-newmembers__label" id="c-newmembers-profile">{{ 'admin.newmembers.profile.filled'|trans }}<small class="c-newmembers__hint">{{ 'admin.newmembers.profile.what'|trans }}</small></span>
+                    {% set _profileIcons = {all: [], complete: ['fa-camera', 'fa-align-left'], photo: ['fa-camera'], text: ['fa-align-left'], empty: ['fa-user-slash']} %}
+                    <nav class="c-newmembers__segments c-newmembers__segments--profile">
                         {% for option, count in profile_counts %}
-                            <a class="c-newmembers__segment{{ option == profile ? ' is-active' }}" href="{{ path('newmembers', option == 'all' ? {} : {profile: option}) }}"{% if option == profile %} aria-current="true"{% endif %}>
-                                {{ ('admin.newmembers.profile.' ~ option)|trans }}<span class="c-newmembers__badge">{{ count }}</span>
+                            <a class="c-newmembers__segment{{ option == profile ? ' is-active' }}" href="{{ path('newmembers', (option == 'all' ? {} : {profile: option})|merge(search != '' ? {q: search} : {})) }}"{% if option == profile %} aria-current="true"{% endif %}>
+                                {% for icon in _profileIcons[option] ?? [] %}<i class="fas {{ icon }} c-newmembers__segment-icon" aria-hidden="true"></i>{% endfor %}
+                                {{ (option == 'all' ? 'admin.newmembers.profile.all' : 'admin.newmembers.profile.short.' ~ option)|trans }}<span class="c-newmembers__badge">{{ count }}</span>
                             </a>
                         {% endfor %}
                     </nav>
                 </div>
             </div>
+            </details>
 
+        <section class="c-newmembers__card js-newmembers-card">
+            {# before the first paint: select mode and the details the volunteer hid (Display), so the cards don't jump #}
+            <script>(function (card) { card.classList.add('has-select-mode'); try { JSON.parse(localStorage.getItem('newmembers.display.hidden') || '[]').forEach(function (key) { card.classList.add('hide-' + key); }); } catch (e) {} })(document.currentScript.parentElement);</script>
             {% if members.nbResults == 0 %}
                 <div class="c-cnews-empty">
                     <span class="c-cnews-empty__icon" aria-hidden="true"><i class="fas fa-user-plus"></i></span>
@@ -129,36 +191,47 @@
                                 <div class="c-newmembers__info">
                                     <p class="c-newmembers__name">
                                         <a href="{{ path('members_profile', {username: member.username}) }}">{{ member.username }}</a>
-                                        <span class="c-tag{{ _tone }}">{{ ('memberstatus' ~ _status|lower)|trans }}</span>
+                                        <span class="c-tag{{ _tone }}" data-show="status">{{ ('memberstatus' ~ _status|lower)|trans }}</span>
+                                        {# how long ago they signed up: small on the right of the name, on the date line on phones #}
+                                        <time class="c-newmembers__ago" data-show="ago" datetime="{{ member.signed_up|date('Y-m-d\\TH:i') }}">{{ member.signed_up.diffForHumans }}</time>
                                     </p>
                                     <p class="c-newmembers__meta">
+                                        <span class="c-newmembers__date" data-show="date"><i class="far fa-calendar" aria-hidden="true"></i> {{ member.signed_up|date('Y-m-d H:i') }}</span>
+                                        <span class="c-newmembers__ago-inline" data-show="ago"><i class="far fa-clock" aria-hidden="true"></i> {{ member.signed_up.diffForHumans }}</span>
                                         {% if member.place or member.country %}
-                                            <i class="fas fa-location-dot" aria-hidden="true"></i>
-                                            {{ member.place }}{% if member.place and member.country %}, {% endif %}{{ member.country }} ·
+                                            <span class="c-newmembers__place" data-show="place"><i class="fas fa-location-dot" aria-hidden="true"></i>
+                                            {{ member.place }}{% if member.place and member.country %}, {% endif %}{{ member.country }}</span>
                                         {% endif %}
-                                        {{ 'admin.newmembers.signed.up'|trans({ago: member.signed_up.diffForHumans, date: member.signed_up|date('Y-m-d')}) }}
                                     </p>
                                     {% if all and member.email %}
-                                        <p class="c-newmembers__email"><i class="far fa-envelope" aria-hidden="true"></i> {{ member.email }}</p>
+                                        <p class="c-newmembers__email" data-show="email"><i class="far fa-envelope" aria-hidden="true"></i> {{ member.email }}</p>
                                     {% endif %}
+                                    {# a long text: three lines, then Read more (admin/newmembers.js) #}
                                     {% if member.has_text %}
-                                        <p class="c-newmembers__summary">{{ member.summary }}</p>
-                                    {% elseif member.has_photo %}
-                                        <p class="c-newmembers__summary is-missing">{{ 'admin.newmembers.no.text'|trans }}</p>
-                                    {% endif %}
-                                    {% if _empty or member.languages is not empty %}
-                                        <div class="c-newmembers__tags">
-                                            {% if _empty %}<span class="c-tag"><i class="fas fa-user-slash" aria-hidden="true"></i>{{ 'admin.newmembers.not.filled.in'|trans }}</span>{% endif %}
-                                            {% for language in member.languages %}
-                                                <span class="c-tag c-tag--type">{{ ('lang_' ~ language.language)|trans }} · {{ ('language.level.' ~ language.level)|trans|lower }}</span>
-                                            {% endfor %}
+                                        <div class="c-newmembers__bio" data-show="bio">
+                                            <p class="c-newmembers__summary js-newmembers-summary">{{ member.summary }}</p>
+                                            <button type="button" class="c-newmembers__more js-newmembers-more" hidden data-more="{{ 'admin.newmembers.read.more'|trans }}" data-less="{{ 'admin.newmembers.read.less'|trans }}">{{ 'admin.newmembers.read.more'|trans }}</button>
                                         </div>
                                     {% endif %}
+                                    {# profile completion: photo and About me text, each ticked or crossed out #}
+                                    <div class="c-newmembers__tags">
+                                            <span class="c-newmembers__completion" data-show="completion">
+                                                {% for part, done in {photo: member.has_photo, text: member.has_text} %}
+                                                    <span class="c-newmembers__completion-part{{ done ? ' is-done' }}">
+                                                        <i class="fas {{ done ? 'fa-check' : 'fa-xmark' }}" aria-hidden="true"></i>
+                                                        {{ ('admin.newmembers.completion.' ~ part)|trans }}<span class="visually-hidden">: {{ (done ? 'admin.newmembers.completion.yes' : 'admin.newmembers.completion.no')|trans }}</span>
+                                                    </span>
+                                                {% endfor %}
+                                            </span>
+                                            {% for language in member.languages %}
+                                                <span class="c-tag c-tag--type" data-show="languages">{{ ('lang_' ~ language.language)|trans }} · {{ ('language.level.' ~ language.level)|trans|lower }}</span>
+                                            {% endfor %}
+                                    </div>
                                 </div>
                             </div>
                             <div class="c-newmembers__actions">
-                                <span class="c-newmembers__label-small">{{ 'admin.newmembers.greetings'|trans }}</span>
-                                <div class="c-newmembers__greetings">
+                                <span class="c-newmembers__label-small" data-show="greetings">{{ 'admin.newmembers.greetings'|trans }}</span>
+                                <div class="c-newmembers__greetings" data-show="greetings">
                                     {% for greeting, icon in {local: 'fa-location-dot', global: 'fa-globe'} %}
                                         {% set _label = ('admin.newmembers.greeting.' ~ greeting)|trans %}
                                         {% set _sent_label = ('admin.newmembers.greeting.' ~ greeting ~ '.sent')|trans %}
@@ -173,11 +246,12 @@
                                     {% endfor %}
                                 </div>
                                 {% if can_change_status %}
-                                    <label class="c-newmembers__label-small" for="c-newmembers-status-{{ loop.index }}">{{ 'memberstatus'|trans }}</label>
-                                    <form class="c-newmembers__status js-newmembers-status" method="post" action="{{ path('newmembers_status', {username: member.username}) }}">
+                                    <label class="c-newmembers__label-small" for="c-newmembers-status-{{ loop.index }}" data-show="change">{{ 'memberstatus'|trans }}</label>
+                                    <form class="c-newmembers__status js-newmembers-status" data-show="change" method="post" action="{{ path('newmembers_status', {username: member.username}) }}">
                                         <input type="hidden" name="_token" value="{{ token }}">
                                         <input type="hidden" name="page" value="{{ page }}">
                                         <input type="hidden" name="profile" value="{{ profile }}">
+                                        <input type="hidden" name="q" value="{{ search }}">
                                         <select name="status" id="c-newmembers-status-{{ loop.index }}">
                                             {% for status in statuses %}
                                                 <option value="{{ status }}"{% if status == _status %} selected{% endif %}>{{ ('memberstatus' ~ status|lower)|trans }}</option>
@@ -205,6 +279,7 @@
                 <input type="hidden" name="_token" value="{{ token }}">
                 <input type="hidden" name="page" value="{{ page }}">
                 <input type="hidden" name="profile" value="{{ profile }}">
+                <input type="hidden" name="q" value="{{ search }}">
                 <div class="c-newmembers-dialog__head">
                     <div>
                         <p class="c-page-head__eyebrow">{{ 'admin.newmembers.dialog.eyebrow'|trans }}</p>

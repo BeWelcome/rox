@@ -104,16 +104,21 @@
             <h2 class="p-pro-card__title">{{ 'profile.menu.images'|trans({}, 'messages', profile_language)|raw }}</h2>
             <a class="p-pro-card__link" href="{{ _galleryUrl }}">{{ 'profile.all.images'|trans({}, 'messages', profile_language) }} {{ pictures|length }}</a>
           </div>
+          {# 4 tiles, "+N" on the last when there are more; the photo viewer goes through all of them (the hidden links
+             are only addresses: a picture is loaded when the viewer shows it) #}
           <div class="p-pro-gallery p-pro-gallery--wide">
-            {% for picture in pictures|slice(0, 4) %}
+            {% set _more = pictures|length - 4 %}
+            {% for picture in pictures %}
               <a href="{{ url('gallery_image', {id: picture.id, size: 'large'}) }}"
-                 class="p-pro-gallery__item"
-                 style="background-image: url('{{ url('gallery_image', {id: picture.id, size: 'medium'}) }}')"
+                 class="p-pro-gallery__item{% if loop.index == 4 and _more > 0 %} p-pro-gallery__item--more{% endif %}"
+                 {% if loop.index <= 4 %}style="background-image: url('{{ url('gallery_image', {id: picture.id, size: 'medium'}) }}')"{% else %}hidden{% endif %}
                  data-toggle="lightbox"
                  data-gallery="profile-gallery-{{ profile_language }}"
                  data-type="image"
                  data-caption="{{ picture.title|e('html_attr') }}"
-                 aria-label="{{ picture.title|e('html_attr') }}"></a>
+                 aria-label="{{ picture.title|e('html_attr') }}">
+                {%- if loop.index == 4 and _more > 0 %}<span class="p-pro-gallery__more">+{{ _more }}</span>{% endif -%}
+              </a>
             {% endfor %}
           </div>
         </section>

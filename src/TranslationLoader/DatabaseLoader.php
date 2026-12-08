@@ -61,6 +61,34 @@ class DatabaseLoader implements LoaderInterface
     }
 
     /**
+     * The text with its character entities as the characters themselves ("Langues&nbsp;" → "Langues" and a no-break
+     * space): the translators write them (French puts a no-break space before : ! ? and inside « »), and a text shown
+     * escaped, as most are ({{ 'x'|trans }}, |striptags, form labels), showed "&nbsp;" itself. The entities of the
+     * markup characters (&lt; &gt; &amp; &quot; &#39;) and of ICU's braces stay, so a text shown as HTML (|raw) or
+     * read as a message format means the same. "&nbsp" without its semicolon, a common slip, is one too.
+     */
+    public static function withCharacters(string $text): string
+    {
+        if (!str_contains($text, '&')) {
+            return $text;
+        }
+
+        return preg_replace_callback(
+            '/&(?:#[0-9]+|#x[0-9a-f]+|[a-z][a-z0-9]*);|&nbsp(?![a-z0-9;])/i',
+            static function (array $match): string {
+                $entity = str_ends_with($match[0], ';') ? $match[0] : $match[0] . ';';
+                $character = html_entity_decode($entity, \ENT_QUOTES | \ENT_HTML5, 'UTF-8');
+                if ($character === $entity || 1 === preg_match('/^[<>&"\'{}]$/', $character)) {
+                    return $match[0];
+                }
+
+                return $character;
+            },
+            $text,
+        ) ?? $text;
+    }
+
+    /**
      * @return list<array{code: string, sentence: string, updated: ?DateTimeInterface, majorUpdate: ?DateTimeInterface,
      *     translationAllowed: string}>
      */
@@ -89,14 +117,14 @@ class DatabaseLoader implements LoaderInterface
             $code = $translation['code'];
             if ($originals->has($code, $domain)) {
                 $metadata = $originals->getMetadata($code, $domain);
-                $catalogue->set($code, self::shownText(
+                $catalogue->set($code, self::withCharacters(self::shownText(
                     $code,
                     $originals->get($code, $domain),
                     $metadata['majorUpdate'],
                     $metadata['translationAllowed'],
                     $translation['sentence'],
                     $translation['updated'],
-                ), $domain);
+                )), $domain);
             }
         }
 
@@ -111,7 +139,7 @@ class DatabaseLoader implements LoaderInterface
         $catalogue = $this->originals[$domain];
 
         foreach ($this->getTranslationsForLocale('en', $domain) as $translation) {
-            $catalogue->set($translation['code'], $translation['sentence'], $domain);
+            $catalogue->set($translation['code'], self::withCharacters($translation['sentence']), $domain);
             $catalogue->setMetadata($translation['code'], [
                 'majorUpdate' => $translation['majorUpdate'],
                 'translationAllowed' => $translation['translationAllowed'],

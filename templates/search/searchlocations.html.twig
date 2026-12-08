@@ -251,6 +251,13 @@
             </section>
 
             <section class="p-search-options__section">
+                <h3>{{ 'profile.information'|trans }}</h3>
+                {{ search.check(form.has_profile_picture) }}
+                {{ search.check(form.has_about_me) }}
+                {{ search.check(form.has_comments) }}
+            </section>
+
+            <section class="p-search-options__section">
                 <h3>{{ 'offers'|trans }}</h3>
                 {{ search.check(form.offers_dinner) }}
                 {{ search.check(form.offers_tour) }}
@@ -272,13 +279,6 @@
                     {% do form.groups.setRendered %}
                 {% endif %}
                 {{ search.field(form.keywords, form_widget(form.keywords, { attr: { class: 'p-search-input' } })) }}
-            </section>
-
-            <section class="p-search-options__section">
-                <h3>{{ 'profile.information'|trans }}</h3>
-                {{ search.check(form.has_profile_picture) }}
-                {{ search.check(form.has_about_me) }}
-                {{ search.check(form.has_comments) }}
             </section>
 
             <section class="p-search-options__section">

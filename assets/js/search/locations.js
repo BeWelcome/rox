@@ -145,22 +145,26 @@ if (where && locationInput) {
     // The cross only empties the field to type another place: the search stays as it is
     // (leaving the field without picking a place puts the place back, see "blur" above).
     // Caught before the suggestion box's own handler, which would forget the place.
+    // Pressing the cross must not take the focus from the field: the field's "blur" would put the
+    // place of the search back (after 200 ms, often before the click comes) and end the editing.
+    where.addEventListener('mousedown', (event) => {
+        if (event.target.closest('.auto-clear')) {
+            event.preventDefault();
+        }
+    }, true);
     where.addEventListener('click', (event) => {
         if (!event.target.closest('.auto-clear')) {
             return;
         }
         event.preventDefault();
         event.stopPropagation();
-        if (document.activeElement === locationInput) {
-            if (locationSuggest && locationSuggest.autoComplete) {
-                locationSuggest.autoComplete.reset();
-            } else {
-                locationInput.value = '';
-            }
-            locationInput.focus();
+        // Always empty the text, whether the field had the focus or not.
+        if (locationSuggest && locationSuggest.autoComplete) {
+            locationSuggest.autoComplete.reset();
         } else {
-            locationInput.focus();
+            locationInput.value = '';
         }
+        locationInput.focus();
     }, true);
     updateWhereDisplay();
 }

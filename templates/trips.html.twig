@@ -24,16 +24,7 @@
             <a class="p-trips__new" href="{{ submenu.items.new_trip.url }}"><i class="fa fa-plus" aria-hidden="true"></i> {{ submenu.items.new_trip.key|lower|trans }}</a>
           {% endif %}
         </div>
-        {# My trips and Visitors as tabs; Create is the button next to the title #}
-        {% if submenu is defined %}
-          <nav class="p-trips__tabs" aria-label="{{ 'trip'|trans }}">
-            {% for filter, menuItem in submenu.items %}
-              {% if filter != 'new_trip' %}
-                <a class="p-trips__tab{% if submenu.active == filter %} is-active{% endif %}" href="{{ menuItem.url }}"{% if submenu.active == filter %} aria-current="page"{% endif %}>{{ menuItem.key|lower|trans }}</a>
-              {% endif %}
-            {% endfor %}
-          </nav>
-        {% endif %}
+        {# My trips and Visitors are two pages, each in the member menu: no tabs. Create is the button next to the title. #}
       </header>
       {% endif %}
       {% for label, messages in app.flashes %}

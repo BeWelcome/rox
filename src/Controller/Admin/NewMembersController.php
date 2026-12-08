@@ -74,6 +74,7 @@ class NewMembersController extends AbstractController
         $volunteer = $this->getUser();
         $locale = $request->getLocale();
         $profile = $this->profile($request);
+        $search = $this->search($request);
         $countries = $this->countries($volunteer);
         $languages = $this->languages($volunteer);
         $options = $this->model->getCountries($all, $locale, $profile);
@@ -86,7 +87,7 @@ class NewMembersController extends AbstractController
         $languageCounts = $this->model->getLanguages($all, $countries, $profile);
 
         return $this->render('admin/newmembers/list.html.twig', [
-            'members' => $this->model->getPager($all, $locale, $page, $this->getItemsPerPage($volunteer), $countries, $profile, $languages),
+            'members' => $this->model->getPager($all, $locale, $page, $this->getItemsPerPage($volunteer), $countries, $profile, $languages, $search),
             'all' => $all,
             'can_change_status' => $this->canChangeStatus(),
             'statuses' => self::STATUSES,
@@ -95,7 +96,8 @@ class NewMembersController extends AbstractController
             'chosen_languages' => $this->languageOptions(array_fill_keys($languages, 0), $languageCounts),
             'addable_languages' => $this->languageOptions(array_diff_key($languageCounts, array_flip($languages)), $languageCounts),
             'profile' => $profile,
-            'profile_counts' => $this->model->getProfileCounts($all, $countries, $languages),
+            'search' => $search,
+            'profile_counts' => $this->model->getProfileCounts($all, $countries, $languages, $search),
             'waiting' => $this->model->countWaiting(),
             'bulk_limit' => self::BULK_LIMIT,
         ]);
@@ -254,7 +256,13 @@ class NewMembersController extends AbstractController
     {
         $profile = $this->profile($request);
 
-        return array_filter(['page' => max(1, $page), 'profile' => NewMembersModel::PROFILE_ALL === $profile ? null : $profile]);
+        return array_filter(['page' => max(1, $page), 'profile' => NewMembersModel::PROFILE_ALL === $profile ? null : $profile, 'q' => $this->search($request)]);
+    }
+
+    /** the text searched in the profiles (?q=, or the q field of a form): at most 100 characters */
+    private function search(Request $request): string
+    {
+        return mb_substr(trim($request->query->getString('q', $request->request->getString('q'))), 0, 100);
     }
 
     private function profile(Request $request): string

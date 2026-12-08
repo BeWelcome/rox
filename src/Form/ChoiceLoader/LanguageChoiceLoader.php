@@ -4,6 +4,7 @@ namespace App\Form\ChoiceLoader;
 
 use App\Entity\Language;
 use App\Service\LanguageNames;
+use Collator;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Form\ChoiceList\Loader\AbstractChoiceLoader;
 use Symfony\Component\OptionsResolver\Options;
@@ -14,6 +15,7 @@ class LanguageChoiceLoader extends AbstractChoiceLoader
         private readonly Options $options,
         private readonly EntityManagerInterface $entityManager,
         private readonly LanguageNames $languageNames,
+        private readonly string $display,
     ) {
     }
 
@@ -43,10 +45,18 @@ class LanguageChoiceLoader extends AbstractChoiceLoader
             }
         }
 
-        // each group by the languages' own names, which the field shows (LanguageType's choice_label)
+        // each group by the names the field shows (LanguageType's choice_label), in the order of the site's language:
+        // "Chinois (中文)" under C on the French site
+        $collator = new Collator(str_replace('-', '_', $this->display));
         foreach ($languages as $group => $groupLanguages) {
-            uasort($groupLanguages, fn (Language $a, Language $b): int => $this->languageNames->native($a->getShortCode())
-                <=> $this->languageNames->native($b->getShortCode()));
+            $names = [];
+            foreach ($groupLanguages as $shortCode => $language) {
+                $names[$shortCode] = $this->languageNames->listed($language->getShortCode(), $this->display);
+            }
+            uasort($groupLanguages, static fn (Language $a, Language $b): int => (int) $collator->compare(
+                $names[$a->getShortCode()],
+                $names[$b->getShortCode()],
+            ));
             $languages[$group] = $groupLanguages;
         }
 

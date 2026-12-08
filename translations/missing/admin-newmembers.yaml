@@ -181,3 +181,90 @@ admin.newmembers.empty.none.title:
 admin.newmembers.empty.none.text:
   - 'New members show up here as soon as they sign up.'
   - 'New members: the list is empty without countries chosen.'
+admin.newmembers.filters:
+  - 'Filters'
+  - 'New members list (admin): title of the folding panel of the filters (countries, languages, profile)'
+admin.newmembers.filters.none:
+  - 'All new members'
+  - 'New members list (admin): in the folded filters panel, when no filter is active'
+admin.newmembers.select.mode:
+  - 'Select'
+  - 'New members list (admin): button that shows the checkboxes to greet several members at once'
+admin.newmembers.read.more:
+  - 'Read more'
+  - 'New members list (admin): under a long profile text cut after three lines'
+admin.newmembers.read.less:
+  - 'Show less'
+  - 'New members list (admin): under a long profile text shown in full, to cut it again'
+admin.newmembers.display:
+  - 'Display'
+  - 'New members list (admin): button opening the list of details the member cards show'
+admin.newmembers.display.status:
+  - 'Status'
+  - 'New members list (admin), Display menu: the member status label next to the name'
+admin.newmembers.display.date:
+  - 'Sign-up date'
+  - 'New members list (admin), Display menu: when the member signed up'
+admin.newmembers.display.place:
+  - 'Place'
+  - 'New members list (admin), Display menu: the town and country'
+admin.newmembers.display.email:
+  - 'Email'
+  - 'New members list (admin), Display menu: the email address'
+admin.newmembers.display.bio:
+  - 'Profile text'
+  - 'New members list (admin), Display menu: the start of the About me text'
+admin.newmembers.display.languages:
+  - 'Languages'
+  - 'New members list (admin), Display menu: the languages the member speaks'
+admin.newmembers.display.greetings:
+  - 'Greetings'
+  - 'New members list (admin), Display menu: the Local greeting / Global greeting buttons'
+admin.newmembers.display.change:
+  - 'Change status'
+  - 'New members list (admin), Display menu: the member status list with its Save button'
+admin.newmembers.display.ago:
+  - 'Time ago'
+  - 'New members list (admin), Display menu: how long ago the member signed up (for example 17 hours ago)'
+admin.newmembers.profile.filled:
+  - 'Profile filled in'
+  - 'New members list (admin): label of the filter on what the members filled in on their profile'
+admin.newmembers.completion.photo:
+  - 'Photo'
+  - 'New members list (admin): profile completion pill, the profile photo (ticked or crossed out)'
+admin.newmembers.completion.text:
+  - 'About me'
+  - 'New members list (admin): profile completion pill, the About me text (ticked or crossed out)'
+admin.newmembers.completion.yes:
+  - 'yes'
+  - 'New members list (admin): for screen readers, after Photo or About me when the member has it'
+admin.newmembers.completion.no:
+  - 'missing'
+  - 'New members list (admin): for screen readers, after Photo or About me when the member does not have it'
+admin.newmembers.display.completion:
+  - 'Profile completion'
+  - 'New members list (admin), Display menu: the Photo / About me pill on each card'
+admin.newmembers.profile.what:
+  - 'Photo and "About me" text'
+  - 'New members list (admin): small hint under "Profile filled in", what the filter looks at'
+admin.newmembers.profile.short.complete:
+  - 'Photo + text'
+  - 'New members list (admin): profile filter chip, members with a photo and an About me text (keep it short)'
+admin.newmembers.profile.short.photo:
+  - 'Photo only'
+  - 'New members list (admin): profile filter chip, members with a photo but no About me text (keep it short)'
+admin.newmembers.profile.short.text:
+  - 'Text only'
+  - 'New members list (admin): profile filter chip, members with an About me text but no photo (keep it short)'
+admin.newmembers.profile.short.empty:
+  - 'Empty'
+  - 'New members list (admin): profile filter chip, members with no photo and no About me text (keep it short)'
+admin.newmembers.search:
+  - 'Search'
+  - 'New members list (admin): label of the text search in the filters'
+admin.newmembers.search.placeholder:
+  - 'Name, place, any text of the profile…'
+  - 'New members list (admin): placeholder of the text search field'
+admin.newmembers.search.clear:
+  - 'Clear the search'
+  - 'New members list (admin): for screen readers, the x that empties the search field'

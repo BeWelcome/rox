@@ -944,3 +944,12 @@ error.registration.key.empty:
   - 'Please enter the key from the mail.'
   - 'Confirming the e-mail address: the registration key is empty.'
   - validators
+profile.edit.avatar.empty:
+    - 'Choose a photo of you'
+    - 'Profile picture editor, member without a picture yet: title in the empty frame (a click picks a file)'
+profile.edit.avatar.empty.hint:
+    - 'A clear photo of your face helps hosts and guests trust you'
+    - 'Profile picture editor, member without a picture yet: text under "Choose a photo of you"'
+profile.edit.avatar.choose.first:
+    - 'Choose a photo'
+    - 'Profile picture editor, member without a picture yet: button in the empty frame that opens the file picker'

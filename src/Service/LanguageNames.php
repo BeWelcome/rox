@@ -29,6 +29,20 @@ class LanguageNames
         return $this->name($locale, $display);
     }
 
+    /**
+     * The language as a list of languages shows it to someone reading the site in the display language: its name in
+     * that language with its own name after it, "Chinois (中文)", or only one name when both are the same
+     * ("Français" on the French site). As the old site's profile pages did; a list sorted by it finds "Chinois"
+     * under C.
+     */
+    public function listed(string $locale, string $display): string
+    {
+        $name = $this->in($locale, $display);
+        $native = $this->native($locale);
+
+        return mb_strtolower($name) === mb_strtolower($native) ? $name : $name . ' (' . $native . ')';
+    }
+
     private function name(string $locale, string $display): string
     {
         $code = $this->intlLocale($locale);

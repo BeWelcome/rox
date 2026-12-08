@@ -2,6 +2,8 @@
 
 namespace App\Repository;
 
+use App\Doctrine\DeleteRequestType;
+use App\Doctrine\InFolderType;
 use App\Entity\HostingRequest;
 use App\Entity\Member;
 use App\Entity\Message;
@@ -46,7 +48,7 @@ class RequestRepository extends EntityRepository
 
     /**
      * Stay requests sent to the member, still open and not expired, whose last message is
-     * not from the member: an answer in words counts, like accepting or declining.
+     * not from the member, and not in spam or deleted by them: an answer in words counts, like accepting or declining.
      * Expired as in BaseRequestModel::hasExpired() and the conversation lists: the arrival
      * has passed, nobody can answer any more (a stay already started is not to answer).
      */
@@ -60,7 +62,13 @@ class RequestRepository extends EntityRepository
             ->andWhere('r.inviteForLeg IS NULL')
             ->andWhere('r.arrival >= :today')
             ->andWhere('NOT EXISTS (SELECT reply.id FROM ' . Message::class . ' reply WHERE reply.request = r AND reply.sender = :member AND reply.id > m.id)')
+            // Like the requests list (RequestsAdapter): not in spam, not deleted by the member
+            ->andWhere('m.folder <> :spam')
+            ->andWhere('m.deleteRequest IS NULL OR (m.deleteRequest NOT LIKE :deleted AND m.deleteRequest NOT LIKE :purged)')
             ->setParameter('member', $member)
+            ->setParameter('spam', InFolderType::SPAM)
+            ->setParameter('deleted', '%' . DeleteRequestType::RECEIVER_DELETED . '%')
+            ->setParameter('purged', '%' . DeleteRequestType::RECEIVER_PURGED . '%')
             ->setParameter('open', HostingRequest::REQUEST_OPEN)
             ->setParameter('today', new DateTime('today'));
     }

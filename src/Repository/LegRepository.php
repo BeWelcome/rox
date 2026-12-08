@@ -40,6 +40,22 @@ class LegRepository extends EntityRepository
         ;
     }
 
+    /**
+     * The number of stops the Visitors page lists (getLegsInAreaQuery()), for the count next to Visitors in the
+     * member menu.
+     */
+    public function countLegsInArea(Member $member, int $radius = 20, int $duration = 3): int
+    {
+        $queryBuilder = $this->getLegsInAreaQueryBuilder($member, $radius, $duration);
+
+        return (int) $queryBuilder
+            ->select('count(s.id)')
+            ->resetDQLPart('orderBy')
+            ->getQuery()
+            ->getSingleScalarResult()
+        ;
+    }
+
     public function getLegsInAreaMaxGuests(Member $member, int $distance = 20, int $duration = 3): array
     {
         $queryBuilder = $this->getLegsInAreaQueryBuilder($member, $distance, $duration);

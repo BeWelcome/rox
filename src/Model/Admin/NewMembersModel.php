@@ -55,24 +55,32 @@ class NewMembersModel
             LEFT JOIN location g ON g.geoname_id = a.location
             LEFT JOIN location c ON c.geoname_id = g.country';
     private const int SUMMARY_WORDS = 70;
+    /**
+     * The search: the username, any text of the profile (About me, occupation, ...: member_translation), the old
+     * AboutMe column, the place and the country; the email too for the safety team and checkers (they see it)
+     */
+    private const string SEARCH = 'm.Username LIKE :search
+        OR EXISTS (SELECT 1 FROM member_translation st WHERE st.object_id = m.id AND st.content LIKE :search)
+        OR m.AboutMe LIKE :search OR g.name LIKE :search OR c.name LIKE :search';
 
     public function __construct(private readonly Connection $connection)
     {
     }
 
     /**
-     * With $all (the safety team and checkers) the unfinished signups and the members greeted twice as well,
-     * oldest first; else the newest first. Only from the countries (geoname ids; none: everywhere), speaking one of
-     * the languages (codes, at one of LANGUAGE_LEVELS; none: any) and with the profile (PROFILES).
+     * With $all (the safety team and checkers) the unfinished signups and the members greeted twice as well.
+     * Newest first. Only from the countries (geoname ids; none: everywhere), speaking one of
+     * the languages (codes, at one of LANGUAGE_LEVELS; none: any), with the profile (PROFILES) and with $search
+     * somewhere in the profile (see SEARCH).
      *
      * @param list<int>    $countries
      * @param list<string> $languages
      */
-    public function getPager(bool $all, string $locale, int $page, int $perPage, array $countries = [], string $profile = self::PROFILE_ALL, array $languages = []): Pagerfanta
+    public function getPager(bool $all, string $locale, int $page, int $perPage, array $countries = [], string $profile = self::PROFILE_ALL, array $languages = [], string $search = ''): Pagerfanta
     {
         $pager = new Pagerfanta(new CallbackAdapter(
-            fn (): int => (int) $this->connection->fetchOne('SELECT COUNT(*) FROM ' . self::FROM . ' WHERE ' . $this->where($all, $countries, $profile, $languages), $this->parameters($all, $countries, $languages), $this->types()),
-            fn (int $offset, int $length): array => $this->members($all, $locale, $offset, $length, $countries, $profile, $languages),
+            fn (): int => (int) $this->connection->fetchOne('SELECT COUNT(*) FROM ' . self::FROM . ' WHERE ' . $this->where($all, $countries, $profile, $languages, $search), $this->parameters($all, $countries, $languages, $search), $this->types()),
+            fn (int $offset, int $length): array => $this->members($all, $locale, $offset, $length, $countries, $profile, $languages, $search),
         ));
         $pager->setMaxPerPage($perPage);
         $pager->setCurrentPage(max(1, min($page, $pager->getNbPages())));
@@ -124,14 +132,14 @@ class NewMembersModel
     }
 
     /**
-     * How many members each profile filter shows (in the countries, speaking the languages).
+     * How many members each profile filter shows (in the countries, speaking the languages, matching the search).
      *
      * @param list<int>    $countries
      * @param list<string> $languages
      *
      * @return array<string, int> by PROFILES
      */
-    public function getProfileCounts(bool $all, array $countries, array $languages = []): array
+    public function getProfileCounts(bool $all, array $countries, array $languages = [], string $search = ''): array
     {
         // "all" is a reserved word: the columns are profile_<filter>
         $sums = '';
@@ -139,8 +147,8 @@ class NewMembersModel
             $sums .= ', SUM(' . $condition . ') AS profile_' . $profile;
         }
         $row = $this->connection->fetchAssociative(
-            'SELECT COUNT(*) AS profile_' . self::PROFILE_ALL . $sums . ' FROM ' . self::FROM . ' WHERE ' . $this->where($all, $countries, self::PROFILE_ALL, $languages),
-            $this->parameters($all, $countries, $languages),
+            'SELECT COUNT(*) AS profile_' . self::PROFILE_ALL . $sums . ' FROM ' . self::FROM . ' WHERE ' . $this->where($all, $countries, self::PROFILE_ALL, $languages, $search),
+            $this->parameters($all, $countries, $languages, $search),
             $this->types(),
         ) ?: [];
 
@@ -170,7 +178,7 @@ class NewMembersModel
      * @param list<int>    $countries
      * @param list<string> $languages
      */
-    private function members(bool $all, string $locale, int $offset, int $length, array $countries, string $profile, array $languages): array
+    private function members(bool $all, string $locale, int $offset, int $length, array $countries, string $profile, array $languages, string $search): array
     {
         $rows = $this->connection->fetchAllAssociative(
             'SELECT m.id, m.Username AS username, m.created, m.Status AS status, m.Email AS email,
@@ -179,10 +187,10 @@ class NewMembersModel
                     AND TRIM(mt.content) <> \'\' ORDER BY mt.locale = :locale DESC, mt.locale = \'en\' DESC LIMIT 1), m.AboutMe) AS about_me,
                 ' . $this->placeName('g') . ' AS place, ' . $this->placeName('c') . ' AS country
             FROM ' . self::FROM . '
-            WHERE ' . $this->where($all, $countries, $profile, $languages) . '
-            ORDER BY m.created ' . ($all ? 'ASC' : 'DESC') . '
+            WHERE ' . $this->where($all, $countries, $profile, $languages, $search) . '
+            ORDER BY m.created DESC
             LIMIT ' . $length . ' OFFSET ' . $offset,
-            $this->parameters($all, $countries, $languages) + ['locale' => $locale],
+            $this->parameters($all, $countries, $languages, $search) + ['locale' => $locale],
             $this->types(),
         );
 
@@ -237,13 +245,14 @@ class NewMembersModel
      * @param list<int>    $countries
      * @param list<string> $languages
      */
-    private function where(bool $all, array $countries = [], string $profile = self::PROFILE_ALL, array $languages = []): string
+    private function where(bool $all, array $countries = [], string $profile = self::PROFILE_ALL, array $languages = [], string $search = ''): string
     {
         return 'm.Status IN (:statuses) AND m.created > NOW() - INTERVAL ' . self::DAYS . ' DAY'
             . ($all ? '' : ' AND m.bewelcomed < ' . (self::LOCAL_GREETING | self::GLOBAL_GREETING))
             . ([] === $countries ? '' : ' AND c.geoname_id IN (:countries)')
             . ([] === $languages ? '' : ' AND EXISTS (SELECT 1 FROM member_language_level fl WHERE fl.member_id = m.id AND fl.language IN (:languages) AND fl.level IN (:levels))')
-            . (isset(self::PROFILE_CONDITIONS[$profile]) ? ' AND ' . self::PROFILE_CONDITIONS[$profile] : '');
+            . (isset(self::PROFILE_CONDITIONS[$profile]) ? ' AND ' . self::PROFILE_CONDITIONS[$profile] : '')
+            . ('' === trim($search) ? '' : ' AND (' . self::SEARCH . ($all ? ' OR m.Email LIKE :search' : '') . ')');
     }
 
     /**
@@ -252,13 +261,14 @@ class NewMembersModel
      *
      * @return array<string, mixed>
      */
-    private function parameters(bool $all, array $countries = [], array $languages = []): array
+    private function parameters(bool $all, array $countries = [], array $languages = [], string $search = ''): array
     {
         return ['statuses' => $all
             ? [MemberStatusType::ACTIVE, ...MemberStatusType::SIGNUP_UNFINISHED]
             : [MemberStatusType::ACTIVE]]
             + ([] === $countries ? [] : ['countries' => $countries])
-            + ([] === $languages ? [] : ['languages' => $languages, 'levels' => self::LANGUAGE_LEVELS]);
+            + ([] === $languages ? [] : ['languages' => $languages, 'levels' => self::LANGUAGE_LEVELS])
+            + ('' === trim($search) ? [] : ['search' => '%' . addcslashes(trim($search), '%_\\') . '%']);
     }
 
     /**

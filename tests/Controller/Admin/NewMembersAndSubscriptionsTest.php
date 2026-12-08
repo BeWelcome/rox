@@ -48,6 +48,20 @@ class NewMembersAndSubscriptionsTest extends WebTestCase
         self::assertCount(0, $row->filter('select[name="status"]'));
     }
 
+    public function testTheSearchFindsATextOfTheProfile(): void
+    {
+        $this->client->loginUser($this->member('member-2'));
+
+        // the place, whatever the case
+        $crawler = $this->client->request('GET', '/admin/newmembers', ['q' => 'jayapura']);
+        $this->assertResponseIsSuccessful();
+        self::assertCount(1, $crawler->filter('.js-new-member[data-username="member-6"]'));
+        self::assertSame('jayapura', $crawler->filter('input[name="q"]')->attr('value'));
+
+        $crawler = $this->client->request('GET', '/admin/newmembers', ['q' => 'no profile says zqxwv']);
+        self::assertCount(0, $crawler->filter('.js-new-member'));
+    }
+
     public function testTheSafetyTeamAlsoSeesMembersWhoHaveNotFinishedSigningUp(): void
     {
         $this->connection()->executeStatement("UPDATE member SET Status = 'MailConfirmed' WHERE id = ?", [$this->newMember]);
@@ -255,7 +269,7 @@ class NewMembersAndSubscriptionsTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $row = $this->row($crawler, 'member-6');
         self::assertStringContainsString('I love hiking and cooking for guests.', $row->filter('.c-newmembers__summary')->text());
-        self::assertCount(0, $row->filter('.c-newmembers__summary.is-missing'));
+        self::assertCount(2, $row->filter('.c-newmembers__completion-part.is-done'));
 
         $crawler = $this->client->request('GET', '/admin/newmembers?profile=photo');
         self::assertCount(0, $crawler->filter('.js-new-member[data-username="member-6"]'));
@@ -267,7 +281,8 @@ class NewMembersAndSubscriptionsTest extends WebTestCase
 
         $this->setProfile(photo: true, text: null);
         $crawler = $this->client->request('GET', '/admin/newmembers?profile=photo');
-        self::assertCount(1, $this->row($crawler, 'member-6')->filter('.c-newmembers__summary.is-missing'));
+        // the completion pill: the photo ticked, the text crossed out
+        self::assertCount(1, $this->row($crawler, 'member-6')->filter('.c-newmembers__completion-part.is-done'));
         $crawler = $this->client->request('GET', '/admin/newmembers?profile=text');
         self::assertCount(0, $crawler->filter('.js-new-member[data-username="member-6"]'));
 

@@ -190,3 +190,36 @@ admin.newmembers.filters.none:
 admin.newmembers.select.mode:
   - 'Select'
   - 'New members list (admin): button that shows the checkboxes to greet several members at once'
+admin.newmembers.read.more:
+  - 'Read more'
+  - 'New members list (admin): under a long profile text cut after three lines'
+admin.newmembers.read.less:
+  - 'Show less'
+  - 'New members list (admin): under a long profile text shown in full, to cut it again'
+admin.newmembers.display:
+  - 'Display'
+  - 'New members list (admin): button opening the list of details the member cards show'
+admin.newmembers.display.status:
+  - 'Status'
+  - 'New members list (admin), Display menu: the member status label next to the name'
+admin.newmembers.display.date:
+  - 'Sign-up date'
+  - 'New members list (admin), Display menu: when the member signed up'
+admin.newmembers.display.place:
+  - 'Place'
+  - 'New members list (admin), Display menu: the town and country'
+admin.newmembers.display.email:
+  - 'Email'
+  - 'New members list (admin), Display menu: the email address'
+admin.newmembers.display.bio:
+  - 'Profile text'
+  - 'New members list (admin), Display menu: the start of the About me text'
+admin.newmembers.display.languages:
+  - 'Languages'
+  - 'New members list (admin), Display menu: the languages the member speaks'
+admin.newmembers.display.greetings:
+  - 'Greetings'
+  - 'New members list (admin), Display menu: the Local greeting / Global greeting buttons'
+admin.newmembers.display.change:
+  - 'Change status'
+  - 'New members list (admin), Display menu: the member status list with its Save button'

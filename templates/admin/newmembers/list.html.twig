@@ -27,6 +27,16 @@
                 <span class="c-newmembers__waiting">{{ 'admin.newmembers.waiting'|trans({count: waiting}) }}</span>
                 {# Select mode (admin/newmembers.js): the checkboxes and the greeting bar show only after this button #}
                 {% if members.nbResults > 0 %}
+                    {# Display (admin/newmembers.js): which details the cards show, everything by default, kept in the browser #}
+                    {% set _display = {status: 'status', date: 'date', place: 'place'}|merge(all ? {email: 'email'} : {})|merge({bio: 'bio', languages: 'languages', greetings: 'greetings'})|merge(can_change_status ? {change: 'change'} : {}) %}
+                    <details class="c-newmembers__display js-newmembers-display" hidden>
+                        <summary class="c-newmembers__select-toggle"><i class="fas fa-eye" aria-hidden="true"></i><span>{{ 'admin.newmembers.display'|trans }}</span></summary>
+                        <div class="c-newmembers__display-menu">
+                            {% for key in _display %}
+                                <label class="c-newmembers__check"><input type="checkbox" value="{{ key }}" checked> {{ ('admin.newmembers.display.' ~ key)|trans }}</label>
+                            {% endfor %}
+                        </div>
+                    </details>
                     <button type="button" class="c-newmembers__select-toggle js-newmembers-select" aria-pressed="false" hidden data-select="{{ 'admin.newmembers.select.mode'|trans }}" data-cancel="{{ 'cancel'|trans }}">
                         <i class="far fa-square-check" aria-hidden="true"></i><span>{{ 'admin.newmembers.select.mode'|trans }}</span>
                     </button>
@@ -152,38 +162,42 @@
                                 <div class="c-newmembers__info">
                                     <p class="c-newmembers__name">
                                         <a href="{{ path('members_profile', {username: member.username}) }}">{{ member.username }}</a>
-                                        <span class="c-tag{{ _tone }}">{{ ('memberstatus' ~ _status|lower)|trans }}</span>
+                                        <span class="c-tag{{ _tone }}" data-show="status">{{ ('memberstatus' ~ _status|lower)|trans }}</span>
                                         {# how long ago they signed up, small on the right; the date and time are under the name #}
-                                        <time class="c-newmembers__ago" datetime="{{ member.signed_up|date('Y-m-d\\TH:i') }}">{{ member.signed_up.diffForHumans }}</time>
+                                        <time class="c-newmembers__ago" data-show="date" datetime="{{ member.signed_up|date('Y-m-d\\TH:i') }}">{{ member.signed_up.diffForHumans }}</time>
                                     </p>
                                     <p class="c-newmembers__meta">
-                                        {{ member.signed_up|date('Y-m-d H:i') }}
+                                        <span class="c-newmembers__date" data-show="date">{{ member.signed_up|date('Y-m-d H:i') }}</span>
                                         {% if member.place or member.country %}
-                                            · <i class="fas fa-location-dot" aria-hidden="true"></i>
-                                            {{ member.place }}{% if member.place and member.country %}, {% endif %}{{ member.country }}
+                                            <span class="c-newmembers__place" data-show="place"><i class="fas fa-location-dot" aria-hidden="true"></i>
+                                            {{ member.place }}{% if member.place and member.country %}, {% endif %}{{ member.country }}</span>
                                         {% endif %}
                                     </p>
                                     {% if all and member.email %}
-                                        <p class="c-newmembers__email"><i class="far fa-envelope" aria-hidden="true"></i> {{ member.email }}</p>
+                                        <p class="c-newmembers__email" data-show="email"><i class="far fa-envelope" aria-hidden="true"></i> {{ member.email }}</p>
                                     {% endif %}
+                                    {# a long text: three lines, then Read more (admin/newmembers.js) #}
                                     {% if member.has_text %}
-                                        <p class="c-newmembers__summary">{{ member.summary }}</p>
+                                        <div class="c-newmembers__bio" data-show="bio">
+                                            <p class="c-newmembers__summary js-newmembers-summary">{{ member.summary }}</p>
+                                            <button type="button" class="c-newmembers__more js-newmembers-more" hidden data-more="{{ 'admin.newmembers.read.more'|trans }}" data-less="{{ 'admin.newmembers.read.less'|trans }}">{{ 'admin.newmembers.read.more'|trans }}</button>
+                                        </div>
                                     {% elseif member.has_photo %}
-                                        <p class="c-newmembers__summary is-missing">{{ 'admin.newmembers.no.text'|trans }}</p>
+                                        <p class="c-newmembers__summary is-missing" data-show="bio">{{ 'admin.newmembers.no.text'|trans }}</p>
                                     {% endif %}
                                     {% if _empty or member.languages is not empty %}
                                         <div class="c-newmembers__tags">
                                             {% if _empty %}<span class="c-tag"><i class="fas fa-user-slash" aria-hidden="true"></i>{{ 'admin.newmembers.not.filled.in'|trans }}</span>{% endif %}
                                             {% for language in member.languages %}
-                                                <span class="c-tag c-tag--type">{{ ('lang_' ~ language.language)|trans }} · {{ ('language.level.' ~ language.level)|trans|lower }}</span>
+                                                <span class="c-tag c-tag--type" data-show="languages">{{ ('lang_' ~ language.language)|trans }} · {{ ('language.level.' ~ language.level)|trans|lower }}</span>
                                             {% endfor %}
                                         </div>
                                     {% endif %}
                                 </div>
                             </div>
                             <div class="c-newmembers__actions">
-                                <span class="c-newmembers__label-small">{{ 'admin.newmembers.greetings'|trans }}</span>
-                                <div class="c-newmembers__greetings">
+                                <span class="c-newmembers__label-small" data-show="greetings">{{ 'admin.newmembers.greetings'|trans }}</span>
+                                <div class="c-newmembers__greetings" data-show="greetings">
                                     {% for greeting, icon in {local: 'fa-location-dot', global: 'fa-globe'} %}
                                         {% set _label = ('admin.newmembers.greeting.' ~ greeting)|trans %}
                                         {% set _sent_label = ('admin.newmembers.greeting.' ~ greeting ~ '.sent')|trans %}
@@ -198,8 +212,8 @@
                                     {% endfor %}
                                 </div>
                                 {% if can_change_status %}
-                                    <label class="c-newmembers__label-small" for="c-newmembers-status-{{ loop.index }}">{{ 'memberstatus'|trans }}</label>
-                                    <form class="c-newmembers__status js-newmembers-status" method="post" action="{{ path('newmembers_status', {username: member.username}) }}">
+                                    <label class="c-newmembers__label-small" for="c-newmembers-status-{{ loop.index }}" data-show="change">{{ 'memberstatus'|trans }}</label>
+                                    <form class="c-newmembers__status js-newmembers-status" data-show="change" method="post" action="{{ path('newmembers_status', {username: member.username}) }}">
                                         <input type="hidden" name="_token" value="{{ token }}">
                                         <input type="hidden" name="page" value="{{ page }}">
                                         <input type="hidden" name="profile" value="{{ profile }}">

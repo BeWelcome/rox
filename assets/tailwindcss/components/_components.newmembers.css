@@ -151,3 +151,33 @@
 .c-newmembers__card.has-select-mode:not(.is-selecting) .c-newmembers__selection,
 .c-newmembers__card.has-select-mode:not(.is-selecting) .c-newmembers__pick { display: none; }
 .c-newmembers__ago { margin-left: auto; color: #94a3b8; font-size: 0.75rem; white-space: nowrap; }
+
+/* Meta line: the date and the place, a dot between them when both show */
+.c-newmembers__card:not(.hide-date) .c-newmembers__date + .c-newmembers__place::before { content: "·"; margin: 0 0.35rem; }
+
+/* A long text: three lines, then Read more */
+.c-newmembers__bio { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+.c-newmembers__bio .c-newmembers__summary { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+.c-newmembers__bio.is-open .c-newmembers__summary { display: block; -webkit-line-clamp: unset; line-clamp: none; }
+.c-newmembers__more { padding: 0; border: 0; background: none; color: #c2410c; font-size: 0.8125rem; font-weight: 700; cursor: pointer; }
+.c-newmembers__more:hover { text-decoration: underline; }
+
+/* Display: which details the cards show */
+.c-newmembers__display { position: relative; }
+.c-newmembers__display > summary { list-style: none; }
+.c-newmembers__display > summary::-webkit-details-marker { display: none; }
+.c-newmembers__display[open] > summary { border-color: #f37000; background: #fff7ed; color: #c2410c; }
+.c-newmembers__display-menu { position: absolute; z-index: 20; top: calc(100% + 0.4rem); right: 0; display: flex; flex-direction: column; gap: 0.55rem; min-width: 12rem; padding: 0.85rem 1rem; border: 1px solid #e2e8f0; border-radius: 1rem; background: #fff; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12); }
+@media (max-width: 575.98px) { .c-newmembers__display-menu { right: auto; left: 0; } }
+.c-newmembers__card.hide-status [data-show="status"],
+.c-newmembers__card.hide-date [data-show="date"],
+.c-newmembers__card.hide-place [data-show="place"],
+.c-newmembers__card.hide-email [data-show="email"],
+.c-newmembers__card.hide-bio [data-show="bio"],
+.c-newmembers__card.hide-languages [data-show="languages"],
+.c-newmembers__card.hide-greetings [data-show="greetings"],
+.c-newmembers__card.hide-change [data-show="change"] { display: none !important; }
+.c-newmembers__card.hide-date.hide-place .c-newmembers__meta { display: none; }
+.c-newmembers__card.hide-greetings.hide-change .c-newmembers__actions,
+.c-newmembers__card.hide-greetings:not(:has([data-show="change"])) .c-newmembers__actions { display: none; }
+.c-newmembers__select-toggle[hidden], .c-newmembers__more[hidden] { display: none; }

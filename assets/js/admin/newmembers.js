@@ -254,3 +254,58 @@ if (card && selectToggle) {
         }
     });
 }
+
+/* A long text: three lines, then Read more / Show less */
+document.querySelectorAll('.js-newmembers-summary').forEach((summary) => {
+    const more = summary.parentElement.querySelector('.js-newmembers-more');
+    if (!more || summary.scrollHeight <= summary.clientHeight + 1) {
+        return;
+    }
+    more.hidden = false;
+    more.addEventListener('click', () => {
+        const open = summary.parentElement.classList.toggle('is-open');
+        more.textContent = open ? more.dataset.less : more.dataset.more;
+    });
+});
+
+/* Display: the details the cards show, everything by default; the hidden ones are kept in the browser */
+const display = document.querySelector('.js-newmembers-display');
+if (card && display) {
+    const key = 'newmembers.display.hidden';
+    const boxes = [...display.querySelectorAll('input[type="checkbox"]')];
+    let hidden = [];
+    try {
+        hidden = JSON.parse(localStorage.getItem(key) || '[]');
+    } catch {
+        hidden = [];
+    }
+    const apply = () => {
+        boxes.forEach((box) => {
+            card.classList.toggle(`hide-${box.value}`, !box.checked);
+        });
+    };
+    boxes.forEach((box) => {
+        box.checked = !hidden.includes(box.value);
+        box.addEventListener('change', () => {
+            apply();
+            try {
+                localStorage.setItem(key, JSON.stringify(boxes.filter((item) => !item.checked).map((item) => item.value)));
+            } catch {
+                // no storage (private mode): for this visit only
+            }
+        });
+    });
+    apply();
+    display.hidden = false;
+    document.addEventListener('click', (event) => {
+        if (display.open && !display.contains(event.target)) {
+            display.open = false;
+        }
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && display.open) {
+            display.open = false;
+            display.querySelector('summary').focus();
+        }
+    });
+}

@@ -28,7 +28,7 @@
                 {# Select mode (admin/newmembers.js): the checkboxes and the greeting bar show only after this button #}
                 {% if members.nbResults > 0 %}
                     {# Display (admin/newmembers.js): which details the cards show, everything by default, kept in the browser #}
-                    {% set _display = {status: 'status', date: 'date', place: 'place'}|merge(all ? {email: 'email'} : {})|merge({bio: 'bio', languages: 'languages', greetings: 'greetings'})|merge(can_change_status ? {change: 'change'} : {}) %}
+                    {% set _display = {status: 'status', date: 'date', ago: 'ago', place: 'place'}|merge(all ? {email: 'email'} : {})|merge({bio: 'bio', languages: 'languages', greetings: 'greetings'})|merge(can_change_status ? {change: 'change'} : {}) %}
                     <div class="c-newmembers__tools">
                     <details class="c-newmembers__display js-newmembers-display" hidden>
                         <summary class="c-newmembers__select-toggle"><i class="fas fa-eye" aria-hidden="true"></i><span>{{ 'admin.newmembers.display'|trans }}</span></summary>
@@ -165,11 +165,12 @@
                                     <p class="c-newmembers__name">
                                         <a href="{{ path('members_profile', {username: member.username}) }}">{{ member.username }}</a>
                                         <span class="c-tag{{ _tone }}" data-show="status">{{ ('memberstatus' ~ _status|lower)|trans }}</span>
-                                        {# how long ago they signed up, small on the right; the date and time are under the name #}
-                                        <time class="c-newmembers__ago" data-show="date" datetime="{{ member.signed_up|date('Y-m-d\\TH:i') }}">{{ member.signed_up.diffForHumans }}</time>
+                                        {# how long ago they signed up: small on the right of the name, on the date line on phones #}
+                                        <time class="c-newmembers__ago" data-show="ago" datetime="{{ member.signed_up|date('Y-m-d\\TH:i') }}">{{ member.signed_up.diffForHumans }}</time>
                                     </p>
                                     <p class="c-newmembers__meta">
-                                        <span class="c-newmembers__date" data-show="date">{{ member.signed_up|date('Y-m-d H:i') }}</span>
+                                        <span class="c-newmembers__date" data-show="date"><i class="far fa-calendar" aria-hidden="true"></i> {{ member.signed_up|date('Y-m-d H:i') }}</span>
+                                        <span class="c-newmembers__ago-inline" data-show="ago"><i class="far fa-clock" aria-hidden="true"></i> {{ member.signed_up.diffForHumans }}</span>
                                         {% if member.place or member.country %}
                                             <span class="c-newmembers__place" data-show="place"><i class="fas fa-location-dot" aria-hidden="true"></i>
                                             {{ member.place }}{% if member.place and member.country %}, {% endif %}{{ member.country }}</span>

@@ -223,3 +223,6 @@ admin.newmembers.display.greetings:
 admin.newmembers.display.change:
   - 'Change status'
   - 'New members list (admin), Display menu: the member status list with its Save button'
+admin.newmembers.display.ago:
+  - 'Time ago'
+  - 'New members list (admin), Display menu: how long ago the member signed up (for example 17 hours ago)'

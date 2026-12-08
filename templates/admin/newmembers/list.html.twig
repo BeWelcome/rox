@@ -43,6 +43,8 @@
                         <i class="far fa-square-check" aria-hidden="true"></i><span>{{ 'admin.newmembers.select.mode'|trans }}</span>
                     </button>
                     </div>
+                    {# before the first paint (no jump while admin/newmembers.js loads): the two buttons show #}
+                    <script>document.querySelectorAll('.js-newmembers-display, .js-newmembers-select').forEach(function (el) { el.hidden = false; });</script>
                 {% endif %}
             </div>
         </header>
@@ -75,6 +77,8 @@
                     </span>
                     <i class="fas fa-chevron-down c-newmembers__fold-arrow" aria-hidden="true"></i>
                 </summary>
+                {# before the first paint: open if the volunteer left it open #}
+                <script>try { if (localStorage.getItem('newmembers.filters.open') === '1') { document.currentScript.parentElement.open = true; } } catch (e) {}</script>
             <div class="c-newmembers__filters">
                 <div class="c-newmembers__filter" role="group" aria-labelledby="c-newmembers-countries">
                     <span class="c-newmembers__label" id="c-newmembers-countries">{{ 'admin.newmembers.countries'|trans }}</span>
@@ -155,6 +159,8 @@
             </details>
 
         <section class="c-newmembers__card js-newmembers-card">
+            {# before the first paint: select mode and the details the volunteer hid (Display), so the cards don't jump #}
+            <script>(function (card) { card.classList.add('has-select-mode'); try { JSON.parse(localStorage.getItem('newmembers.display.hidden') || '[]').forEach(function (key) { card.classList.add('hide-' + key); }); } catch (e) {} })(document.currentScript.parentElement);</script>
             {% if members.nbResults == 0 %}
                 <div class="c-cnews-empty">
                     <span class="c-cnews-empty__icon" aria-hidden="true"><i class="fas fa-user-plus"></i></span>

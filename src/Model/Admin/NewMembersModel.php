@@ -61,8 +61,8 @@ class NewMembersModel
     }
 
     /**
-     * With $all (the safety team and checkers) the unfinished signups and the members greeted twice as well,
-     * oldest first; else the newest first. Only from the countries (geoname ids; none: everywhere), speaking one of
+     * With $all (the safety team and checkers) the unfinished signups and the members greeted twice as well.
+     * Newest first. Only from the countries (geoname ids; none: everywhere), speaking one of
      * the languages (codes, at one of LANGUAGE_LEVELS; none: any) and with the profile (PROFILES).
      *
      * @param list<int>    $countries
@@ -180,7 +180,7 @@ class NewMembersModel
                 ' . $this->placeName('g') . ' AS place, ' . $this->placeName('c') . ' AS country
             FROM ' . self::FROM . '
             WHERE ' . $this->where($all, $countries, $profile, $languages) . '
-            ORDER BY m.created ' . ($all ? 'ASC' : 'DESC') . '
+            ORDER BY m.created DESC
             LIMIT ' . $length . ' OFFSET ' . $offset,
             $this->parameters($all, $countries, $languages) + ['locale' => $locale],
             $this->types(),

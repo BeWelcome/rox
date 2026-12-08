@@ -6,7 +6,7 @@
   can be selected for one standard greeting (the dialog, a message to each of them).
   Expects members (pager), all, can_change_status, statuses, chosen and addable ({id, name, count}), chosen_languages
   and addable_languages ({code, name, count}, counted in the chosen countries), profile, profile_counts (by profile),
-  waiting and bulk_limit.
+  waiting and bulk_limit. Newest members first, for every team.
 #}
 {% set token = csrf_token(constant('App\\Controller\\Admin\\NewMembersController::TOKEN')) %}
 {% set page = members.currentPage %}
@@ -22,7 +22,6 @@
             <div class="c-vtools__head-main">
                 <p class="c-page-head__eyebrow">{{ (all ? 'admin.newmembers.eyebrow.safety' : 'admin.newmembers.eyebrow.greeting')|trans }}</p>
                 <h1 class="c-page-head__title">{{ 'admin.newmembers.title'|trans }}</h1>
-                <p class="c-vtools__description">{{ (all ? 'admin.newmembers.description.safety' : 'admin.newmembers.description.greeting')|trans }}</p>
             </div>
             <span class="c-newmembers__waiting">{{ 'admin.newmembers.waiting'|trans({count: waiting}) }}</span>
         </header>

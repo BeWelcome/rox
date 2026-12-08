@@ -220,3 +220,16 @@ if (dialog) {
 }
 
 updateSelection();
+
+/* The filters' fold: open or closed as the volunteer left it */
+document.querySelectorAll('.js-newmembers-fold').forEach((fold) => {
+    const key = 'newmembers.filters.open';
+    try {
+        if (localStorage.getItem(key) === '1') {
+            fold.open = true;
+        }
+        fold.addEventListener('toggle', () => localStorage.setItem(key, fold.open ? '1' : '0'));
+    } catch {
+        // no storage (private mode): closed each time
+    }
+});

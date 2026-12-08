@@ -181,3 +181,9 @@ admin.newmembers.empty.none.title:
 admin.newmembers.empty.none.text:
   - 'New members show up here as soon as they sign up.'
   - 'New members: the list is empty without countries chosen.'
+admin.newmembers.filters:
+  - 'Filters'
+  - 'New members list (admin): title of the folding panel of the filters (countries, languages, profile)'
+admin.newmembers.filters.none:
+  - 'All new members'
+  - 'New members list (admin): in the folded filters panel, when no filter is active'

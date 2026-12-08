@@ -27,6 +27,21 @@
         </header>
 
         <section class="c-newmembers__card">
+            {# The filters fold away to save room: closed, one line with the active ones (countries, languages, the profile
+               when not All) and their number; open, the three rows. Open or closed is remembered (admin/newmembers.js). #}
+            {% set _activeFilters = chosen|length + chosen_languages|length + (profile != 'all' ? 1 : 0) %}
+            <details class="c-newmembers__fold js-newmembers-fold">
+                <summary class="c-newmembers__fold-head">
+                    <span class="c-newmembers__fold-title"><i class="fas fa-sliders" aria-hidden="true"></i> {{ 'admin.newmembers.filters'|trans }}</span>
+                    {% if _activeFilters > 0 %}<span class="c-newmembers__fold-count">{{ _activeFilters }}</span>{% endif %}
+                    <span class="c-newmembers__fold-chips">
+                        {% for country in chosen %}<span class="c-newmembers__fold-chip"><i class="fas fa-earth-europe" aria-hidden="true"></i> {{ country.name }}</span>{% endfor %}
+                        {% for language in chosen_languages %}<span class="c-newmembers__fold-chip"><i class="fas fa-language" aria-hidden="true"></i> {{ language.name }}</span>{% endfor %}
+                        {% if profile != 'all' %}<span class="c-newmembers__fold-chip"><i class="fas fa-id-card" aria-hidden="true"></i> {{ ('admin.newmembers.profile.' ~ profile)|trans }}</span>{% endif %}
+                        {% if _activeFilters == 0 %}<span class="c-newmembers__fold-none">{{ 'admin.newmembers.filters.none'|trans }}</span>{% endif %}
+                    </span>
+                    <i class="fas fa-chevron-down c-newmembers__fold-arrow" aria-hidden="true"></i>
+                </summary>
             <div class="c-newmembers__filters">
                 <div class="c-newmembers__filter" role="group" aria-labelledby="c-newmembers-countries">
                     <span class="c-newmembers__label" id="c-newmembers-countries">{{ 'admin.newmembers.countries'|trans }}</span>
@@ -97,6 +112,7 @@
                     </nav>
                 </div>
             </div>
+            </details>
 
             {% if members.nbResults == 0 %}
                 <div class="c-cnews-empty">

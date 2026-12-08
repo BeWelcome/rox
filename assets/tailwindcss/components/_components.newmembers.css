@@ -125,3 +125,18 @@
   .c-newmembers-dialog__box { padding: 1.25rem; }
 }
 @media (max-width: 575.98px) { .c-newmembers__filter .c-newmembers__segments { border-radius: 1rem; } }
+
+/* The filters folded: one line with the active ones and their number, the three rows when open */
+.c-newmembers__fold { border-bottom: 1px solid #eef0f3; background: #f8fafc; }
+.c-newmembers__fold-head { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1.5rem; cursor: pointer; list-style: none; }
+.c-newmembers__fold-head::-webkit-details-marker { display: none; }
+.c-newmembers__fold-title { display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.45rem; color: #0f172a; font-weight: 700; }
+.c-newmembers__fold-count { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; min-width: 1.35rem; height: 1.35rem; padding: 0 0.4rem; border-radius: 999px; background: #ea7a2e; color: #fff; font-size: 0.75rem; font-weight: 700; }
+.c-newmembers__fold-chips { display: flex; flex: 1; gap: 0.35rem; min-width: 0; overflow: hidden; white-space: nowrap; }
+.c-newmembers__fold-chip { display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.35rem; padding: 0.2rem 0.65rem; border: 1px solid #e2e8f0; border-radius: 999px; background: #fff; color: #334155; font-size: 0.8125rem; font-weight: 600; }
+.c-newmembers__fold-chip i, .c-newmembers__fold-chip svg { color: #94a3b8; font-size: 0.75rem; }
+.c-newmembers__fold-none { color: #64748b; font-size: 0.875rem; }
+.c-newmembers__fold-arrow { flex-shrink: 0; margin-left: auto; color: #64748b; transition: transform 0.2s; }
+.c-newmembers__fold[open] .c-newmembers__fold-arrow { transform: rotate(180deg); }
+.c-newmembers__fold[open] .c-newmembers__fold-chips { visibility: hidden; }
+.c-newmembers__fold .c-newmembers__filters { padding-top: 0.25rem; }

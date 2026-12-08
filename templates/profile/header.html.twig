@@ -33,6 +33,20 @@
    the site header (back to the profile, small photo, name, the "more" menu), the tab content comes first #}
 {% set compactHead = activeItem in ['comments', 'gallery', 'friends', 'forum_posts', 'mynotes', 'visitors', 'groups'] and items.profile is defined %}
 
+{# Phones, profile tab: the photo the whole width, fixed at the top of the page while the white panel of the profile
+   slides over it (CSS, the photo in the head is hidden there). Lazy: not loaded on large screens, where it is hidden. #}
+{% if not compactHead %}
+  <div class="p-pro-photo{% if hosting %} p-pro-photo--{{ hosting }}{% endif %}">
+    {% if use_lightbox ?? true %}
+      <a class="p-pro-photo__link" href="{{ url('avatar', {username: member.Username, size: 800}) }}"
+         data-toggle="lightbox" data-type="image" data-caption="{{ 'profile.picture.title'|trans|e('html_attr') }}">
+    {% endif %}
+    <img class="p-pro-photo__img" src="{{ url('avatar', {username: member.Username, size: 800}) }}" loading="lazy"
+         alt="{{ 'profile.picture.title'|trans }}">
+    {% if use_lightbox ?? true %}</a>{% endif %}
+  </div>
+{% endif %}
+
 <div class="p-pro{% if compactHead %} p-pro--compact{% endif %}">
 
   {% set _translations = member.translations %}
@@ -100,18 +114,13 @@
              data-toggle="lightbox"
              data-type="image"
              data-caption="{{ 'profile.picture.title'|trans|e('html_attr') }}">
-            {# Phones show it the whole width (CSS): the 800px picture there, sharp on their screens #}
             <img class="p-pro__avatar-img js-profile-picture"
                  src="{{ url('avatar', {username: member.Username, size: 320}) }}"
-                 srcset="{{ url('avatar', {username: member.Username, size: 320}) }} 320w, {{ url('avatar', {username: member.Username, size: 800}) }} 800w"
-                 sizes="{{ compactHead ? '42px' : '(max-width: 575.98px) 100vw, 150px' }}"
                  alt="{{ 'profile.picture.title'|trans }}">
           </a>
         {% else %}
           <img class="p-pro__avatar-img"
                src="{{ url('avatar', {username: member.Username, size: 320}) }}"
-               srcset="{{ url('avatar', {username: member.Username, size: 320}) }} 320w, {{ url('avatar', {username: member.Username, size: 800}) }} 800w"
-               sizes="{{ compactHead ? '42px' : '(max-width: 575.98px) 100vw, 150px' }}"
                alt="{{ member.Username }}">
         {% endif %}
         {% if hosting %}

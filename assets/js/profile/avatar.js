@@ -77,13 +77,21 @@ const startWhenSized = () => {
     });
     observer.observe(stage);
 };
-startWhenSized();
+// Without a picture the frame starts once one is picked: the empty zone is taller than the frame's stage
+if (hasPicture) {
+    startWhenSized();
+}
 
 const bind = (url) => {
+    if (editor.classList.contains('is-empty')) {
+        editor.classList.remove('is-empty');
+        if (!croppie) {
+            start();
+        }
+    }
     if (!croppie) {
         return null;
     }
-    editor.classList.remove('is-empty');
     return croppie.bind({ url }).then(paintZoomer).catch((error) => console.error('[avatar] the photo could not be shown', error));
 };
 

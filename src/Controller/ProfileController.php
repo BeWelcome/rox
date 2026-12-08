@@ -14,6 +14,7 @@ use App\Entity\Friend;
 use App\Entity\GalleryImage;
 use App\Entity\Location;
 use App\Entity\Member;
+use App\Entity\MemberPhoto;
 use App\Entity\Preference;
 use App\Entity\ProfileNote;
 use App\Entity\ProfileVisit;
@@ -787,6 +788,10 @@ class ProfileController extends AbstractController
         ];
 
         $params['hide_sidebar'] = true;
+        if ($editMode) {
+            // No profile picture yet: the edit page asks for one (landing/widget/photo_alert.html.twig)
+            $params['hasProfilePicture'] = $this->entityManager->getRepository(MemberPhoto::class)->count(['member' => $member]) > 0;
+        }
 
         return $this->render($template, $params);
     }

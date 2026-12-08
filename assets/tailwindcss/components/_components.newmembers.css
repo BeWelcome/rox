@@ -175,7 +175,6 @@
 .c-newmembers__display > summary::-webkit-details-marker { display: none; }
 .c-newmembers__display[open] > summary { border-color: #f37000; background: #fff7ed; color: #c2410c; }
 .c-newmembers__display-menu { position: absolute; z-index: 20; top: calc(100% + 0.4rem); right: 0; display: flex; flex-direction: column; gap: 0.55rem; min-width: 12rem; padding: 0.85rem 1rem; border: 1px solid #e2e8f0; border-radius: 1rem; background: #fff; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12); }
-@media (max-width: 575.98px) { .c-newmembers__display-menu { right: auto; left: 0; } }
 .c-newmembers__card.hide-status [data-show="status"],
 .c-newmembers__card.hide-date [data-show="date"],
 .c-newmembers__card.hide-ago [data-show="ago"],
@@ -203,4 +202,16 @@
   .c-newmembers__segments--profile .c-newmembers__segment { justify-content: center; padding: 0.45rem 0.6rem; border: 1px solid #e2e8f0; background: #fff; }
   .c-newmembers__segments--profile .c-newmembers__segment.is-active { border-color: #f37000; background: #fff7ed; }
   .c-newmembers__segments--profile .c-newmembers__segment:first-child { grid-column: 1 / -1; }
+}
+
+/* Phones: Display and Select as round icons on the title's line, the waiting line under it */
+@media (max-width: 575.98px) {
+  .c-newmembers .c-vtools__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.25rem 0.75rem; margin-bottom: 1rem; }
+  .c-newmembers .c-vtools__head-main { grid-column: 1; grid-row: 1; }
+  .c-newmembers__head-side { display: contents; }
+  .c-newmembers__tools { grid-column: 2; grid-row: 1; margin-bottom: 0.55rem; }
+  .c-newmembers__waiting { grid-column: 1 / -1; grid-row: 2; }
+  .c-newmembers__tools .c-newmembers__select-toggle { justify-content: center; min-width: 2.25rem; height: 2.25rem; padding: 0 0.55rem; }
+  .c-newmembers__tools .c-newmembers__select-toggle:not(.is-active) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .c-newmembers__tools .c-newmembers__select-toggle i { font-size: 0.9375rem; }
 }

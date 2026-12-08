@@ -51,12 +51,12 @@
             <form class="c-newmembers__find" method="get" action="{{ path('newmembers') }}" role="search">
                 <label class="visually-hidden" for="c-newmembers-q">{{ 'admin.newmembers.search'|trans }}</label>
                 <div class="c-newmembers__find-box">
-                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-                    <input type="search" id="c-newmembers-q" name="q" value="{{ search }}" maxlength="100" placeholder="{{ 'admin.newmembers.search.placeholder'|trans }}" autocomplete="off">
+                    <i class="fas fa-magnifying-glass c-newmembers__find-icon" aria-hidden="true"></i>
+                    <input type="search" id="c-newmembers-q" name="q" value="{{ search }}" maxlength="100" placeholder="{{ 'admin.newmembers.search.placeholder'|trans }}" autocomplete="off" enterkeyhint="search">
                     {% if profile != 'all' %}<input type="hidden" name="profile" value="{{ profile }}">{% endif %}
-                    {% if search != '' %}
-                        <a class="c-newmembers__find-clear" href="{{ path('newmembers', profile == 'all' ? {} : {profile: profile}) }}" aria-label="{{ 'admin.newmembers.search.clear'|trans }}"><i class="fas fa-xmark" aria-hidden="true"></i></a>
-                    {% endif %}
+                    {# the cross empties the field; with a search on, it shows the whole list again (admin/newmembers.js) #}
+                    <button type="button" class="c-newmembers__find-clear js-newmembers-find-clear"{% if search == '' %} hidden{% endif %} data-href="{{ path('newmembers', profile == 'all' ? {} : {profile: profile}) }}" data-searched="{{ search != '' ? '1' : '0' }}" aria-label="{{ 'admin.newmembers.search.clear'|trans }}"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+                    <button type="submit" class="c-newmembers__find-go">{{ 'admin.newmembers.search'|trans }}</button>
                 </div>
             </form>
 

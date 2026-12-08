@@ -226,13 +226,15 @@
 
 /* Search: a bar above the filters, a text anywhere in the profile */
 .c-newmembers__find { margin: 0 0 0.75rem; }
-.c-newmembers__find-box { position: relative; display: flex; align-items: center; }
-.c-newmembers__find-box > i { position: absolute; left: 1.1rem; color: #94a3b8; font-size: 0.8125rem; pointer-events: none; }
-.c-newmembers__find-box input[type="search"] { width: 100%; margin: 0; -webkit-appearance: none; appearance: none; height: 2.75rem; padding: 0 2.5rem 0 2.5rem; border: 0; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04); border-radius: 999px; background: #fff; color: #0f172a; font-size: 0.875rem; }
-.c-newmembers__find-box input[type="search"]:focus { outline: none; box-shadow: 0 0 0 2px #f37000; }
+.c-newmembers__find-box { display: flex; align-items: center; gap: 0.35rem; height: 2.75rem; padding: 0 0.3rem 0 1rem; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.04); }
+.c-newmembers__find-box:focus-within { box-shadow: 0 0 0 2px #f37000; }
+.c-newmembers__find-icon { flex: none; color: #94a3b8; font-size: 0.875rem; }
+.c-newmembers__find-box input[type="search"] { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0 0.25rem; border: 0; -webkit-appearance: none; appearance: none; background: transparent; box-shadow: none; color: #0f172a; font-size: 0.9375rem; outline: none; }
 .c-newmembers__find-box input[type="search"]::-webkit-search-cancel-button { display: none; }
-.c-newmembers__find-clear,
-.c-newmembers__find-clear:hover { position: absolute; right: 0.55rem; display: inline-flex; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; border-radius: 999px; color: #64748b; text-decoration: none; }
+.c-newmembers__find-clear { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 999px; background: none; color: #64748b; cursor: pointer; }
 .c-newmembers__find-clear:hover { background: #f1f5f9; color: #0f172a; }
+.c-newmembers__find-clear[hidden] { display: none; }
+.c-newmembers__find-go { flex: none; height: 2.15rem; padding: 0 1rem; border: 0; border-radius: 999px; background: #f37000; color: #fff; font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+.c-newmembers__find-go:hover { background: #c2410c; }
 @media (max-width: 575.98px) { .c-newmembers__find-box input[type="search"] { font-size: 1rem; } } /* 16px: iOS does not zoom in */
 .c-newmembers__mark { padding: 0 0.1em; border-radius: 3px; background: #fde68a; color: inherit; }

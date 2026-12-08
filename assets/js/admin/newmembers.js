@@ -349,3 +349,21 @@ if (searched !== '') {
         }
     });
 }
+
+/* The search's cross: shown with text in the field; empties it, or shows the whole list again after a search */
+const findClear = document.querySelector('.js-newmembers-find-clear');
+if (findField && findClear) {
+    findField.addEventListener('input', () => {
+        findClear.hidden = findField.value === '' && findClear.dataset.searched !== '1';
+    });
+    findClear.addEventListener('click', () => {
+        if (findClear.dataset.searched === '1') {
+            window.location.href = findClear.dataset.href;
+
+            return;
+        }
+        findField.value = '';
+        findClear.hidden = true;
+        findField.focus();
+    });
+}

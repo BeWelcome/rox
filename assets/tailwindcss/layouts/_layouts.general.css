@@ -14988,3 +14988,11 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .p-pro .p-pro__lang-alone .p-lang-switch__code { display: inline; }
 .p-pro .p-pro__lang-alone .p-lang-switch__globe,
 .p-pro .p-pro__lang-alone .p-lang-switch__toggle .fa-globe { display: inline-block; color: #94a3b8; font-size: 0.8rem; }
+/* Phones (not tablets), profile page (not the compact bar of the other tabs): the photo edge to edge, who they are under it.
+   No hosting ring there: "Can host" says it under the name. */
+@media (max-width: 575.98px) {
+  .p-pro:not(.p-pro--compact) .p-pro__wrap { padding-top: 0; }
+  .p-pro:not(.p-pro--compact) .p-pro__head { grid-template-areas: "avatar avatar" "info actions" "trust trust" "facts facts" "admin admin"; grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; column-gap: 0.75rem; }
+  .p-pro:not(.p-pro--compact) .p-pro__avatar { width: auto; height: auto; margin: 0 calc(var(--bs-gutter-x, 1.5rem) * -0.5) 1rem; }
+  .p-pro:not(.p-pro--compact) .p-pro__avatar .p-pro__avatar-img { width: 100%; height: auto; aspect-ratio: 1 / 1; border: 0; border-radius: 0; object-fit: cover; box-shadow: none; }
+}

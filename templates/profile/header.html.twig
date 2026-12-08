@@ -100,13 +100,18 @@
              data-toggle="lightbox"
              data-type="image"
              data-caption="{{ 'profile.picture.title'|trans|e('html_attr') }}">
+            {# Phones show it the whole width (CSS): the 800px picture there, sharp on their screens #}
             <img class="p-pro__avatar-img js-profile-picture"
                  src="{{ url('avatar', {username: member.Username, size: 320}) }}"
+                 srcset="{{ url('avatar', {username: member.Username, size: 320}) }} 320w, {{ url('avatar', {username: member.Username, size: 800}) }} 800w"
+                 sizes="{{ compactHead ? '42px' : '(max-width: 575.98px) 100vw, 150px' }}"
                  alt="{{ 'profile.picture.title'|trans }}">
           </a>
         {% else %}
           <img class="p-pro__avatar-img"
                src="{{ url('avatar', {username: member.Username, size: 320}) }}"
+               srcset="{{ url('avatar', {username: member.Username, size: 320}) }} 320w, {{ url('avatar', {username: member.Username, size: 800}) }} 800w"
+               sizes="{{ compactHead ? '42px' : '(max-width: 575.98px) 100vw, 150px' }}"
                alt="{{ member.Username }}">
         {% endif %}
         {% if hosting %}

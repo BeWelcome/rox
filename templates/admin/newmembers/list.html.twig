@@ -23,7 +23,15 @@
                 <p class="c-page-head__eyebrow">{{ (all ? 'admin.newmembers.eyebrow.safety' : 'admin.newmembers.eyebrow.greeting')|trans }}</p>
                 <h1 class="c-page-head__title">{{ 'admin.newmembers.title'|trans }}</h1>
             </div>
-            <span class="c-newmembers__waiting">{{ 'admin.newmembers.waiting'|trans({count: waiting}) }}</span>
+            <div class="c-newmembers__head-side">
+                <span class="c-newmembers__waiting">{{ 'admin.newmembers.waiting'|trans({count: waiting}) }}</span>
+                {# Select mode (admin/newmembers.js): the checkboxes and the greeting bar show only after this button #}
+                {% if members.nbResults > 0 %}
+                    <button type="button" class="c-newmembers__select-toggle js-newmembers-select" aria-pressed="false" hidden data-select="{{ 'admin.newmembers.select.mode'|trans }}" data-cancel="{{ 'cancel'|trans }}">
+                        <i class="far fa-square-check" aria-hidden="true"></i><span>{{ 'admin.newmembers.select.mode'|trans }}</span>
+                    </button>
+                {% endif %}
+            </div>
         </header>
 
             {# The filters, in their own card above the list, fold away to save room: closed, one line with the active ones (countries, languages, the profile
@@ -113,7 +121,7 @@
             </div>
             </details>
 
-        <section class="c-newmembers__card">
+        <section class="c-newmembers__card js-newmembers-card">
             {% if members.nbResults == 0 %}
                 <div class="c-cnews-empty">
                     <span class="c-cnews-empty__icon" aria-hidden="true"><i class="fas fa-user-plus"></i></span>

@@ -187,3 +187,6 @@ admin.newmembers.filters:
 admin.newmembers.filters.none:
   - 'All new members'
   - 'New members list (admin): in the folded filters panel, when no filter is active'
+admin.newmembers.select.mode:
+  - 'Select'
+  - 'New members list (admin): button that shows the checkboxes to greet several members at once'

@@ -233,3 +233,24 @@ document.querySelectorAll('.js-newmembers-fold').forEach((fold) => {
         // no storage (private mode): closed each time
     }
 });
+
+/* Select mode: "Select" shows the checkboxes and the greeting bar, "Cancel" hides them and clears the selection */
+const card = document.querySelector('.js-newmembers-card');
+const selectToggle = document.querySelector('.js-newmembers-select');
+if (card && selectToggle) {
+    const label = selectToggle.querySelector('span');
+    card.classList.add('has-select-mode');
+    selectToggle.hidden = false;
+    selectToggle.addEventListener('click', () => {
+        const on = card.classList.toggle('is-selecting');
+        selectToggle.classList.toggle('is-active', on);
+        selectToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+        label.textContent = on ? selectToggle.dataset.cancel : selectToggle.dataset.select;
+        if (!on) {
+            picks.forEach((pick) => {
+                pick.checked = false;
+            });
+            updateSelection();
+        }
+    });
+}

@@ -1,6 +1,6 @@
 /*
  * The new members (templates/admin/newmembers/list.html.twig): the volunteer tools' frame (main.c-vtools,
- * c-vtools__head), one card with the filters (countries, profile), the selection bar and a row per member; the
+ * c-vtools__head), a card with the filters, one with the selection bar (shown in select mode) and a row per member; the
  * standard greeting dialog (a native <dialog>, a bottom sheet on phones).
  * Shares .c-tag, .c-cadmin-btn, .c-cadmin__pager and .c-cnews-empty.
  */
@@ -141,3 +141,12 @@
 .c-newmembers__fold[open] .c-newmembers__fold-arrow { transform: rotate(180deg); }
 .c-newmembers__fold[open] .c-newmembers__fold-chips { visibility: hidden; }
 .c-newmembers__fold .c-newmembers__filters { background: #fff; }
+
+/* Select mode: the checkboxes and the greeting bar stay hidden until "Select" (with JavaScript only) */
+.c-newmembers__head-side { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.c-newmembers__select-toggle { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2rem; padding: 0.25rem 0.85rem; border: 1.5px solid #e2e8f0; border-radius: 999px; background: #fff; color: #334155; font-size: 0.8125rem; font-weight: 700; cursor: pointer; }
+.c-newmembers__select-toggle:hover { border-color: #cbd5e1; }
+.c-newmembers__select-toggle:focus-visible { outline: 2px solid #f37000; outline-offset: 2px; }
+.c-newmembers__select-toggle.is-active { border-color: #f37000; background: #fff7ed; color: #c2410c; }
+.c-newmembers__card.has-select-mode:not(.is-selecting) .c-newmembers__selection,
+.c-newmembers__card.has-select-mode:not(.is-selecting) .c-newmembers__pick { display: none; }

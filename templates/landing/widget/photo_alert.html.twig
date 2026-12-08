@@ -1,0 +1,12 @@
+{#
+  No profile picture yet: a line under the banner, like the requests to answer, all of it a link that opens
+  the profile picture editor in the side panel. Hosts often don't answer, or can't be contacted by, members
+  without a picture.
+#}
+{% if not hasProfilePicture %}
+<a class="l-hello-alert l-hello-alert--photo js-contact-open" href="{{ url('profile_edit_avatar', { username: app.user.username }) }}" data-title="{{ 'profile.change.avatar'|trans|striptags }}">
+	<span class="l-hello-alert__icon" aria-hidden="true"><i class="fas fa-camera"></i></span>
+	<span class="l-hello-alert__text"><strong>{{ 'landing.alert.photo'|trans }}</strong> <span class="l-hello-alert__long">{{ 'landing.alert.photo.why'|trans }}</span></span>
+	<span class="l-hello-alert__go">{{ 'landing.alert.photo.add'|trans }} <i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+</a>
+{% endif %}

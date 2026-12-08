@@ -22,6 +22,7 @@ use App\Repository\ActivityRepository;
 use App\Repository\LegRepository;
 use App\Repository\RequestRepository;
 use App\Service\VisitorsCount;
+use App\Utilities\AllowContactCheck;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use Hidehalo\Nanoid\Client;
@@ -181,6 +182,7 @@ class LandingController extends AbstractController
         PlacesModel $placesModel,
         Request $request,
         FormFactoryInterface $formFactory,
+        AllowContactCheck $allowContactCheck,
     ): Response {
         if (!$this->isGranted('IS_AUTHENTICATED_REMEMBERED')) {
             throw $this->createAccessDeniedException();
@@ -236,6 +238,8 @@ class LandingController extends AbstractController
             'visitorsCount' => $this->getVisitorsCount($tripModel, $member),
             'activityCount' => $this->getUpcomingAroundLocationCount($member, $onlineActivities),
             'groupsTodayCount' => $this->landingModel->getGroupThreadsWithPostsTodayCount($member),
+            // No profile picture: a line under the banner asks for one (landing/widget/photo_alert.html.twig)
+            'hasProfilePicture' => $allowContactCheck->checkIfMemberHasProfilePicture($member),
         ] + $this->getRequestAlert($member));
 
         return $content;

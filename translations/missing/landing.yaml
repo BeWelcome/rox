@@ -246,3 +246,12 @@ landing.stays.guest:
 landing.stays.past:
     - 'Past'
     - 'Upcoming stays and stays calendar, label of a stay that is over.'
+landing.alert.photo:
+    - 'Add a profile picture'
+    - 'Home page: start of the line under the welcome banner when the member has no profile picture (in bold)'
+landing.alert.photo.why:
+    - 'so hosts and guests know who they talk to'
+    - 'Home page: end of the line asking for a profile picture, after "Add a profile picture" (hidden on phones)'
+landing.alert.photo.add:
+    - 'Add'
+    - 'Home page: link on the right of the line asking for a profile picture'

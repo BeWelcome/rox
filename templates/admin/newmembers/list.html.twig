@@ -26,8 +26,7 @@
             <span class="c-newmembers__waiting">{{ 'admin.newmembers.waiting'|trans({count: waiting}) }}</span>
         </header>
 
-        <section class="c-newmembers__card">
-            {# The filters fold away to save room: closed, one line with the active ones (countries, languages, the profile
+            {# The filters, in their own card above the list, fold away to save room: closed, one line with the active ones (countries, languages, the profile
                when not All) and their number; open, the three rows. Open or closed is remembered (admin/newmembers.js). #}
             {% set _activeFilters = chosen|length + chosen_languages|length + (profile != 'all' ? 1 : 0) %}
             <details class="c-newmembers__fold js-newmembers-fold">
@@ -114,6 +113,7 @@
             </div>
             </details>
 
+        <section class="c-newmembers__card">
             {% if members.nbResults == 0 %}
                 <div class="c-cnews-empty">
                     <span class="c-cnews-empty__icon" aria-hidden="true"><i class="fas fa-user-plus"></i></span>

@@ -198,10 +198,10 @@
 .c-newmembers__segment.is-active .c-newmembers__segment-icon { color: #ea7a2e; }
 .c-newmembers__segment-icon + .c-newmembers__segment-icon { margin-left: -0.2rem; }
 @media (max-width: 575.98px) {
-  .c-newmembers__filter .c-newmembers__segments--profile { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; width: 100%; padding: 0; border: 0; border-radius: 0; background: none; }
-  .c-newmembers__segments--profile .c-newmembers__segment { justify-content: center; padding: 0.45rem 0.6rem; border: 1px solid #e2e8f0; background: #fff; }
-  .c-newmembers__segments--profile .c-newmembers__segment.is-active { border-color: #f37000; background: #fff7ed; }
-  .c-newmembers__segments--profile .c-newmembers__segment:first-child { grid-column: 1 / -1; }
+  /* one line of chips, scrolled sideways when they don't fit */
+  .c-newmembers__filter .c-newmembers__segments--profile { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; border-radius: 999px; scrollbar-width: none; }
+  .c-newmembers__segments--profile::-webkit-scrollbar { display: none; }
+  .c-newmembers__segments--profile .c-newmembers__segment { flex: none; white-space: nowrap; }
 }
 
 /* Phones: Display and Select as round icons on the title's line, the waiting line under it */

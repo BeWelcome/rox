@@ -229,9 +229,6 @@ admin.newmembers.display.ago:
 admin.newmembers.profile.filled:
   - 'Profile filled in'
   - 'New members list (admin): label of the filter on what the members filled in on their profile'
-admin.newmembers.profile.hint:
-  - 'Photo and "About me" text'
-  - 'New members list (admin): small hint under "Profile filled in", what the filter looks at'
 admin.newmembers.completion.photo:
   - 'Photo'
   - 'New members list (admin): profile completion pill, the profile photo (ticked or crossed out)'
@@ -247,3 +244,18 @@ admin.newmembers.completion.no:
 admin.newmembers.display.completion:
   - 'Profile completion'
   - 'New members list (admin), Display menu: the Photo / About me pill on each card'
+admin.newmembers.profile.what:
+  - 'Photo and "About me" text'
+  - 'New members list (admin): small hint under "Profile filled in", what the filter looks at'
+admin.newmembers.profile.short.complete:
+  - 'Photo + text'
+  - 'New members list (admin): profile filter chip, members with a photo and an About me text (keep it short)'
+admin.newmembers.profile.short.photo:
+  - 'Photo only'
+  - 'New members list (admin): profile filter chip, members with a photo but no About me text (keep it short)'
+admin.newmembers.profile.short.text:
+  - 'Text only'
+  - 'New members list (admin): profile filter chip, members with an About me text but no photo (keep it short)'
+admin.newmembers.profile.short.empty:
+  - 'Empty'
+  - 'New members list (admin): profile filter chip, members with no photo and no About me text (keep it short)'

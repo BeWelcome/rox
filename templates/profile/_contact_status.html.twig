@@ -6,11 +6,15 @@
   (phones, above Send and Request stay) or preview (the search preview).
   Expects conversation (InboxFolders::getConversationWith) and member; link_class (the class that opens the side
   panel, js-contact-open by default).
-  A request or invitation whose stay is over (its last day before today) isn't shown: it no longer helps.
+  A request or invitation whose stay is over (its last day before today), or that expired unanswered (its arrival
+  passed while still open or tentative, "Expired" in the conversation), isn't shown: it no longer helps.
 #}
 {% set _m = conversation %}
 {% set _stay = _m.request %}
-{% set _over = _stay and (_stay.departure ?? _stay.arrival)|date('Y-m-d') < 'now'|date('Y-m-d') %}
+{% set _today = 'now'|date('Y-m-d') %}
+{# Over, or expired as in the conversation (BaseRequestModel::hasExpired()): still unanswered (open or tentative) once the arrival has passed #}
+{% set _over = _stay and ((_stay.departure ?? _stay.arrival)|date('Y-m-d') < _today
+    or (_stay.status in [0, 4] and _stay.arrival|date('Y-m-d') < _today)) %}
 {% if not _over %}
 {% set _strip = (place ?? '') == 'strip' %}
 {% set _unread = _m.receiver == app.user and (_m.firstRead is null or _m.firstRead == '0000-00-00 00:00.00') %}

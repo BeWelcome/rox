@@ -2,10 +2,11 @@
 {#
   The new members (Admin\NewMembersController): who signed up in the last 90 days. The greeting team sees the members
   who still wait for a greeting, the safety team and the checkers (all) everybody and change a status. The volunteer's
-  countries and languages (saved for them; a member must match both) and the profile filter narrow the list; members
+  countries and languages (saved for them; a member must match both), a text search and the profile filter narrow the list; members
   can be selected for one standard greeting (the dialog, a message to each of them).
   Expects members (pager), all, can_change_status, statuses, chosen and addable ({id, name, count}), chosen_languages
-  and addable_languages ({code, name, count}, counted in the chosen countries), profile, profile_counts (by profile),
+  and addable_languages ({code, name, count}, counted in the chosen countries), profile, search (the text searched),
+  profile_counts (by profile),
   waiting and bulk_limit. Newest members first, for every team.
 #}
 {% set token = csrf_token(constant('App\\Controller\\Admin\\NewMembersController::TOKEN')) %}
@@ -48,12 +49,13 @@
 
             {# The filters, in their own card above the list, fold away to save room: closed, one line with the active ones (countries, languages, the profile
                when not All) and their number; open, the three rows. Open or closed is remembered (admin/newmembers.js). #}
-            {% set _activeFilters = chosen|length + chosen_languages|length + (profile != 'all' ? 1 : 0) %}
+            {% set _activeFilters = chosen|length + chosen_languages|length + (profile != 'all' ? 1 : 0) + (search != '' ? 1 : 0) %}
             <details class="c-newmembers__fold js-newmembers-fold">
                 <summary class="c-newmembers__fold-head">
                     <span class="c-newmembers__fold-title"><i class="fas fa-sliders" aria-hidden="true"></i> {{ 'admin.newmembers.filters'|trans }}</span>
                     {% if _activeFilters > 0 %}<span class="c-newmembers__fold-count">{{ _activeFilters }}</span>{% endif %}
                     <span class="c-newmembers__fold-chips">
+                        {% if search != '' %}<span class="c-newmembers__fold-chip"><i class="fas fa-magnifying-glass" aria-hidden="true"></i> “{{ search }}”</span>{% endif %}
                         {% for country in chosen %}<span class="c-newmembers__fold-chip"><i class="fas fa-earth-europe" aria-hidden="true"></i> {{ country.name }}</span>{% endfor %}
                         {% for language in chosen_languages %}<span class="c-newmembers__fold-chip"><i class="fas fa-language" aria-hidden="true"></i> {{ language.name }}</span>{% endfor %}
                         {% if profile != 'all' %}<span class="c-newmembers__fold-chip"><i class="fas fa-id-card" aria-hidden="true"></i> {{ ('admin.newmembers.profile.short.' ~ profile)|trans }}</span>{% endif %}
@@ -62,6 +64,18 @@
                     <i class="fas fa-chevron-down c-newmembers__fold-arrow" aria-hidden="true"></i>
                 </summary>
             <div class="c-newmembers__filters">
+                {# a text anywhere in the profile: username, About me and the other texts, place, country (email for the safety team) #}
+                <form class="c-newmembers__filter c-newmembers__search" method="get" action="{{ path('newmembers') }}" role="search">
+                    <label class="c-newmembers__label" for="c-newmembers-q">{{ 'admin.newmembers.search'|trans }}</label>
+                    <div class="c-newmembers__search-box">
+                        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" id="c-newmembers-q" name="q" value="{{ search }}" maxlength="100" placeholder="{{ 'admin.newmembers.search.placeholder'|trans }}" autocomplete="off">
+                        {% if profile != 'all' %}<input type="hidden" name="profile" value="{{ profile }}">{% endif %}
+                        {% if search != '' %}
+                            <a class="c-newmembers__search-clear" href="{{ path('newmembers', profile == 'all' ? {} : {profile: profile}) }}" aria-label="{{ 'admin.newmembers.search.clear'|trans }}"><i class="fas fa-xmark" aria-hidden="true"></i></a>
+                        {% endif %}
+                    </div>
+                </form>
                 <div class="c-newmembers__filter" role="group" aria-labelledby="c-newmembers-countries">
                     <span class="c-newmembers__label" id="c-newmembers-countries">{{ 'admin.newmembers.countries'|trans }}</span>
                     <div class="c-newmembers__pills">
@@ -70,6 +84,7 @@
                                 <input type="hidden" name="_token" value="{{ token }}">
                                 <input type="hidden" name="remove" value="{{ country.id }}">
                                 <input type="hidden" name="profile" value="{{ profile }}">
+                                <input type="hidden" name="q" value="{{ search }}">
                                 <span>{{ country.name }} ({{ country.count }})</span>
                                 <button type="submit" aria-label="{{ 'admin.newmembers.countries.remove'|trans({country: country.name}) }}"><i class="fas fa-xmark" aria-hidden="true"></i></button>
                             </form>
@@ -78,6 +93,7 @@
                             <form class="c-newmembers__add" method="post" action="{{ path('newmembers_countries') }}">
                                 <input type="hidden" name="_token" value="{{ token }}">
                                 <input type="hidden" name="profile" value="{{ profile }}">
+                                <input type="hidden" name="q" value="{{ search }}">
                                 <i class="fas fa-plus" aria-hidden="true"></i>
                                 <select name="add" class="js-newmembers-add" aria-label="{{ 'admin.newmembers.countries.add'|trans }}">
                                     <option value="">{{ 'admin.newmembers.countries.add'|trans }}</option>
@@ -99,6 +115,7 @@
                                 <input type="hidden" name="_token" value="{{ token }}">
                                 <input type="hidden" name="remove" value="{{ language.code }}">
                                 <input type="hidden" name="profile" value="{{ profile }}">
+                                <input type="hidden" name="q" value="{{ search }}">
                                 <span>{{ language.name }} ({{ language.count }})</span>
                                 <button type="submit" aria-label="{{ 'admin.newmembers.languages.remove'|trans({language: language.name}) }}"><i class="fas fa-xmark" aria-hidden="true"></i></button>
                             </form>
@@ -107,6 +124,7 @@
                             <form class="c-newmembers__add" method="post" action="{{ path('newmembers_languages') }}">
                                 <input type="hidden" name="_token" value="{{ token }}">
                                 <input type="hidden" name="profile" value="{{ profile }}">
+                                <input type="hidden" name="q" value="{{ search }}">
                                 <i class="fas fa-plus" aria-hidden="true"></i>
                                 <select name="add" class="js-newmembers-add" aria-label="{{ 'admin.newmembers.languages.add'|trans }}">
                                     <option value="">{{ 'admin.newmembers.languages.add'|trans }}</option>
@@ -126,7 +144,7 @@
                     {% set _profileIcons = {all: [], complete: ['fa-camera', 'fa-align-left'], photo: ['fa-camera'], text: ['fa-align-left'], empty: ['fa-user-slash']} %}
                     <nav class="c-newmembers__segments c-newmembers__segments--profile">
                         {% for option, count in profile_counts %}
-                            <a class="c-newmembers__segment{{ option == profile ? ' is-active' }}" href="{{ path('newmembers', option == 'all' ? {} : {profile: option}) }}"{% if option == profile %} aria-current="true"{% endif %}>
+                            <a class="c-newmembers__segment{{ option == profile ? ' is-active' }}" href="{{ path('newmembers', (option == 'all' ? {} : {profile: option})|merge(search != '' ? {q: search} : {})) }}"{% if option == profile %} aria-current="true"{% endif %}>
                                 {% for icon in _profileIcons[option] ?? [] %}<i class="fas {{ icon }} c-newmembers__segment-icon" aria-hidden="true"></i>{% endfor %}
                                 {{ (option == 'all' ? 'admin.newmembers.profile.all' : 'admin.newmembers.profile.short.' ~ option)|trans }}<span class="c-newmembers__badge">{{ count }}</span>
                             </a>
@@ -227,6 +245,7 @@
                                         <input type="hidden" name="_token" value="{{ token }}">
                                         <input type="hidden" name="page" value="{{ page }}">
                                         <input type="hidden" name="profile" value="{{ profile }}">
+                                        <input type="hidden" name="q" value="{{ search }}">
                                         <select name="status" id="c-newmembers-status-{{ loop.index }}">
                                             {% for status in statuses %}
                                                 <option value="{{ status }}"{% if status == _status %} selected{% endif %}>{{ ('memberstatus' ~ status|lower)|trans }}</option>
@@ -254,6 +273,7 @@
                 <input type="hidden" name="_token" value="{{ token }}">
                 <input type="hidden" name="page" value="{{ page }}">
                 <input type="hidden" name="profile" value="{{ profile }}">
+                <input type="hidden" name="q" value="{{ search }}">
                 <div class="c-newmembers-dialog__head">
                     <div>
                         <p class="c-page-head__eyebrow">{{ 'admin.newmembers.dialog.eyebrow'|trans }}</p>

@@ -259,3 +259,12 @@ admin.newmembers.profile.short.text:
 admin.newmembers.profile.short.empty:
   - 'Empty'
   - 'New members list (admin): profile filter chip, members with no photo and no About me text (keep it short)'
+admin.newmembers.search:
+  - 'Search'
+  - 'New members list (admin): label of the text search in the filters'
+admin.newmembers.search.placeholder:
+  - 'Name, place, any text of the profile…'
+  - 'New members list (admin): placeholder of the text search field'
+admin.newmembers.search.clear:
+  - 'Clear the search'
+  - 'New members list (admin): for screen readers, the x that empties the search field'

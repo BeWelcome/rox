@@ -223,3 +223,15 @@
 .c-newmembers__completion-part.is-done { background: #f0fdf4; color: #15803d; }
 .c-newmembers__completion-part i { font-size: 0.6875rem; }
 .c-newmembers__card.hide-completion [data-show="completion"] { display: none !important; }
+
+/* Search: a text anywhere in the profile */
+.c-newmembers__search { margin: 0; }
+.c-newmembers__search-box { position: relative; display: flex; flex: 1; align-items: center; max-width: 26rem; }
+.c-newmembers__search-box > i { position: absolute; left: 0.85rem; color: #94a3b8; font-size: 0.8125rem; pointer-events: none; }
+.c-newmembers__search-box input[type="search"] { width: 100%; height: 2.25rem; padding: 0 2.25rem 0 2.2rem; border: 1px solid #e2e8f0; border-radius: 999px; background: #fff; color: #0f172a; font-size: 0.875rem; }
+.c-newmembers__search-box input[type="search"]:focus { border-color: #f37000; outline: none; box-shadow: 0 0 0 3px rgba(243, 112, 0, 0.15); }
+.c-newmembers__search-box input[type="search"]::-webkit-search-cancel-button { display: none; }
+.c-newmembers__search-clear,
+.c-newmembers__search-clear:hover { position: absolute; right: 0.35rem; display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; color: #64748b; text-decoration: none; }
+.c-newmembers__search-clear:hover { background: #f1f5f9; color: #0f172a; }
+@media (max-width: 575.98px) { .c-newmembers__search-box { max-width: none; width: 100%; } }

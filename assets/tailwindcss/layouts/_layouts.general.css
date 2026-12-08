@@ -11690,6 +11690,8 @@ svg.p-pe-account__eye-on, svg.p-pe-account__eye-off { display: none; }
 .p-sf .p-location-search .o-input { height: 3rem; border-radius: 0.9rem; background: #f8fafc; }
 .p-sf .p-location-search .o-input:focus { background: #fff; }
 .p-sf-map { margin-bottom: 1.5rem; }
+/* Its own stacking context: the map's layers (Leaflet z-index 400 to 1000) stay under the sticky Save bar */
+.p-sf .p-sf-map { isolation: isolate; }
 .p-sf .p-sf-map .p-location-map { height: 16rem; }
 
 /* Can you host? and how keen (the steps of the window of the edit page, in the page) */

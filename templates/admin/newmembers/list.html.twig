@@ -154,13 +154,13 @@
                                         <a href="{{ path('members_profile', {username: member.username}) }}">{{ member.username }}</a>
                                         <span class="c-tag{{ _tone }}">{{ ('memberstatus' ~ _status|lower)|trans }}</span>
                                     </p>
-                                    <p class="c-newmembers__meta">
-                                        {% if member.place or member.country %}
+                                    {# No sign-up date: the list is newest first already #}
+                                    {% if member.place or member.country %}
+                                        <p class="c-newmembers__meta">
                                             <i class="fas fa-location-dot" aria-hidden="true"></i>
-                                            {{ member.place }}{% if member.place and member.country %}, {% endif %}{{ member.country }} ·
-                                        {% endif %}
-                                        {{ 'admin.newmembers.signed.up'|trans({ago: member.signed_up.diffForHumans, date: member.signed_up|date('Y-m-d')}) }}
-                                    </p>
+                                            {{ member.place }}{% if member.place and member.country %}, {% endif %}{{ member.country }}
+                                        </p>
+                                    {% endif %}
                                     {% if all and member.email %}
                                         <p class="c-newmembers__email"><i class="far fa-envelope" aria-hidden="true"></i> {{ member.email }}</p>
                                     {% endif %}

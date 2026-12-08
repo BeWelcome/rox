@@ -153,15 +153,16 @@
                                     <p class="c-newmembers__name">
                                         <a href="{{ path('members_profile', {username: member.username}) }}">{{ member.username }}</a>
                                         <span class="c-tag{{ _tone }}">{{ ('memberstatus' ~ _status|lower)|trans }}</span>
-                                        {# when they signed up, small on the right; the date in the tooltip #}
-                                        <time class="c-newmembers__ago" datetime="{{ member.signed_up|date('Y-m-d\\TH:i') }}" title="{{ member.signed_up|date('Y-m-d') }}">{{ member.signed_up.diffForHumans }}</time>
+                                        {# how long ago they signed up, small on the right; the date and time are under the name #}
+                                        <time class="c-newmembers__ago" datetime="{{ member.signed_up|date('Y-m-d\\TH:i') }}">{{ member.signed_up.diffForHumans }}</time>
                                     </p>
-                                    {% if member.place or member.country %}
-                                        <p class="c-newmembers__meta">
-                                            <i class="fas fa-location-dot" aria-hidden="true"></i>
+                                    <p class="c-newmembers__meta">
+                                        {{ member.signed_up|date('Y-m-d H:i') }}
+                                        {% if member.place or member.country %}
+                                            · <i class="fas fa-location-dot" aria-hidden="true"></i>
                                             {{ member.place }}{% if member.place and member.country %}, {% endif %}{{ member.country }}
-                                        </p>
-                                    {% endif %}
+                                        {% endif %}
+                                    </p>
                                     {% if all and member.email %}
                                         <p class="c-newmembers__email"><i class="far fa-envelope" aria-hidden="true"></i> {{ member.email }}</p>
                                     {% endif %}

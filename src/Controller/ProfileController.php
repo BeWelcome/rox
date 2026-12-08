@@ -33,6 +33,7 @@ use App\Repository\GalleryImageRepository;
 use App\Repository\ProfileNoteRepository;
 use App\Repository\ProfileVisitRepository;
 use App\Security\MemberVoter;
+use App\Utilities\AllowContactCheck;
 use App\Utilities\ChangeProfilePictureGlobals;
 use App\Utilities\ProfileSubmenu;
 use App\Utilities\RedirectBackTrait;
@@ -421,7 +422,7 @@ class ProfileController extends AbstractController
     }
 
     #[Route(path: '/members/{username:member}/edit/avatar', name: 'profile_edit_avatar', priority: 10)]
-    public function editPicture(Request $request, Member $member): Response
+    public function editPicture(Request $request, Member $member, AllowContactCheck $allowContactCheck): Response
     {
         /** @var Member $loggedInMember */
         $loggedInMember = $this->getUser();
@@ -437,6 +438,7 @@ class ProfileController extends AbstractController
         return $this->render('profile/edit/avatar.html.twig', [
             'member' => $member,
             'pictures' => $pictures,
+            'hasPicture' => $allowContactCheck->checkIfMemberHasProfilePicture($member),
             'status_form' => $this->profileModel->getStatusForm($loggedInMember, $member),
             'globals_js_json' => $this->globals->getGlobalsJsAsJson($loggedInMember, $member),
             'submenu' => $this->profileSubmenu->getSubmenu($loggedInMember, $member),

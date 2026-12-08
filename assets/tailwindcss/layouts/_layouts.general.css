@@ -15008,3 +15008,13 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .p-pro-photo + .p-pro .p-pro__avatar { display: none; }
   .p-pro-photo + .p-pro .p-pro__head { grid-template-areas: "info actions" "trust trust" "facts facts" "admin admin"; grid-template-columns: minmax(0, 1fr) auto; }
 }
+/* Profile picture editor without a picture yet: the frame asks to choose a photo, the tools and Save come once one is picked */
+.p-avatar-edit__empty { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; padding: 1.5rem; background: #f8fafc; color: #334155; text-align: center; cursor: pointer; }
+.p-avatar-edit__empty:hover { background: #fff8f1; }
+.p-avatar-edit__empty-icon { display: inline-flex; align-items: center; justify-content: center; width: 5.5rem; height: 5.5rem; margin-bottom: 0.4rem; border: 2px dashed #f3b882; border-radius: 50%; background: #fff; color: #ea7a2e; font-size: 1.8rem; }
+.p-avatar-edit__empty-title { color: #0f172a; font-size: 1.15rem; font-weight: 700; }
+.p-avatar-edit__empty-text { max-width: 18rem; color: #64748b; font-size: 0.9rem; line-height: 1.4; }
+.p-avatar-edit:not(.is-empty) .p-avatar-edit__empty,
+.p-avatar-edit.is-empty .p-avatar-edit__hint,
+.p-avatar-edit.is-empty .p-avatar-edit__tools,
+.p-avatar-edit.is-empty .p-avatar-edit__actions { display: none; }

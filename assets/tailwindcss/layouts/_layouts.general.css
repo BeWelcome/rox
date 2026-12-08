@@ -15029,3 +15029,21 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .p-pro-gallery__item--more { position: relative; overflow: hidden; }
 .p-pro-gallery__more { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: inherit; background: rgba(15, 23, 42, 0.5); color: #fff; font-size: 1.5rem; font-weight: 700; }
 .p-pro-gallery__item--more:hover .p-pro-gallery__more { background: rgba(15, 23, 42, 0.6); }
+/* Phones, profile photo: as the panel slides up, the photo zooms in and darkens (a little blur at the end), tied
+   to the page scroll. Browsers without scroll-driven animations keep it still. */
+@media (max-width: 575.98px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .p-pro-photo { overflow: hidden; background: #0f172a; }
+    .p-pro-photo__img {
+      transform-origin: 50% 35%;
+      animation: p-pro-photo-back linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vw;
+    }
+  }
+}
+@keyframes p-pro-photo-back {
+  0% { transform: scale(1); filter: brightness(1) blur(0); }
+  70% { filter: brightness(0.55) blur(0); }
+  100% { transform: scale(1.25); filter: brightness(0.3) blur(3px); }
+}

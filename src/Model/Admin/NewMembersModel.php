@@ -59,9 +59,9 @@ class NewMembersModel
      * The search: the username, any text of the profile (About me, occupation, ...: member_translation), the old
      * AboutMe column, the place and the country; the email too for the safety team and checkers (they see it)
      */
-    private const string SEARCH = "m.Username LIKE :search
+    private const string SEARCH = 'm.Username LIKE :search
         OR EXISTS (SELECT 1 FROM member_translation st WHERE st.object_id = m.id AND st.content LIKE :search)
-        OR m.AboutMe LIKE :search OR g.name LIKE :search OR c.name LIKE :search";
+        OR m.AboutMe LIKE :search OR g.name LIKE :search OR c.name LIKE :search';
 
     public function __construct(private readonly Connection $connection)
     {

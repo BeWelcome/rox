@@ -67,7 +67,7 @@
 .c-newmembers__pick { flex: none; margin-top: 1rem !important; }
 .c-newmembers__row.is-empty .c-newmembers__pick { margin-top: 0.7rem !important; }
 .c-newmembers__avatar { flex: none; border-radius: 999px; object-fit: cover; }
-.c-newmembers__info { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.c-newmembers__info { display: flex; flex: 1; flex-direction: column; gap: 0.3rem; min-width: 0; }
 .c-newmembers__info p { margin: 0; }
 .c-newmembers__name { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .c-newmembers__name a,
@@ -150,3 +150,4 @@
 .c-newmembers__select-toggle.is-active { border-color: #f37000; background: #fff7ed; color: #c2410c; }
 .c-newmembers__card.has-select-mode:not(.is-selecting) .c-newmembers__selection,
 .c-newmembers__card.has-select-mode:not(.is-selecting) .c-newmembers__pick { display: none; }
+.c-newmembers__ago { margin-left: auto; color: #94a3b8; font-size: 0.75rem; white-space: nowrap; }

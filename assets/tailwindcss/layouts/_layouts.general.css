@@ -15014,6 +15014,10 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .p-avatar-edit__empty-icon { display: inline-flex; align-items: center; justify-content: center; width: 5.5rem; height: 5.5rem; margin-bottom: 0.4rem; border: 2px dashed #f3b882; border-radius: 50%; background: #fff; color: #ea7a2e; font-size: 1.8rem; }
 .p-avatar-edit__empty-title { color: #0f172a; font-size: 1.15rem; font-weight: 700; }
 .p-avatar-edit__empty-text { max-width: 18rem; color: #64748b; font-size: 0.9rem; line-height: 1.4; }
+/* The zone takes the height of the window (the side panel), the button says what a tap does */
+.p-avatar-edit.is-empty .p-avatar-edit__stage { height: calc(100dvh - 13rem); min-height: 22rem; }
+.p-avatar-edit__empty-btn { display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 1rem; padding: 0.85rem 1.6rem; border-radius: 999px; background: #ea7a2e; color: #fff; font-size: 1rem; font-weight: 700; box-shadow: 0 4px 12px rgba(234, 122, 46, 0.3); }
+.p-avatar-edit__empty:hover .p-avatar-edit__empty-btn { background: #c2410c; }
 .p-avatar-edit:not(.is-empty) .p-avatar-edit__empty,
 .p-avatar-edit.is-empty .p-avatar-edit__hint,
 .p-avatar-edit.is-empty .p-avatar-edit__tools,

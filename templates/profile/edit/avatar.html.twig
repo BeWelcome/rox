@@ -32,7 +32,9 @@
           <span class="p-avatar-edit__empty-icon" aria-hidden="true"><i class="fas fa-camera"></i></span>
           <strong class="p-avatar-edit__empty-title">{{ 'profile.edit.avatar.empty'|trans }}</strong>
           <span class="p-avatar-edit__empty-text">{{ 'profile.edit.avatar.empty.hint'|trans }}</span>
-          <input class="p-avatar-edit__file js-avatar-file" type="file" accept="image/*">
+          <span class="p-avatar-edit__empty-btn"><i class="fas fa-images" aria-hidden="true"></i> {{ 'profile.edit.avatar.choose.first'|trans }}</span>
+          {# Hidden (no "No file chosen" tooltip): the whole zone is its label #}
+          <input class="visually-hidden js-avatar-file" type="file" accept="image/*">
         </label>
       {% endif %}
     </div>

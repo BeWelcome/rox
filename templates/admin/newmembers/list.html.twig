@@ -121,10 +121,13 @@
                     </div>
                 </div>
                 <div class="c-newmembers__filter" role="group" aria-labelledby="c-newmembers-profile">
-                    <span class="c-newmembers__label" id="c-newmembers-profile">{{ 'admin.newmembers.profile'|trans }}</span>
-                    <nav class="c-newmembers__segments">
+                    {# what the members filled in on their profile: a photo, an About me text; icons say which #}
+                    <span class="c-newmembers__label" id="c-newmembers-profile">{{ 'admin.newmembers.profile.filled'|trans }}<small class="c-newmembers__hint">{{ 'admin.newmembers.profile.hint'|trans }}</small></span>
+                    {% set _profileIcons = {all: [], complete: ['fa-camera', 'fa-align-left'], photo: ['fa-camera'], text: ['fa-align-left'], empty: ['fa-user-slash']} %}
+                    <nav class="c-newmembers__segments c-newmembers__segments--profile">
                         {% for option, count in profile_counts %}
                             <a class="c-newmembers__segment{{ option == profile ? ' is-active' }}" href="{{ path('newmembers', option == 'all' ? {} : {profile: option}) }}"{% if option == profile %} aria-current="true"{% endif %}>
+                                {% for icon in _profileIcons[option] ?? [] %}<i class="fas {{ icon }} c-newmembers__segment-icon" aria-hidden="true"></i>{% endfor %}
                                 {{ ('admin.newmembers.profile.' ~ option)|trans }}<span class="c-newmembers__badge">{{ count }}</span>
                             </a>
                         {% endfor %}

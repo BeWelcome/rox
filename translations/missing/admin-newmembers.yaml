@@ -226,3 +226,9 @@ admin.newmembers.display.change:
 admin.newmembers.display.ago:
   - 'Time ago'
   - 'New members list (admin), Display menu: how long ago the member signed up (for example 17 hours ago)'
+admin.newmembers.profile.filled:
+  - 'Profile filled in'
+  - 'New members list (admin): label of the filter on what the members filled in on their profile'
+admin.newmembers.profile.hint:
+  - 'Photo and "About me" text'
+  - 'New members list (admin): small hint under "Profile filled in", what the filter looks at'

@@ -309,3 +309,43 @@ if (card && display) {
         }
     });
 }
+
+/* The searched text marked on the cards, as the server finds it (anywhere, case aside); a bio with a mark opens */
+const findField = document.querySelector('#c-newmembers-q');
+const searched = findField ? findField.value.trim() : '';
+if (searched !== '') {
+    const regexp = new RegExp(searched.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'giu');
+    document.querySelectorAll('.c-newmembers__name a, .c-newmembers__meta, .c-newmembers__email, .c-newmembers__summary').forEach((part) => {
+        const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) {
+            nodes.push(walker.currentNode);
+        }
+        nodes.forEach((node) => {
+            const text = node.nodeValue;
+            regexp.lastIndex = 0;
+            if (!regexp.test(text)) {
+                return;
+            }
+            const fragment = document.createDocumentFragment();
+            let last = 0;
+            text.replace(regexp, (match, offset) => {
+                fragment.append(text.slice(last, offset));
+                const mark = document.createElement('mark');
+                mark.className = 'c-newmembers__mark';
+                mark.textContent = match;
+                fragment.append(mark);
+                last = offset + match.length;
+                return match;
+            });
+            fragment.append(text.slice(last));
+            node.replaceWith(fragment);
+        });
+    });
+    document.querySelectorAll('.c-newmembers__bio').forEach((bio) => {
+        const more = bio.querySelector('.js-newmembers-more');
+        if (bio.querySelector('.c-newmembers__mark') && more && !more.hidden) {
+            more.click();
+        }
+    });
+}

@@ -235,3 +235,4 @@
 .c-newmembers__find-clear:hover { position: absolute; right: 0.55rem; display: inline-flex; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; border-radius: 999px; color: #64748b; text-decoration: none; }
 .c-newmembers__find-clear:hover { background: #f1f5f9; color: #0f172a; }
 @media (max-width: 575.98px) { .c-newmembers__find-box input[type="search"] { font-size: 1rem; } } /* 16px: iOS does not zoom in */
+.c-newmembers__mark { padding: 0 0.1em; border-radius: 3px; background: #fde68a; color: inherit; }

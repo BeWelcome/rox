@@ -181,3 +181,6 @@
 .c-newmembers__card.hide-greetings.hide-change .c-newmembers__actions,
 .c-newmembers__card.hide-greetings:not(:has([data-show="change"])) .c-newmembers__actions { display: none; }
 .c-newmembers__select-toggle[hidden], .c-newmembers__more[hidden] { display: none; }
+/* Display and Select side by side, never one under the other */
+.c-newmembers__tools { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.5rem; }
+.c-newmembers__display > summary.c-newmembers__select-toggle { font-size: 0.8125rem; line-height: 1.2; }

@@ -232,3 +232,18 @@ admin.newmembers.profile.filled:
 admin.newmembers.profile.hint:
   - 'Photo and "About me" text'
   - 'New members list (admin): small hint under "Profile filled in", what the filter looks at'
+admin.newmembers.completion.photo:
+  - 'Photo'
+  - 'New members list (admin): profile completion pill, the profile photo (ticked or crossed out)'
+admin.newmembers.completion.text:
+  - 'About me'
+  - 'New members list (admin): profile completion pill, the About me text (ticked or crossed out)'
+admin.newmembers.completion.yes:
+  - 'yes'
+  - 'New members list (admin): for screen readers, after Photo or About me when the member has it'
+admin.newmembers.completion.no:
+  - 'missing'
+  - 'New members list (admin): for screen readers, after Photo or About me when the member does not have it'
+admin.newmembers.display.completion:
+  - 'Profile completion'
+  - 'New members list (admin), Display menu: the Photo / About me pill on each card'

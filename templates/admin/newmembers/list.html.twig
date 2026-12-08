@@ -28,7 +28,7 @@
                 {# Select mode (admin/newmembers.js): the checkboxes and the greeting bar show only after this button #}
                 {% if members.nbResults > 0 %}
                     {# Display (admin/newmembers.js): which details the cards show, everything by default, kept in the browser #}
-                    {% set _display = {status: 'status', date: 'date', ago: 'ago', place: 'place'}|merge(all ? {email: 'email'} : {})|merge({bio: 'bio', languages: 'languages', greetings: 'greetings'})|merge(can_change_status ? {change: 'change'} : {}) %}
+                    {% set _display = {status: 'status', date: 'date', ago: 'ago', place: 'place'}|merge(all ? {email: 'email'} : {})|merge({completion: 'completion', bio: 'bio', languages: 'languages', greetings: 'greetings'})|merge(can_change_status ? {change: 'change'} : {}) %}
                     <div class="c-newmembers__tools">
                     <details class="c-newmembers__display js-newmembers-display" hidden>
                         <summary class="c-newmembers__select-toggle"><i class="fas fa-eye" aria-hidden="true"></i><span>{{ 'admin.newmembers.display'|trans }}</span></summary>
@@ -188,17 +188,21 @@
                                             <p class="c-newmembers__summary js-newmembers-summary">{{ member.summary }}</p>
                                             <button type="button" class="c-newmembers__more js-newmembers-more" hidden data-more="{{ 'admin.newmembers.read.more'|trans }}" data-less="{{ 'admin.newmembers.read.less'|trans }}">{{ 'admin.newmembers.read.more'|trans }}</button>
                                         </div>
-                                    {% elseif member.has_photo %}
-                                        <p class="c-newmembers__summary is-missing" data-show="bio">{{ 'admin.newmembers.no.text'|trans }}</p>
                                     {% endif %}
-                                    {% if _empty or member.languages is not empty %}
-                                        <div class="c-newmembers__tags">
-                                            {% if _empty %}<span class="c-tag"><i class="fas fa-user-slash" aria-hidden="true"></i>{{ 'admin.newmembers.not.filled.in'|trans }}</span>{% endif %}
+                                    {# profile completion: photo and About me text, each ticked or crossed out #}
+                                    <div class="c-newmembers__tags">
+                                            <span class="c-newmembers__completion" data-show="completion">
+                                                {% for part, done in {photo: member.has_photo, text: member.has_text} %}
+                                                    <span class="c-newmembers__completion-part{{ done ? ' is-done' }}">
+                                                        <i class="fas {{ done ? 'fa-check' : 'fa-xmark' }}" aria-hidden="true"></i>
+                                                        {{ ('admin.newmembers.completion.' ~ part)|trans }}<span class="visually-hidden">: {{ (done ? 'admin.newmembers.completion.yes' : 'admin.newmembers.completion.no')|trans }}</span>
+                                                    </span>
+                                                {% endfor %}
+                                            </span>
                                             {% for language in member.languages %}
                                                 <span class="c-tag c-tag--type" data-show="languages">{{ ('lang_' ~ language.language)|trans }} · {{ ('language.level.' ~ language.level)|trans|lower }}</span>
                                             {% endfor %}
-                                        </div>
-                                    {% endif %}
+                                    </div>
                                 </div>
                             </div>
                             <div class="c-newmembers__actions">

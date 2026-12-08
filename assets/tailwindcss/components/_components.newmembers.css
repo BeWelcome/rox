@@ -215,3 +215,11 @@
   .c-newmembers__tools .c-newmembers__select-toggle:not(.is-active) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .c-newmembers__tools .c-newmembers__select-toggle i { font-size: 0.9375rem; }
 }
+
+/* Profile completion: one pill, photo and About me text each ticked (green) or crossed out (grey) */
+.c-newmembers__completion { display: inline-flex; align-items: stretch; overflow: hidden; border: 1px solid #e2e8f0; border-radius: 999px; background: #fff; font-size: 0.75rem; font-weight: 600; }
+.c-newmembers__completion-part { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.6rem; color: #94a3b8; }
+.c-newmembers__completion-part + .c-newmembers__completion-part { border-left: 1px solid #e2e8f0; }
+.c-newmembers__completion-part.is-done { background: #f0fdf4; color: #15803d; }
+.c-newmembers__completion-part i { font-size: 0.6875rem; }
+.c-newmembers__card.hide-completion [data-show="completion"] { display: none !important; }

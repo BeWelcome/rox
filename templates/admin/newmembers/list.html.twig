@@ -48,14 +48,14 @@
         </header>
 
             {# always in sight, above the filters: a text anywhere in the profile: username, About me and the other texts, place, country (email for the safety team) #}
-            <form class="c-newmembers__search" method="get" action="{{ path('newmembers') }}" role="search">
+            <form class="c-newmembers__find" method="get" action="{{ path('newmembers') }}" role="search">
                 <label class="visually-hidden" for="c-newmembers-q">{{ 'admin.newmembers.search'|trans }}</label>
-                <div class="c-newmembers__search-box">
+                <div class="c-newmembers__find-box">
                     <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
                     <input type="search" id="c-newmembers-q" name="q" value="{{ search }}" maxlength="100" placeholder="{{ 'admin.newmembers.search.placeholder'|trans }}" autocomplete="off">
                     {% if profile != 'all' %}<input type="hidden" name="profile" value="{{ profile }}">{% endif %}
                     {% if search != '' %}
-                        <a class="c-newmembers__search-clear" href="{{ path('newmembers', profile == 'all' ? {} : {profile: profile}) }}" aria-label="{{ 'admin.newmembers.search.clear'|trans }}"><i class="fas fa-xmark" aria-hidden="true"></i></a>
+                        <a class="c-newmembers__find-clear" href="{{ path('newmembers', profile == 'all' ? {} : {profile: profile}) }}" aria-label="{{ 'admin.newmembers.search.clear'|trans }}"><i class="fas fa-xmark" aria-hidden="true"></i></a>
                     {% endif %}
                 </div>
             </form>

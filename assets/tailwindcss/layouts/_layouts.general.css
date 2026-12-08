@@ -15024,3 +15024,8 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .p-avatar-edit.is-empty .p-avatar-edit__hint,
 .p-avatar-edit.is-empty .p-avatar-edit__tools,
 .p-avatar-edit.is-empty .p-avatar-edit__actions { display: none; }
+/* Profile gallery: "+N" over the 4th tile when the member has more photos (the viewer shows them all) */
+.p-pro-gallery__item[hidden] { display: none; }
+.p-pro-gallery__item--more { position: relative; overflow: hidden; }
+.p-pro-gallery__more { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: inherit; background: rgba(15, 23, 42, 0.5); color: #fff; font-size: 1.5rem; font-weight: 700; }
+.p-pro-gallery__item--more:hover .p-pro-gallery__more { background: rgba(15, 23, 42, 0.6); }

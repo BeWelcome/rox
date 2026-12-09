@@ -11,6 +11,19 @@
  */
 let viewer = null;
 
+// A page shown in a side panel's frame (a profile opened from a trip...) opens the viewer in the window
+// around it, so the pictures take the whole screen and not only the panel.
+function hostWindow() {
+    try {
+        if (window.parent !== window && window.parent.location.origin === window.location.origin) {
+            return window.parent;
+        }
+    } catch (error) {
+        // Another site around the page: the viewer stays in it
+    }
+    return window;
+}
+
 // The large pictures asked for, by address: the browser keeps them, a second look is instant.
 const loaded = new Map();
 // The bound of the large copy (GalleryImageFiles::LARGE).
@@ -34,8 +47,14 @@ function isReady(image) {
 }
 
 function buildViewer() {
-    viewer = document.createElement('div');
-    viewer.className = 'p-photo-viewer';
+    const host = hostWindow();
+    // The viewer an earlier page of the same frame left in the window
+    host.document.querySelectorAll('.p-photo-viewer.js-viewer-framed').forEach((old) => old.remove());
+    viewer = host.document.createElement('div');
+    if (host !== window) {
+        viewer.classList.add('js-viewer-framed');
+    }
+    viewer.classList.add('p-photo-viewer');
     viewer.hidden = true;
     viewer.setAttribute('role', 'dialog');
     viewer.setAttribute('aria-modal', 'true');
@@ -49,7 +68,7 @@ function buildViewer() {
         </figure>
         <button type="button" class="p-photo-viewer__nav p-photo-viewer__nav--next js-viewer-next" aria-label="Next"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
     `;
-    document.body.appendChild(viewer);
+    host.document.body.appendChild(viewer);
 
     viewer.querySelector('.js-viewer-close').addEventListener('click', closeViewer);
     viewer.querySelector('.js-viewer-prev').addEventListener('click', () => showImage(viewer.index - 1));
@@ -61,8 +80,9 @@ function buildViewer() {
         }
     });
     // Before the page's own Escape (which closes the preview): only the viewer closes.
-    window.addEventListener('keydown', (event) => {
-        if (viewer.hidden) {
+    const own = viewer;
+    host.addEventListener('keydown', (event) => {
+        if (own !== viewer || !own.isConnected || own.hidden) {
             return;
         }
         if (event.key === 'Escape') {
@@ -129,7 +149,7 @@ function showImage(index) {
 }
 
 export function openPhotoViewer(images, index, labels = {}) {
-    if (!viewer) {
+    if (!viewer || !viewer.isConnected) {
         buildViewer();
     }
     viewer.querySelector('.js-viewer-close').setAttribute('aria-label', labels.labelClose || 'Close');

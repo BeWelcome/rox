@@ -7258,8 +7258,9 @@ body:has(.p-search) footer:has(#footer_content) { display: none; }
 
 /* Member preview: a drawer over the map on large screens, a sheet from the bottom on phones */
 .p-search-card.is-previewed { background: #fff3e6; }
-/* Shades the page behind the preview; a click on it closes the preview (search/locations.js) */
-.p-search-preview__backdrop { position: fixed; inset: 0; z-index: 2040; display: block; background: rgba(15, 23, 42, 0.3); animation: p-search-backdrop-in 0.2s ease; }
+/* Behind the preview: a click on it closes the preview (search/locations.js). Clear on large screens,
+   where the page stays readable beside the drawer; it shades the page on phones (below). */
+.p-search-preview__backdrop { position: fixed; inset: 0; z-index: 2040; display: block; background: transparent; animation: p-search-backdrop-in 0.2s ease; }
 .p-search-preview__backdrop[hidden] { display: none; }
 @keyframes p-search-backdrop-in { from { opacity: 0; } }
 .p-search-preview {

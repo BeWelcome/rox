@@ -26,6 +26,10 @@ function showPreview() {
 }
 
 function hidePreview() {
+    if (previewRequest) {
+        previewRequest.abort();
+    }
+    switching = false;
     closeContact(true);
     onHide();
     preview.classList.remove('is-open');
@@ -74,6 +78,11 @@ function closeContact(now) {
 }
 
 
+// The drawer's slide (.p-search-preview transition), in ms
+const SLIDE = 250;
+// Another member while the preview is open: it slides out, then back in with them
+let switching = false;
+
 function loadPreview(url, card) {
     document.querySelectorAll('.p-search-card.is-previewed').forEach((other) => other.classList.remove('is-previewed'));
     if (card) {
@@ -83,29 +92,66 @@ function loadPreview(url, card) {
         previewRequest.abort();
     }
     previewRequest = new AbortController();
+    const signal = previewRequest.signal;
+    const slideOut = preview.classList.contains('is-open')
+        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     closeContact(true);
-    previewBody.innerHTML = '<div class="p-search-preview__loading" aria-hidden="true"></div>';
-    preview.querySelector('.p-search-preview__body').scrollTop = 0;
-    showPreview();
 
-    fetch(url, {headers: {'X-Requested-With': 'XMLHttpRequest'}, signal: previewRequest.signal})
+    // Asked at once, shown once the drawer is back in
+    let html = null;
+    let failed = false;
+    const request = fetch(url, {headers: {'X-Requested-With': 'XMLHttpRequest'}, signal})
         .then((response) => {
             if (!response.ok) {
                 throw new Error(response.statusText);
             }
             return response.text();
         })
-        .then((html) => {
+        .then((text) => {
+            html = text;
+        })
+        .catch((error) => {
+            failed = error.name !== 'AbortError';
+        });
+
+    const render = () => {
+        if (signal.aborted) {
+            return;
+        }
+        if (null !== html) {
             previewBody.innerHTML = html;
             initPreviewPhotos(previewBody);
             initPreviewAbout(previewBody);
-        })
-        .catch((error) => {
-            if (error.name !== 'AbortError') {
-                previewBody.innerHTML = '<p class="p-search-preview__error"></p>';
-                previewBody.firstChild.textContent = preview.dataset.error;
+        } else if (failed) {
+            previewBody.innerHTML = '<p class="p-search-preview__error"></p>';
+            previewBody.firstChild.textContent = preview.dataset.error;
+        }
+    };
+    const slideIn = () => {
+        switching = false;
+        if (signal.aborted) {
+            return;
+        }
+        previewBody.innerHTML = '<div class="p-search-preview__loading" aria-hidden="true"></div>';
+        render();
+        preview.querySelector('.p-search-preview__body').scrollTop = 0;
+        showPreview();
+        request.then(() => {
+            if (!previewBody.querySelector('.p-search-preview__loading')) {
+                return;
             }
+            render();
         });
+    };
+
+    if (slideOut) {
+        // The backdrop stays: only the drawer goes out and comes back
+        switching = true;
+        preview.classList.remove('is-open');
+        setTimeout(slideIn, SLIDE);
+    } else {
+        slideIn();
+    }
 }
 
 // "About me" is cut after a few lines: "Read more" shows it whole, only when it is cut
@@ -146,7 +192,7 @@ function openPreviewUrl(url, card) {
 
 // Closing goes back in the history when the preview added an entry to it.
 function closePreview() {
-    if (!preview.classList.contains('is-open')) {
+    if (!preview.classList.contains('is-open') && !switching) {
         return;
     }
     if (previewOpenedHere && history.state && history.state.searchPreview) {

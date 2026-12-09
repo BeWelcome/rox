@@ -96,8 +96,7 @@ class GalleryController extends AbstractController
         Request $request,
         ValidatorInterface $validator,
         GalleryImageFiles $galleryImageFiles,
-    ): JsonResponse
-    {
+    ): JsonResponse {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_REMEMBERED');
 
         /** @var Member $member */

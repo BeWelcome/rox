@@ -29,6 +29,11 @@ class GalleryImageFiles
     public const string LARGE = 'large';
 
     /**
+     * The sizes the pages show: the tiles (medium), the photo viewer (large) and the album covers (small).
+     */
+    public const array SHOWN_SIZES = [self::MEDIUM, self::LARGE, self::SMALL];
+
+    /**
      * Prefix of the copy and its bounds in pixels; the thumbnail is cut to a square.
      */
     private const array SIZES = [
@@ -37,11 +42,6 @@ class GalleryImageFiles
         self::MEDIUM => ['thumb2', 500],
         self::LARGE => ['thumb3', 1600],
     ];
-
-    /**
-     * The sizes the pages show: the tiles (medium), the photo viewer (large) and the album covers (small).
-     */
-    public const array SHOWN_SIZES = [self::MEDIUM, self::LARGE, self::SMALL];
 
     /**
      * @var list<GalleryImage> pictures whose copies are made when the request ends

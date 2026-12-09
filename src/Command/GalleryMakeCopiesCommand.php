@@ -56,7 +56,7 @@ class GalleryMakeCopiesCommand extends Command
                 $io->progressAdvance();
             }
             $this->entityManager->clear();
-        } while (\count($images) === self::BATCH);
+        } while (self::BATCH === \count($images));
 
         $io->progressFinish();
         $io->success(\sprintf('Checked the copies of %d pictures.', $total));

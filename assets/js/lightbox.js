@@ -14,6 +14,15 @@ document.addEventListener('click', (event) => {
         ? Array.from(document.querySelectorAll('a[data-toggle="lightbox"], a[data-bs-toggle="lightbox"]'))
             .filter((other) => other.dataset.gallery === group)
         : [link];
-    const images = links.map((other) => ({src: other.href, title: other.dataset.caption || ''}));
+    // The tile's own picture (a smaller copy, already loaded) is shown while the large one loads
+    const thumbOf = (other) => other.dataset.thumb
+        || (/url\(["']?([^"')]+)["']?\)/.exec(other.style.backgroundImage || '') || [])[1] || '';
+    const images = links.map((other) => ({
+        src: other.href,
+        title: other.dataset.caption || '',
+        thumb: thumbOf(other),
+        width: Number(other.dataset.width) || 0,
+        height: Number(other.dataset.height) || 0,
+    }));
     openPhotoViewer(images, Math.max(0, links.indexOf(link)));
 });

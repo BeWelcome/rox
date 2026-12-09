@@ -6,6 +6,8 @@ use App\Entity\GalleryImage;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\ImageManager;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Symfony\Component\HttpKernel\KernelEvents;
 use Throwable;
 
 /**
@@ -14,7 +16,11 @@ use Throwable;
  * The copies are made on the first request and kept next to the original, named with a prefix
  * (thumb, thumb1 to thumb3) as the old gallery did, so the copies made by it are used as well
  * and MemberGallery::delete() removes them with the picture.
+ *
+ * A new picture gets the copies the pages show right after its upload, once the answer has been sent
+ * (makeCopiesLater()), so its first viewer doesn't wait for them; gallery:make-copies does it for the older ones.
  */
+#[AsEventListener(event: KernelEvents::TERMINATE, method: 'makePendingCopies')]
 class GalleryImageFiles
 {
     public const string THUMBNAIL = 'thumbnail';
@@ -31,6 +37,16 @@ class GalleryImageFiles
         self::MEDIUM => ['thumb2', 500],
         self::LARGE => ['thumb3', 1600],
     ];
+
+    /**
+     * The sizes the pages show: the tiles (medium), the photo viewer (large) and the album covers (small).
+     */
+    public const array SHOWN_SIZES = [self::MEDIUM, self::LARGE, self::SMALL];
+
+    /**
+     * @var list<GalleryImage> pictures whose copies are made when the request ends
+     */
+    private array $pending = [];
 
     public function __construct(
         #[Autowire('%gallery_directory%')]
@@ -74,6 +90,33 @@ class GalleryImageFiles
         }
 
         return $this->createCopy($original, $copy, $bound, self::THUMBNAIL === $size) ? $copy : $original;
+    }
+
+    /**
+     * Makes the copies the pages show, those that don't exist yet.
+     */
+    public function makeCopies(GalleryImage $image): void
+    {
+        foreach (self::SHOWN_SIZES as $size) {
+            $this->sized($image, $size);
+        }
+    }
+
+    /**
+     * Makes the copies once the answer has been sent (kernel.terminate), so the upload doesn't wait for them.
+     */
+    public function makeCopiesLater(GalleryImage $image): void
+    {
+        $this->pending[] = $image;
+    }
+
+    public function makePendingCopies(): void
+    {
+        $pending = $this->pending;
+        $this->pending = [];
+        foreach ($pending as $image) {
+            $this->makeCopies($image);
+        }
     }
 
     private function createCopy(string $original, string $copy, int $bound, bool $square): bool

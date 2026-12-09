@@ -12,6 +12,7 @@ use App\Logger\Logger;
 use App\Model\GalleryModel;
 use App\Repository\GalleryImageRepository;
 use App\Security\MemberVoter;
+use App\Service\GalleryImageFiles;
 use App\Utilities\ChangeProfilePictureGlobals;
 use App\Utilities\ProfileSubmenu;
 use App\Utilities\TranslatedFlashTrait;
@@ -91,7 +92,11 @@ class GalleryController extends AbstractController
      * \todo Extract method(s) to break down in digestible pieces.)
      */
     #[Route(path: '/new/image/upload', name: 'gallery_upload_new')]
-    public function handleImageUploadToGallery(Request $request, ValidatorInterface $validator): JsonResponse
+    public function handleImageUploadToGallery(
+        Request $request,
+        ValidatorInterface $validator,
+        GalleryImageFiles $galleryImageFiles,
+    ): JsonResponse
     {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_REMEMBERED');
 
@@ -201,6 +206,9 @@ class GalleryController extends AbstractController
 
         $this->entityManager->persist($galleryImage);
         $this->entityManager->flush();
+
+        // The copies the pages show (tiles, photo viewer), made once the answer is sent
+        $galleryImageFiles->makeCopiesLater($galleryImage);
 
         $response->setData([
             'success' => true,

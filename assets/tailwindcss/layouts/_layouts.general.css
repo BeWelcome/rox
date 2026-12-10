@@ -7258,8 +7258,9 @@ body:has(.p-search) footer:has(#footer_content) { display: none; }
 
 /* Member preview: a drawer over the map on large screens, a sheet from the bottom on phones */
 .p-search-card.is-previewed { background: #fff3e6; }
-/* Shades the page behind the preview; a click on it closes the preview (search/locations.js) */
-.p-search-preview__backdrop { position: fixed; inset: 0; z-index: 2040; display: block; background: rgba(15, 23, 42, 0.3); animation: p-search-backdrop-in 0.2s ease; }
+/* Behind the preview: a click on it closes the preview (search/locations.js). Clear on large screens,
+   where the page stays readable beside the drawer; it shades the page on phones (below). */
+.p-search-preview__backdrop { position: fixed; inset: 0; z-index: 2040; display: block; background: transparent; animation: p-search-backdrop-in 0.2s ease; }
 .p-search-preview__backdrop[hidden] { display: none; }
 @keyframes p-search-backdrop-in { from { opacity: 0; } }
 .p-search-preview {
@@ -10932,7 +10933,7 @@ body.is-embedded { background: #fff; }
 }
 
 /* The pictures shown large, over everything */
-.p-photo-viewer { position: fixed; inset: 0; z-index: 2100; display: flex; align-items: center; justify-content: center; padding: 3.5rem 0.75rem; background: rgba(0, 0, 0, 0.75); }
+.p-photo-viewer { position: fixed; inset: 0; z-index: 9200; display: flex; align-items: center; justify-content: center; padding: 3.5rem 0.75rem; background: rgba(0, 0, 0, 0.75); }
 .p-photo-viewer[hidden] { display: none; }
 .p-photo-viewer__figure { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; margin: 0; }
 .p-photo-viewer__img { max-width: 100%; max-height: calc(100% - 2rem); object-fit: contain; }

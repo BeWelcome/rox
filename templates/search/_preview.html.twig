@@ -172,7 +172,7 @@
         {% set more = pictures|length - shown|length %}
         {% set images = [] %}
         {% for picture in pictures|slice(0, 40) %}
-            {% set images = images|merge([{ src: url('gallery_image', {id: picture.id, size: 'large'}), title: picture.title }]) %}
+            {% set images = images|merge([{ src: url('gallery_image', {id: picture.id, size: 'large'}), thumb: url('gallery_image', {id: picture.id, size: 'medium'}), width: picture.width|default(0), height: picture.height|default(0), title: picture.title }]) %}
         {% endfor %}
         <section class="p-search-preview__section">
             <h3>{{ 'profile.menu.images'|trans|striptags }}</h3>

@@ -59,6 +59,7 @@
                      data-gallery="member-gallery"
                      data-type="image"
                      data-caption="{{ picture.title|e('html_attr') }}"
+                     data-width="{{ picture.width }}" data-height="{{ picture.height }}"
                      aria-label="{{ picture.title|e('html_attr') }}"></a>
                   {# Phones: the title over the bottom of the picture #}
                   {% if picture.title is not empty %}<span class="p-gallery-page__caption" aria-hidden="true">{{ picture.title }}</span>{% endif %}

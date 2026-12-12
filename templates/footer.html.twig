@@ -50,7 +50,8 @@
         <div class="bw-foot__in">
             <div class="bw-foot__top">
                 <div class="bw-foot__brand">
-                    <a class="bw-foot__logo" href="{{ url('homepage') }}">{% include 'logo.html.twig' %}</a>
+                    {# the full logo: beWelcome sits on the line of the globe's bottom (only narrow bars centre it) #}
+                    <a class="bw-foot__logo" href="{{ url('homepage') }}"><img src="{{ asset('images/logo_full_2025.svg') }}" alt="BeWelcome" width="226" height="44" decoding="async"></a>
                     <p class="bw-foot__tagline">{{ 'footer.tagline'|trans }}</p>
                     <div class="bw-foot__tools">
                         {# The language: the site's own dropdown, opening upwards #}

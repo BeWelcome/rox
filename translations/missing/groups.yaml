@@ -488,3 +488,15 @@ group.applicants.waiting:
 group.applicants.review:
     - 'Review requests'
     - 'Group overview and top bar notifications, for a group''s admins, opens the requests to join the group'
+group.admin.members.banned:
+    - 'Banned'
+    - 'Group member administration, the members banned from the group or whose request was declined'
+group.admin.members.unban:
+    - 'Unban'
+    - 'Group member administration, the button that lifts a ban'
+group.admin.members.banned.hint:
+    - 'Unbanned members can ask to join again. Inviting a banned member also lifts the ban.'
+    - 'Group member administration, under the banned members'
+group.member.unbanned:
+    - 'The ban is lifted. The member can ask to join or be invited again.'
+    - 'Group member administration, message after an admin lifted a ban'

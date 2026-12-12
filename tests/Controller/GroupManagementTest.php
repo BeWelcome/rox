@@ -187,17 +187,16 @@ final class GroupManagementTest extends WebTestCase
     {
         $this->join($this->member('member-5'), $this->group, GroupMembershipStatusType::APPLIED_FOR_MEMBERSHIP);
         $this->join($this->member('member-3'), $this->group, GroupMembershipStatusType::INVITED_INTO_GROUP);
-        $this->join($this->member('member-6'), $this->group, GroupMembershipStatusType::KICKED_FROM_GROUP);
         $this->entityManager->clear();
         $this->client->loginUser($this->member('member-1'));
 
-        // the admin themselves, a member, invited, asking to join, banned, a name that isn't a member's
+        // the admin themselves, a member, invited, asking to join, a name that isn't a member's (a banned member is
+        // invited: testABanIsLifted)
         $refusals = [
             'member-1' => 'group.invite.refused.member',
             'member-2' => 'group.invite.refused.member',
             'member-3' => 'group.invite.refused.invited',
             'member-5' => 'group.invite.refused.applied',
-            'member-6' => 'group.invite.refused.banned',
             '<b>nobody</b>' => 'group.invite.refused.unknown',
         ];
         foreach ($refusals as $username => $refusal) {
@@ -211,7 +210,28 @@ final class GroupManagementTest extends WebTestCase
         }
         // the memberships stay as they were
         self::assertSame(GroupMembershipStatusType::APPLIED_FOR_MEMBERSHIP, $this->membership('member-5')->getStatus());
-        self::assertSame(GroupMembershipStatusType::KICKED_FROM_GROUP, $this->membership('member-6')->getStatus());
+    }
+
+    /**
+     * A member banned by mistake (or whose request was declined): Unban, or an invitation, lifts the ban.
+     */
+    public function testABanIsLifted(): void
+    {
+        $this->join($this->member('member-5'), $this->group, GroupMembershipStatusType::KICKED_FROM_GROUP);
+        $this->join($this->member('member-6'), $this->group, GroupMembershipStatusType::KICKED_FROM_GROUP);
+        $this->entityManager->clear();
+        $this->client->loginUser($this->member('member-1'));
+
+        $crawler = $this->client->request('GET', $this->url('/memberadministration'));
+        self::assertCount(2, $crawler->filter('#banned .p-gmembers__row'));
+
+        $this->adminAction('/unbanmember/', 'member-5');
+        self::assertNull($this->membership('member-5'));
+
+        $crawler = $this->client->request('GET', $this->url('/memberadministration'));
+        $this->client->submit($crawler->filter('form[action$="/invite"]')->form(), ['username' => 'member-6']);
+        self::assertResponseRedirects($this->url('/memberadministration'));
+        self::assertSame(GroupMembershipStatusType::INVITED_INTO_GROUP, $this->membership('member-6')->getStatus());
     }
 
     public function testActionsNeedTheirToken(): void

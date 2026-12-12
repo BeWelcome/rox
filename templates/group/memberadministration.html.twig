@@ -108,6 +108,24 @@
                     </ul>
                 </section>
             {% endif %}
+
+            {# banned by an admin or with their request declined: Unban lets them ask or be invited again #}
+            {% if banned is not empty %}
+                <section class="p-group-panel" id="banned" aria-labelledby="p-gmembers-banned">
+                    <h3 class="p-group-panel__title" id="p-gmembers-banned">{{ 'group.admin.members.banned'|trans }} <span class="p-group-panel__count">{{ banned|length }}</span></h3>
+                    <ul class="p-gmembers__list">
+                        {% for membership in banned %}
+                            <li class="p-gmembers__row p-gmembers__row--compact">
+                                {{ admin.person(membership.member, null) }}
+                                <div class="p-gmembers__actions">
+                                    {{ admin.action('group_unbanmember', group, membership.member, 'unban', 'group.admin.members.unban', '', null) }}
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <p class="p-gmembers__hint">{{ 'group.admin.members.banned.hint'|trans }}</p>
+                </section>
+            {% endif %}
         </aside>
     </div>
 {% endblock %}

@@ -147,6 +147,7 @@ class GroupManagementController extends AbstractController
             'members' => $members,
             'applicants' => $membershipRepository->findBy(['group' => $group, 'status' => GroupMembershipStatusType::APPLIED_FOR_MEMBERSHIP]),
             'invited' => $membershipRepository->findBy(['group' => $group, 'status' => GroupMembershipStatusType::INVITED_INTO_GROUP]),
+            'banned' => $membershipRepository->findBy(['group' => $group, 'status' => GroupMembershipStatusType::KICKED_FROM_GROUP], ['updated' => 'DESC']),
             'administratorIds' => array_map(static fn (Member $admin): int => $admin->getId(), $group->getAdministrators()),
             'submenu' => ['items' => $this->getSubmenuItems($this->getMember(), $group), 'active' => 'memberadministration'],
         ]);
@@ -182,6 +183,14 @@ class GroupManagementController extends AbstractController
         return $this->administerMember($request, $group, $member, 'ban', function () use ($group, $member): bool {
             return $this->groupModel->removeMember($group, $member, true);
         }, 'group.member.banned', 'group.member.ban.failed');
+    }
+
+    #[Route(path: '/group/{group_id}/unbanmember/{member_id}', name: 'group_unbanmember', requirements: ['group_id' => '\d+', 'member_id' => '\d+'], methods: ['POST'])]
+    public function unbanMember(Request $request, #[MapEntity(id: 'group_id')] Group $group, #[MapEntity(id: 'member_id')] Member $member): RedirectResponse
+    {
+        return $this->administerMember($request, $group, $member, 'unban', function () use ($group, $member): bool {
+            return $this->groupModel->unban($group, $member);
+        }, 'group.member.unbanned', 'flash.group.membershipstatus.not.changed');
     }
 
     #[Route(path: '/group/{group_id}/addAdmin/{member_id}', name: 'group_addadmin', requirements: ['group_id' => '\d+', 'member_id' => '\d+'], methods: ['POST'])]

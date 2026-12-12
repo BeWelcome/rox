@@ -1,6 +1,7 @@
 /*
  * The new members (templates/admin/newmembers/list.html.twig): an added country or language filters at once, members
- * are selected for the standard greeting (the dialog lists them and posts to the local or the global greeting), a
+ * are selected for the standard greeting (on the page, or every member of the list; the dialog lists them and sends
+ * them in parts to the local or the global greeting), a
  * single greeting opens the message in a new tab and shows as sent here, and a status's Save is enabled once the
  * status changed.
  */
@@ -141,36 +142,94 @@ const all = document.querySelector('.js-newmembers-all');
 const allLabel = document.querySelector('.js-newmembers-all-label');
 const open = document.querySelector('.js-newmembers-open');
 const dialog = document.querySelector('.js-newmembers-dialog');
+const everyoneBar = document.querySelector('.js-newmembers-everyone');
+
+// every member of the list (all pages), once "Select all N" was clicked; null: the checked ones of the page
+let everyone = null;
 
 const selected = () => picks.filter((pick) => pick.checked);
+const selectedUsernames = () => everyone ?? selected().map((pick) => pick.value);
+
+const showEveryoneBar = () => {
+    if (!everyoneBar) {
+        return;
+    }
+    const text = everyoneBar.querySelector('span');
+    const link = everyoneBar.querySelector('button');
+    const pageChecked = picks.length > 0 && selected().length === picks.length;
+    everyoneBar.hidden = !pageChecked && everyone === null;
+    text.textContent = everyone === null ? everyoneBar.dataset.page : everyoneBar.dataset.selected;
+    link.textContent = everyone === null ? everyoneBar.dataset.select : everyoneBar.dataset.clear;
+};
 
 const updateSelection = () => {
-    const count = selected().length;
+    const count = selectedUsernames().length;
+    const onPage = selected().length;
     if (all) {
-        all.checked = count > 0 && count === picks.length;
-        all.indeterminate = count > 0 && count < picks.length;
+        all.checked = onPage > 0 && onPage === picks.length;
+        all.indeterminate = onPage > 0 && onPage < picks.length;
         allLabel.textContent = count === 0 ? allLabel.dataset.none : allLabel.dataset.some.replace('%count%', count);
     }
     if (open) {
         open.disabled = count === 0;
         open.querySelector('span').textContent = count === 0 ? open.dataset.none : open.dataset.some.replace('%count%', count);
     }
+    showEveryoneBar();
+};
+
+const clearEveryone = () => {
+    everyone = null;
 };
 
 picks.forEach((pick) => {
     pick.addEventListener('change', () => {
-        if (pick.checked && selected().length > LIMIT) {
-            pick.checked = false;
-        }
+        // unchecking one of the page leaves "every member of the list"
+        clearEveryone();
         updateSelection();
     });
 });
 
 all?.addEventListener('change', () => {
-    picks.forEach((pick, index) => {
-        pick.checked = all.checked && index < LIMIT;
+    clearEveryone();
+    picks.forEach((pick) => {
+        pick.checked = all.checked;
     });
     updateSelection();
+});
+
+everyoneBar?.querySelector('button').addEventListener('click', (event) => {
+    const link = event.currentTarget;
+    if (everyone !== null) {
+        clearEveryone();
+        picks.forEach((pick) => {
+            pick.checked = false;
+        });
+        updateSelection();
+
+        return;
+    }
+    link.disabled = true;
+    fetch(everyoneBar.dataset.url, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error(`usernames answered ${response.status}`);
+            }
+            return response.json();
+        })
+        .then((data) => {
+            everyone = data.usernames || [];
+            picks.forEach((pick) => {
+                pick.checked = true;
+            });
+        })
+        .catch((error) => {
+            console.error(error);
+            everyoneBar.querySelector('span').textContent = everyoneBar.dataset.failed;
+        })
+        .finally(() => {
+            link.disabled = false;
+            updateSelection();
+        });
 });
 
 if (dialog) {
@@ -178,25 +237,40 @@ if (dialog) {
     const title = dialog.querySelector('.c-newmembers-dialog__title');
     const chips = dialog.querySelector('.js-newmembers-chips');
     const submit = dialog.querySelector('.js-newmembers-submit');
+    const submitButton = submit.closest('button');
+    const error = dialog.querySelector('.js-newmembers-error');
+    // the chips shown, then "+N more"
+    const CHIPS = 40;
 
+    const chip = (username) => {
+        const element = document.createElement('span');
+        element.className = 'c-newmembers-dialog__chip';
+        const img = document.createElement('img');
+        img.src = chips.dataset.avatar.replace('__username__', encodeURIComponent(username));
+        img.alt = '';
+        img.width = 20;
+        img.height = 20;
+        img.loading = 'lazy';
+        element.append(img, username);
+
+        return element;
+    };
+
+    let usernames = [];
     open.addEventListener('click', () => {
-        const members = selected();
-        const counted = (element) => (members.length === 1 ? element.dataset.one : element.dataset.label.replace('%count%', members.length));
+        usernames = selectedUsernames();
+        const counted = (element) => (usernames.length === 1 ? element.dataset.one : element.dataset.label.replace('%count%', usernames.length));
         title.textContent = counted(title);
         submit.textContent = counted(submit);
-        chips.replaceChildren(...members.map((pick) => {
-            const chip = document.createElement('span');
-            chip.className = 'c-newmembers-dialog__chip';
-            const avatar = pick.closest('.js-new-member').querySelector('.c-newmembers__avatar');
-            const img = document.createElement('img');
-            img.src = avatar.src;
-            img.alt = '';
-            img.width = 20;
-            img.height = 20;
-            chip.append(img, pick.value);
-
-            return chip;
-        }));
+        error.hidden = true;
+        const shown = usernames.slice(0, CHIPS).map(chip);
+        if (usernames.length > CHIPS) {
+            const more = document.createElement('span');
+            more.className = 'c-newmembers-dialog__chip c-newmembers-dialog__chip--more';
+            more.textContent = chips.dataset.more.replace('%count%', usernames.length - CHIPS);
+            shown.push(more);
+        }
+        chips.replaceChildren(...shown);
         dialog.showModal();
     });
 
@@ -216,6 +290,60 @@ if (dialog) {
                 other.closest('label').classList.toggle('is-active', other.checked);
             });
         });
+    });
+
+    /*
+     * Sending: the members go LIMIT at a time (each part is a short request: every message sends its mail at once),
+     * the button counts them; the last part adds the confirmation and the page goes back to the list.
+     */
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (submitButton.disabled) {
+            return;
+        }
+        submitButton.disabled = true;
+        error.hidden = true;
+        const parts = [];
+        for (let start = 0; start < usernames.length; start += LIMIT) {
+            parts.push(usernames.slice(start, start + LIMIT));
+        }
+        let sent = 0;
+        let done = 0;
+        let redirect = null;
+        try {
+            for (let index = 0; index < parts.length; index += 1) {
+                submit.textContent = submit.dataset.sending.replace('%done%', sent).replace('%count%', usernames.length);
+                const data = new FormData(form);
+                data.delete('usernames[]');
+                parts[index].forEach((username) => data.append('usernames[]', username));
+                data.append('before', String(sent));
+                if (index === parts.length - 1) {
+                    data.append('last', '1');
+                }
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: data,
+                    headers: { Accept: 'application/json' },
+                    credentials: 'same-origin',
+                });
+                if (!response.ok) {
+                    throw new Error(`greeting answered ${response.status}`);
+                }
+                const answer = await response.json();
+                sent += answer.sent;
+                done += parts[index].length;
+                redirect = answer.redirect;
+            }
+            window.location.href = redirect || window.location.href;
+        } catch (failure) {
+            console.error(failure);
+            error.textContent = error.dataset.text.replace('%count%', sent);
+            error.hidden = false;
+            submitButton.disabled = false;
+            // the members already greeted are left out of a second try
+            usernames = usernames.slice(done);
+            submit.textContent = submit.dataset.label.replace('%count%', usernames.length);
+        }
     });
 }
 
@@ -247,6 +375,7 @@ if (card && selectToggle) {
         selectToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
         label.textContent = on ? selectToggle.dataset.cancel : selectToggle.dataset.select;
         if (!on) {
+            clearEveryone();
             picks.forEach((pick) => {
                 pick.checked = false;
             });

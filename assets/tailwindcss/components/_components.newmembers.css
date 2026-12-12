@@ -59,6 +59,11 @@
 .c-newmembers__check { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0; color: #334155; font-size: 0.875rem; font-weight: 700; cursor: pointer; }
 .c-newmembers input[type="checkbox"] { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: #f37000; cursor: pointer; }
 .c-newmembers .c-newmembers__send { min-height: 2.25rem; padding: 0.35rem 1rem; font-size: 0.875rem; }
+/* Every member of the list: shown once the whole page is checked and there are more pages */
+.c-newmembers__everyone { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.25rem 0.5rem; margin: 0; padding: 0.6rem 1.5rem; border-top: 1px solid #e2e8f0; background: #fff4e8; color: #334155; font-size: 0.875rem; text-align: center; }
+.c-newmembers__everyone[hidden] { display: none; }
+.c-newmembers__everyone-link { padding: 0; border: 0; background: none; color: #c25a00; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.c-newmembers__everyone-link:disabled { color: #94a3b8; cursor: wait; }
 
 /* Rows */
 .c-newmembers__row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding: 1.25rem 1.5rem; border-top: 1px solid #e2e8f0; }
@@ -116,6 +121,9 @@
 .c-newmembers-dialog__info > i,
 .c-newmembers-dialog__info > svg { flex: none; margin-top: 0.2rem; color: #64748b; }
 .c-newmembers-dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+.c-newmembers-dialog__chip--more { padding-left: 0.6rem; background: #e2e8f0; color: #475569; }
+.c-newmembers-dialog__error { margin: 0; padding: 0.75rem 0.9rem; border-radius: 0.75rem; background: #fef2f2; color: #b91c1c; font-size: 0.8125rem; line-height: 1.5; }
+.c-newmembers-dialog__error[hidden] { display: none; }
 
 @media (max-width: 575.98px) {
   .c-newmembers__label { width: 100%; }
@@ -149,6 +157,7 @@
 .c-newmembers__select-toggle:focus-visible { outline: 2px solid #f37000; outline-offset: 2px; }
 .c-newmembers__select-toggle.is-active { border-color: #f37000; background: #fff7ed; color: #c2410c; }
 .c-newmembers__card.has-select-mode:not(.is-selecting) .c-newmembers__selection,
+.c-newmembers__card.has-select-mode:not(.is-selecting) .c-newmembers__everyone,
 .c-newmembers__card.has-select-mode:not(.is-selecting) .c-newmembers__pick { display: none; }
 .c-newmembers__ago { margin-left: auto; color: #94a3b8; font-size: 0.75rem; white-space: nowrap; }
 

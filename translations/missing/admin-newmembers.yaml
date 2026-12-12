@@ -268,3 +268,27 @@ admin.newmembers.search.placeholder:
 admin.newmembers.search.clear:
   - 'Clear the search'
   - 'New members list (admin): for screen readers, the x that empties the search field'
+admin.newmembers.select.page:
+  - '{count, plural, one {The one member on this page is selected.} other {All # members on this page are selected.}}'
+  - 'New members: the bar under the selection once every member of the page is checked and the list has more pages.'
+admin.newmembers.select.everyone:
+  - 'Select all {count} members of the list'
+  - 'New members: the link that selects every member of the list, on all its pages. Keep {count}.'
+admin.newmembers.select.everyone.done:
+  - 'All {count} members of the list are selected.'
+  - 'New members: the bar once every member of the list (all pages) is selected. Keep {count}.'
+admin.newmembers.select.everyone.failed:
+  - 'The members of the other pages could not be loaded. Please try again.'
+  - 'New members: shown when selecting every member of the list failed.'
+admin.newmembers.select.clear:
+  - 'Clear selection'
+  - 'New members: the link that unselects every member.'
+admin.newmembers.dialog.more:
+  - '+%count% more'
+  - 'New members: in the standard greeting dialog, after the first members, how many others are selected. Keep %count%.'
+admin.newmembers.dialog.sending:
+  - 'Sending %done% of %count%'
+  - 'New members: the send button while the standard greeting goes out, part by part. Keep %done% and %count%.'
+admin.newmembers.bulk.stopped:
+  - 'Sending stopped after %count% messages. The others are still selected; send again to greet them.'
+  - 'New members: shown in the standard greeting dialog when sending failed halfway. Keep %count%.'

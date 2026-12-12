@@ -13,6 +13,7 @@ use App\Utilities\ItemsPerPageTraits;
 use App\Utilities\TranslatedFlashTrait;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -49,6 +50,9 @@ class NewMembersController extends AbstractController
 
     /** The most members one standard greeting goes to */
     public const int BULK_LIMIT = 50;
+
+    /** The most members "Select all" of the whole list takes; the page sends them BULK_LIMIT at a time */
+    public const int EVERYONE_LIMIT = 2000;
 
     private const array GREETINGS = [
         'local' => NewMembersModel::LOCAL_GREETING,
@@ -100,7 +104,30 @@ class NewMembersController extends AbstractController
             'profile_counts' => $this->model->getProfileCounts($all, $countries, $languages, $search),
             'waiting' => $this->model->countWaiting(),
             'bulk_limit' => self::BULK_LIMIT,
+            'everyone_limit' => self::EVERYONE_LIMIT,
         ]);
+    }
+
+    /**
+     * The usernames of every member of the list as it is filtered (all its pages), for "Select all" of the page.
+     */
+    #[Route(path: '/admin/newmembers/usernames', name: 'newmembers_usernames', methods: ['GET'])]
+    public function usernames(Request $request): JsonResponse
+    {
+        $this->denyUnlessAnyGranted([Member::ROLE_ADMIN_SAFETYTEAM, Member::ROLE_ADMIN_CHECKER, Member::ROLE_ADMIN_NEWMEMBERSBEWELCOME]);
+        $all = $this->isGranted(Member::ROLE_ADMIN_SAFETYTEAM) || $this->isGranted(Member::ROLE_ADMIN_CHECKER);
+
+        /** @var Member $volunteer */
+        $volunteer = $this->getUser();
+
+        return new JsonResponse(['usernames' => $this->model->getUsernames(
+            $all,
+            self::EVERYONE_LIMIT,
+            $this->countries($volunteer),
+            $this->profile($request),
+            $this->languages($volunteer),
+            $this->search($request),
+        )]);
     }
 
     /**
@@ -155,7 +182,8 @@ class NewMembersController extends AbstractController
 
     /**
      * One standard greeting to the selected members, each as their own message from the volunteer; the greeting is
-     * marked as sent for all of them.
+     * marked as sent for all of them. The page sends a large selection in parts of BULK_LIMIT, each asking for JSON;
+     * the last part adds the confirmation.
      */
     #[Route(
         path: '/admin/newmembers/greeting/{greeting}',
@@ -164,8 +192,9 @@ class NewMembersController extends AbstractController
         methods: ['POST'],
     )]
     #[IsCsrfTokenValid(self::TOKEN)]
-    public function bulkGreeting(Request $request, string $greeting): RedirectResponse
+    public function bulkGreeting(Request $request, string $greeting): RedirectResponse|JsonResponse
     {
+        $json = 'json' === $request->getPreferredFormat();
         $this->denyUnlessAnyGranted([Member::ROLE_ADMIN_SAFETYTEAM, Member::ROLE_ADMIN_CHECKER, Member::ROLE_ADMIN_NEWMEMBERSBEWELCOME]);
         /** @var Member $volunteer */
         $volunteer = $this->getUser();
@@ -174,6 +203,9 @@ class NewMembersController extends AbstractController
         $subject = trim($request->request->getString('subject'));
         $text = trim($request->request->getString('text'));
         if ([] === $usernames || '' === $subject || '' === $text) {
+            if ($json) {
+                return new JsonResponse(['sent' => 0], Response::HTTP_BAD_REQUEST);
+            }
             $this->addTranslatedFlash('error', 'admin.newmembers.bulk.incomplete');
 
             return $this->redirectToRoute('newmembers', $this->listParameters($request, $request->request->getInt('page', 1)));
@@ -194,9 +226,20 @@ class NewMembersController extends AbstractController
             implode(', ', array_map(static fn (Member $member): string => $member->getUsername(), $members)),
         ), 'NewMembers');
 
+        $redirect = $this->generateUrl('newmembers', $this->listParameters($request, $request->request->getInt('page', 1)));
+        if ($json) {
+            // before: how many the earlier parts sent
+            if ($request->request->getBoolean('last')) {
+                $this->addTranslatedFlash('notice', 'admin.newmembers.bulk.sent.' . $greeting, [
+                    'count' => max(0, $request->request->getInt('before')) + \count($members),
+                ]);
+            }
+
+            return new JsonResponse(['sent' => \count($members), 'redirect' => $redirect]);
+        }
         $this->addTranslatedFlash('notice', 'admin.newmembers.bulk.sent.' . $greeting, ['count' => \count($members)]);
 
-        return $this->redirectToRoute('newmembers', $this->listParameters($request, $request->request->getInt('page', 1)));
+        return $this->redirect($redirect);
     }
 
     /**

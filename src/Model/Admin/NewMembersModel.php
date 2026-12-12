@@ -89,6 +89,26 @@ class NewMembersModel
     }
 
     /**
+     * The usernames of every member of the list with these filters (all pages), newest first, at most $max.
+     *
+     * @param list<int>    $countries
+     * @param list<string> $languages
+     *
+     * @return list<string>
+     */
+    public function getUsernames(bool $all, int $max, array $countries = [], string $profile = self::PROFILE_ALL, array $languages = [], string $search = ''): array
+    {
+        return array_map('strval', $this->connection->fetchFirstColumn(
+            'SELECT m.Username FROM ' . self::FROM . '
+            WHERE ' . $this->where($all, $countries, $profile, $languages, $search) . '
+            ORDER BY m.created DESC
+            LIMIT ' . max(0, $max),
+            $this->parameters($all, $countries, $languages, $search),
+            $this->types(),
+        ));
+    }
+
+    /**
      * The countries the members of the list live in, with how many each (whatever the country filter), by name.
      *
      * @return list<array{id: int, name: string, count: int}>

@@ -55,12 +55,6 @@
                                        value="{{ search.locationName }}" autocomplete="off" placeholder="{{ 'group.list.place.placeholder'|trans }}">
                             </div>
                             <input type="hidden" id="group_search_location" name="location" value="{{ search.location }}">
-                            {# no distance: the place itself; a distance: also the groups around it #}
-                            <select name="distance" class="o-input p-groups__km js-groups-distance{{ search.distance > 0 ? ' is-on' }}" aria-label="{{ 'group.list.distance'|trans }}">
-                                {% for _km in constant('App\\Dto\\GroupSearch::DISTANCES') %}
-                                    <option value="{{ _km }}"{% if _km == search.distance %} selected{% endif %}>{{ _km == 0 ? 'group.list.distance.add'|trans : _km ~ ' km' }}</option>
-                                {% endfor %}
-                            </select>
                         </div>
                         {% if near and not search.location %}
                             <a class="p-groups__near" href="{{ path('groups_search', search.toQuery(null, 1)|filter((value, key) => key not in ['location', 'locationName', 'page'])|merge({location: near.area.geonameId, locationName: near.area.name})) }}">
@@ -120,6 +114,7 @@
             </div>
         </div>
 
+        {% if search.distance > 0 %}<input type="hidden" name="distance" value="{{ search.distance }}">{% endif %}
         {% if tab != 'mine' %}<input type="hidden" name="order" value="{{ search.order }}">{% endif %}
         {% if tab == 'archived' %}<input type="hidden" name="archived" value="1">{% endif %}
     </form>
@@ -157,6 +152,21 @@
             </a>
         </nav>
         {% else %}
+        {# After a place search: the place itself, or also the groups around it #}
+        {% if _place %}
+            {% set _distanceQuery = search.toQuery(null, 1)|filter((value, key) => key not in ['distance', 'page']) %}
+            <div class="dropdown p-groups__order p-groups__dist">
+                <button type="button" class="p-groups__order-btn{{ search.distance > 0 ? ' is-on' }}" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ 'group.list.distance'|trans }}">
+                    <i class="fas fa-location-dot" aria-hidden="true"></i>
+                    <span>{{ search.distance > 0 ? '+' ~ search.distance ~ ' km' : _place }}</span>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end p-groups__menu">
+                    {% for _km in constant('App\\Dto\\GroupSearch::DISTANCES') %}
+                        <a class="{{ _km == search.distance ? 'is-active' }}" href="{{ path('groups_search', _km > 0 ? _distanceQuery|merge({distance: _km}) : _distanceQuery) }}">{{ _km == 0 ? _place : '+' ~ _km ~ ' km' }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
         <div class="dropdown p-groups__order">
             <button type="button" class="p-groups__order-btn" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="fas fa-arrow-down-wide-short" aria-hidden="true"></i>
@@ -170,17 +180,6 @@
         </div>
         {% endif %}
     </div>
-
-    {# After a place search: the place itself or a distance around it, one click each #}
-    {% if _place and tab != 'subscriptions' %}
-        {% set _distanceQuery = search.toQuery(null, 1)|filter((value, key) => key not in ['distance', 'page']) %}
-        <nav class="p-groups__kms" aria-label="{{ 'group.list.distance'|trans }}">
-            <i class="fas fa-location-dot" aria-hidden="true"></i>
-            {% for _km in constant('App\\Dto\\GroupSearch::DISTANCES') %}
-                <a class="p-groups__kms-pill{{ _km == search.distance ? ' is-active' }}" href="{{ path('groups_search', _km > 0 ? _distanceQuery|merge({distance: _km}) : _distanceQuery) }}"{% if _km == search.distance %} aria-current="true"{% endif %}>{{ _km == 0 ? _place : '+' ~ _km ~ ' km' }}</a>
-            {% endfor %}
-        </nav>
-    {% endif %}
 
     {% set _pinned = agora and tab in ['mine', 'all'] and not search.filtered and (groups.currentPage ?? 1) == 1 %}
     {% if tab == 'subscriptions' %}

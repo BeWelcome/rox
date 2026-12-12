@@ -506,6 +506,3 @@ group.invite.sent:
 group.list.distance:
     - 'Distance'
     - 'Groups list, place filter, the name of the distance menu (read by screen readers)'
-group.list.distance.add:
-    - '+ km'
-    - 'Groups list, place filter, the small distance menu at the end of the place field when no distance is chosen (the place itself). Keep it very short.'

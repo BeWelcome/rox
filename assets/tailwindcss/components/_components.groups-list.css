@@ -48,12 +48,6 @@ main:has(.p-groups) { background: #f4f4f5; }
 .p-groups__loc > span { max-width: 12rem; overflow: hidden; text-overflow: ellipsis; }
 .p-groups__loc i, .p-groups__loc svg { color: #ea7a2e; font-size: 0.8rem; }
 .p-groups__place-panel { position: absolute; top: calc(100% + 0.6rem); right: 0; z-index: 40; display: flex; flex-direction: column; gap: 0.5rem; width: 22rem; padding: 0.9rem; border-radius: 1rem; background: #fff; box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.06), 0 10px 30px rgba(15, 23, 42, 0.14); }
-/* The place field and its distance on one line: a small "+ km" menu at the end */
-.p-groups__place-field { display: flex; align-items: flex-start; gap: 0.4rem; }
-.p-groups__place-field .auto-search-wrapper { flex: 1; min-width: 0; }
-.p-groups .p-groups__place-field select.p-groups__km { flex: none; width: auto; height: 2.75rem; padding: 0 1.7rem 0 0.7rem; border-radius: 0.75rem; background-position: right 0.45rem center; color: #64748b; font-size: 0.875rem; font-weight: 600; }
-.p-groups .p-groups__place-field select.p-groups__km.is-on { border-color: #ea7a2e; background-color: #fff7ed; color: #c2410c; }
-.p-groups .p-groups-sheet__place select.p-groups__km { height: 3rem; border-radius: 0.9rem; }
 .p-groups__place-field .o-input { width: 100%; height: 2.75rem; padding-right: 2.75rem; border-radius: 0.75rem; }
 /* The groups near the member's place, one click */
 .p-groups__near,
@@ -73,12 +67,6 @@ main:has(.p-groups) { background: #f4f4f5; }
 .p-groups__menu a > span { color: #94a3b8; font-size: 0.8125rem; font-weight: 600; }
 
 /* Tabs as pills with their counts, the order on the right */
-/* After a place search: Berlin · +10 km · +25 km ... as small pills */
-.p-groups__kms { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: -0.5rem 0 1.1rem; }
-.p-groups__kms > i, .p-groups__kms > svg { margin-right: 0.15rem; color: #ea7a2e; }
-.p-groups__kms-pill { display: inline-flex; align-items: center; height: 1.9rem; padding: 0 0.8rem; border: 1px solid #e4e4e7; border-radius: 999px; background: #fff; color: #334155; font-size: 0.8125rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.p-groups__kms-pill:hover { border-color: #fdba74; color: #c2410c; text-decoration: none; }
-.p-groups__kms-pill.is-active { border-color: #ea7a2e; background: #fff7ed; color: #c2410c; }
 .p-groups__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
 .p-groups__tabs { display: flex; gap: 0.5rem; min-width: 0; }
 .p-groups__tab,
@@ -91,6 +79,11 @@ main:has(.p-groups) { background: #f4f4f5; }
 .p-groups__order-btn { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.4rem; padding: 0 0.5rem; border: 0; border-radius: 999px; background: none; color: #0f172a; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
 .p-groups__order-btn:hover, .p-groups__order-btn[aria-expanded="true"] { background: #e4e4e7; }
 .p-groups__order-btn i, .p-groups__order-btn svg { color: #94a3b8; font-size: 0.8rem; }
+/* The distance around the searched place, beside the order */
+.p-groups__dist { margin-left: auto; }
+.p-groups__dist + .p-groups__order { margin-left: -0.75rem; }
+.p-groups__dist .p-groups__order-btn.is-on { color: #c2410c; }
+.p-groups__dist .p-groups__order-btn i, .p-groups__dist .p-groups__order-btn svg { color: #ea7a2e; }
 
 /* The groups: white cards, three a row */
 .p-groups__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
@@ -170,6 +163,9 @@ main:has(.p-groups) { background: #f4f4f5; }
   .p-groups__order-btn { justify-content: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid #e4e4e7; background: #fff; }
   .p-groups__order-btn > span { display: none; }
   .p-groups__order-btn i, .p-groups__order-btn svg { color: #334155; }
+  .p-groups__dist .p-groups__order-btn { width: auto; padding: 0 0.75rem; font-size: 0.8125rem; }
+  .p-groups__dist .p-groups__order-btn > span { display: inline; }
+  .p-groups__dist + .p-groups__order { margin-left: 0; }
   /* The groups: a white list from edge to edge */
   .p-groups__list { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0 calc(-1 * var(--bs-gutter-x, 1.5rem) * 0.5); background: #fff; }
   .p-group-card,

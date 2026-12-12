@@ -17,16 +17,18 @@ class SearchFormRequest
     #[NotNull(message: 'search.location.invalid', groups: ['text-search'])]
     public string $location = '';
 
+    // null until the place picker fills it: a place typed without picking a suggestion is sent with these empty, and
+    // the form leaves a property that gets null unset (reading it then failed with a 500)
     #[NotNull(message: 'search.location.dropdown', groups: ['text-search'])]
-    public string $location_fullname;
+    public ?string $location_fullname = null;
 
-    public string $location_name;
+    public ?string $location_name = null;
 
-    public string $location_geoname_id;
+    public ?string $location_geoname_id = null;
 
-    public string $location_latitude;
+    public ?string $location_latitude = null;
 
-    public string $location_longitude;
+    public ?string $location_longitude = null;
 
     public bool $location_admin_unit = false;
 
@@ -109,7 +111,7 @@ class SearchFormRequest
             return false;
         }
         // Check if $location_geoname_id, $location_latitude and $location_longitude are set
-        if (0 !== $this->location_geoname_id && $this->location_latitude && $this->location_longitude) {
+        if ($this->location_geoname_id && $this->location_latitude && $this->location_longitude) {
             // The searchpicker set all necessary information
             return true;
         }

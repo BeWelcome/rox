@@ -171,6 +171,17 @@
         {% endif %}
     </div>
 
+    {# After a place search: the place itself or a distance around it, one click each #}
+    {% if _place and tab != 'subscriptions' %}
+        {% set _distanceQuery = search.toQuery(null, 1)|filter((value, key) => key not in ['distance', 'page']) %}
+        <nav class="p-groups__kms" aria-label="{{ 'group.list.distance'|trans }}">
+            <i class="fas fa-location-dot" aria-hidden="true"></i>
+            {% for _km in constant('App\\Dto\\GroupSearch::DISTANCES') %}
+                <a class="p-groups__kms-pill{{ _km == search.distance ? ' is-active' }}" href="{{ path('groups_search', _km > 0 ? _distanceQuery|merge({distance: _km}) : _distanceQuery) }}"{% if _km == search.distance %} aria-current="true"{% endif %}>{{ _km == 0 ? _place : '+' ~ _km ~ ' km' }}</a>
+            {% endfor %}
+        </nav>
+    {% endif %}
+
     {% set _pinned = agora and tab in ['mine', 'all'] and not search.filtered and (groups.currentPage ?? 1) == 1 %}
     {% if tab == 'subscriptions' %}
         {% include 'group/_subscriptions.html.twig' %}

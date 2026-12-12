@@ -122,10 +122,12 @@ final class GroupPagesTest extends WebTestCase
         $this->getGroup('Hiking Enthusiasts')->setLocation($this->entityManager->find(Location::class, self::BERLIN));
         $this->entityManager->flush();
 
-        $placeOnly = $this->client->request('GET', '/groups/search', ['location' => 2852458]);
+        $placeOnly = $this->client->request('GET', '/groups/search', ['location' => 2852458, 'locationName' => 'Potsdam, Germany']);
         self::assertCount(0, $placeOnly->filter('.p-group-card__name'));
+        self::assertSame(['Potsdam', '+10 km', '+25 km', '+50 km', '+100 km'], $placeOnly->filter('.p-groups__kms-pill')->each(static fn ($pill) => $pill->text()));
 
-        $nearby = $this->client->request('GET', '/groups/search', ['location' => 2852458, 'distance' => 50]);
+        // The +50 km pill searches again around the place
+        $nearby = $this->client->click($placeOnly->filter('.p-groups__kms-pill')->eq(3)->link());
         self::assertSame(['Hiking Enthusiasts'], $nearby->filter('.p-group-card__name')->each(static fn ($link) => $link->text()));
 
         $far = $this->client->request('GET', '/groups/search', ['location' => 2911298, 'distance' => 100]);

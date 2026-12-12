@@ -73,6 +73,12 @@ main:has(.p-groups) { background: #f4f4f5; }
 .p-groups__menu a > span { color: #94a3b8; font-size: 0.8125rem; font-weight: 600; }
 
 /* Tabs as pills with their counts, the order on the right */
+/* After a place search: Berlin · +10 km · +25 km ... as small pills */
+.p-groups__kms { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: -0.5rem 0 1.1rem; }
+.p-groups__kms > i, .p-groups__kms > svg { margin-right: 0.15rem; color: #ea7a2e; }
+.p-groups__kms-pill { display: inline-flex; align-items: center; height: 1.9rem; padding: 0 0.8rem; border: 1px solid #e4e4e7; border-radius: 999px; background: #fff; color: #334155; font-size: 0.8125rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.p-groups__kms-pill:hover { border-color: #fdba74; color: #c2410c; text-decoration: none; }
+.p-groups__kms-pill.is-active { border-color: #ea7a2e; background: #fff7ed; color: #c2410c; }
 .p-groups__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
 .p-groups__tabs { display: flex; gap: 0.5rem; min-width: 0; }
 .p-groups__tab,

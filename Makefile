@@ -116,6 +116,10 @@ composer-audit:
 # exists. picomatch only runs at build time (sass > @parcel/watcher, workbox-webpack-plugin > workbox-build >
 # @rollup/pluginutils, webpack-dev-server > tinyglobby and http-proxy-middleware > micromatch), matching globs of our
 # own build configuration, and is not part of the built assets. Remove the ignore once a fixed picomatch is released.
+# It also ignores GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff (moderate): css-what < 8.1.0,
+# CSS injection and stack overflows on crafted selectors. Fixed only in css-what 8.1, which css-select 5 (^6.1) can't
+# take. css-what only runs at build time (@symfony/webpack-encore > pretty-error > renderkid > css-select, styling
+# webpack's own error output) and is not part of the built assets. Remove the ignores once css-select takes css-what 8.
 bun-audit:
 	bun run audit
 

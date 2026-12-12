@@ -79,11 +79,14 @@ main:has(.p-groups) { background: #f4f4f5; }
 .p-groups__order-btn { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.4rem; padding: 0 0.5rem; border: 0; border-radius: 999px; background: none; color: #0f172a; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
 .p-groups__order-btn:hover, .p-groups__order-btn[aria-expanded="true"] { background: #e4e4e7; }
 .p-groups__order-btn i, .p-groups__order-btn svg { color: #94a3b8; font-size: 0.8rem; }
-/* The distance around the searched place, beside the order */
-.p-groups__dist { margin-left: auto; }
-.p-groups__dist + .p-groups__order { margin-left: -0.75rem; }
-.p-groups__dist .p-groups__order-btn.is-on { color: #c2410c; }
-.p-groups__dist .p-groups__order-btn i, .p-groups__dist .p-groups__order-btn svg { color: #ea7a2e; }
+/* The distance around the searched place, first in the row: a bordered pill with a chevron, like a select */
+.p-groups__dist { flex: none; }
+.p-groups__dist + .p-groups__tabs { margin-right: auto; }
+.p-groups__dist-btn { display: inline-flex; align-items: center; gap: 0.45rem; height: 2.4rem; padding: 0 0.85rem; border: 1.5px solid #cbd5e1; border-radius: 999px; background: #fff; color: #0f172a; font-size: 0.875rem; font-weight: 700; white-space: nowrap; }
+.p-groups__dist-btn:hover, .p-groups__dist-btn[aria-expanded="true"] { border-color: #94a3b8; }
+.p-groups__dist-btn.is-on { border-color: #ea7a2e; background: #fff7ed; color: #c2410c; }
+.p-groups__dist-btn > i:first-child, .p-groups__dist-btn > svg:first-child { color: #ea7a2e; font-size: 0.85rem; }
+.p-groups__dist-btn .p-groups__caret { color: #64748b; font-size: 0.6rem; }
 
 /* The groups: white cards, three a row */
 .p-groups__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
@@ -163,9 +166,8 @@ main:has(.p-groups) { background: #f4f4f5; }
   .p-groups__order-btn { justify-content: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid #e4e4e7; background: #fff; }
   .p-groups__order-btn > span { display: none; }
   .p-groups__order-btn i, .p-groups__order-btn svg { color: #334155; }
-  .p-groups__dist .p-groups__order-btn { width: auto; padding: 0 0.75rem; font-size: 0.8125rem; }
-  .p-groups__dist .p-groups__order-btn > span { display: inline; }
-  .p-groups__dist + .p-groups__order { margin-left: 0; }
+  .p-groups__dist-btn { height: 2.25rem; padding: 0 0.7rem; font-size: 0.8125rem; }
+  .p-groups__dist + .p-groups__tabs { margin-right: -0.25rem; }
   /* The groups: a white list from edge to edge */
   .p-groups__list { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0 calc(-1 * var(--bs-gutter-x, 1.5rem) * 0.5); background: #fff; }
   .p-group-card,

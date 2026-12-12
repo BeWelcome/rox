@@ -124,7 +124,7 @@ final class GroupPagesTest extends WebTestCase
 
         $placeOnly = $this->client->request('GET', '/groups/search', ['location' => 2852458, 'locationName' => 'Potsdam, Germany']);
         self::assertCount(0, $placeOnly->filter('.p-group-card__name'));
-        self::assertSame(['Potsdam', '+10 km', '+25 km', '+50 km', '+100 km'], $placeOnly->filter('.p-groups__dist .dropdown-menu a')->each(static fn ($pill) => $pill->text()));
+        self::assertSame(['+0 km Potsdam', '+10 km', '+25 km', '+50 km', '+100 km'], $placeOnly->filter('.p-groups__dist .dropdown-menu a')->each(static fn ($pill) => $pill->text()));
 
         // +50 km in the distance menu searches again around the place
         $nearby = $this->client->click($placeOnly->filter('.p-groups__dist .dropdown-menu a')->eq(3)->link());

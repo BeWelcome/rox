@@ -123,6 +123,22 @@
     {% endif %}
 
     <div class="p-groups__bar">
+        {# After a place search, first in the row: the place itself (+0 km) or also the groups around it #}
+        {% if _place and tab != 'subscriptions' %}
+            {% set _distanceQuery = search.toQuery(null, 1)|filter((value, key) => key not in ['distance', 'page']) %}
+            <div class="dropdown p-groups__dist">
+                <button type="button" class="p-groups__dist-btn{{ search.distance > 0 ? ' is-on' }}" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ 'group.list.distance'|trans }}">
+                    <i class="fas fa-location-dot" aria-hidden="true"></i>
+                    <span>+{{ search.distance }} km</span>
+                    <i class="fas fa-chevron-down p-groups__caret" aria-hidden="true"></i>
+                </button>
+                <div class="dropdown-menu p-groups__menu">
+                    {% for _km in constant('App\\Dto\\GroupSearch::DISTANCES') %}
+                        <a class="{{ _km == search.distance ? 'is-active' }}" href="{{ path('groups_search', _km > 0 ? _distanceQuery|merge({distance: _km}) : _distanceQuery) }}">+{{ _km }} km{% if _km == 0 %} <span>{{ _place }}</span>{% endif %}</a>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
         <nav class="p-groups__tabs">
             <a class="p-groups__tab{{ tab == 'mine' ? ' is-active' }}" href="{{ path('groups_mygroups') }}"{% if tab == 'mine' %} aria-current="page"{% endif %}>
                 {{ 'group.list.mine'|trans }} <span class="p-groups__count">{{ myCount }}</span>
@@ -152,21 +168,6 @@
             </a>
         </nav>
         {% else %}
-        {# After a place search: the place itself, or also the groups around it #}
-        {% if _place %}
-            {% set _distanceQuery = search.toQuery(null, 1)|filter((value, key) => key not in ['distance', 'page']) %}
-            <div class="dropdown p-groups__order p-groups__dist">
-                <button type="button" class="p-groups__order-btn{{ search.distance > 0 ? ' is-on' }}" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ 'group.list.distance'|trans }}">
-                    <i class="fas fa-location-dot" aria-hidden="true"></i>
-                    <span>{{ search.distance > 0 ? '+' ~ search.distance ~ ' km' : _place }}</span>
-                </button>
-                <div class="dropdown-menu dropdown-menu-end p-groups__menu">
-                    {% for _km in constant('App\\Dto\\GroupSearch::DISTANCES') %}
-                        <a class="{{ _km == search.distance ? 'is-active' }}" href="{{ path('groups_search', _km > 0 ? _distanceQuery|merge({distance: _km}) : _distanceQuery) }}">{{ _km == 0 ? _place : '+' ~ _km ~ ' km' }}</a>
-                    {% endfor %}
-                </div>
-            </div>
-        {% endif %}
         <div class="dropdown p-groups__order">
             <button type="button" class="p-groups__order-btn" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="fas fa-arrow-down-wide-short" aria-hidden="true"></i>

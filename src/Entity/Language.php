@@ -43,9 +43,12 @@ class Language
         return $this;
     }
 
+    /**
+     * Some names are stored with HTML entities (fran&ccedil;ais, from the old site): decoded, as Twig escapes them.
+     */
     public function getName(): string
     {
-        return $this->name;
+        return html_entity_decode($this->name, \ENT_QUOTES | \ENT_HTML5, 'UTF-8');
     }
 
     public function setShortCode(string $shortCode): self

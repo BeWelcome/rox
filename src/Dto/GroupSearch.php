@@ -12,6 +12,9 @@ readonly class GroupSearch
     /** Archived groups are renamed with this prefix for now. */
     public const string ARCHIVED_PREFIX = '[Archived]';
 
+    /** A place (a city, a village) also finds the groups of the places around it, up to this distance */
+    public const int RADIUS_KM = 50;
+
     public const array ORDERS = [
         'nameasc', 'namedesc', 'membersasc', 'membersdesc', 'actasc', 'actdesc', 'createdasc', 'createddesc',
     ];
@@ -21,7 +24,10 @@ readonly class GroupSearch
         #[Assert\Length(max: 100)]
         public ?string $name = null,
         public ?int $category = null,
-        /** A geonames id: groups there or anywhere below it (a country finds the groups in its regions and places). */
+        /**
+         * A geonames id: groups there or anywhere below it (a country finds the groups in its regions and places); a
+         * place also finds those within RADIUS_KM of it.
+         */
         public ?int $location = null,
         /** The location's name as picked, to show it again. */
         #[Assert\Length(max: 200)]

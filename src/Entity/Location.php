@@ -218,7 +218,7 @@ class Location implements Translatable
         return $this;
     }
 
-    public function getFeatureClass(): string
+    public function getFeatureClass(): ?string
     {
         return $this->featureClass;
     }

@@ -101,6 +101,33 @@ final class GroupPagesTest extends WebTestCase
         self::assertCount(0, $inIndonesia->filter('.p-group-card__name'));
     }
 
+    /**
+     * A place finds the groups of the places around it too (Seyssins the group of Grenoble), not those further away.
+     */
+    public function testAPlaceFindsTheGroupsAroundIt(): void
+    {
+        $germany = $this->entityManager->find(Location::class, self::GERMANY);
+        $place = static fn (int $id, string $name, float $latitude, float $longitude): Location => new Location()
+            ->setGeonameId($id)->setName($name)->setLatitude($latitude)->setLongitude($longitude)
+            ->setFeatureClass('P')->setFeatureCode('PPL')->setCountry($germany);
+        // Potsdam, about 27 km from Berlin; Hamburg, about 255 km
+        $potsdam = $place(2852458, 'Potsdam', 52.39886, 13.06566);
+        $hamburg = $place(2911298, 'Hamburg', 53.55073, 9.99302);
+        foreach ([$potsdam, $hamburg] as $location) {
+            if (null === $this->entityManager->find(Location::class, $location->getGeonameId())) {
+                $this->entityManager->persist($location);
+            }
+        }
+        $this->getGroup('Hiking Enthusiasts')->setLocation($this->entityManager->find(Location::class, self::BERLIN));
+        $this->entityManager->flush();
+
+        $nearby = $this->client->request('GET', '/groups/search', ['location' => 2852458]);
+        self::assertSame(['Hiking Enthusiasts'], $nearby->filter('.p-group-card__name')->each(static fn ($link) => $link->text()));
+
+        $far = $this->client->request('GET', '/groups/search', ['location' => 2911298]);
+        self::assertCount(0, $far->filter('.p-group-card__name'));
+    }
+
     public function testTheSearchOrdersByNumberOfMembers(): void
     {
         $crawler = $this->client->request('GET', '/groups/search', ['order' => 'membersdesc']);

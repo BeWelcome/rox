@@ -67,6 +67,10 @@
             <button type="button" class="p-groups__sheet-open js-groups-sheet-open{{ _category or _place ? ' is-on' }}" aria-controls="groups-sheet" aria-expanded="false" aria-label="{{ 'group.list.filters'|trans }}">
                 <i class="fas fa-sliders" aria-hidden="true"></i>
             </button>
+            {# Enter searches too; the button is for those who look for one #}
+            <button type="submit" class="p-groups__go" aria-label="{{ 'search'|trans }}">
+                <i class="fas fa-search" aria-hidden="true"></i><span class="p-groups__go-text">{{ 'search'|trans }}</span>
+            </button>
         </div>
 
         <div class="p-groups__top-actions">

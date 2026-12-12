@@ -27,6 +27,10 @@ main:has(.p-groups) { background: #f4f4f5; }
 .p-groups__field input::placeholder { color: #94a3b8; }
 .p-groups__field input:focus { outline: none; }
 .p-groups__filters { display: flex; flex: none; align-items: center; gap: 0.5rem; }
+/* Search: an orange button at the end of the bar */
+.p-groups__go { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 0.45rem; height: 2.5rem; margin-left: 0.5rem; padding: 0 1.1rem; border: 0; border-radius: 999px; background: #f37000; color: #fff; font-size: 0.9375rem; font-weight: 700; white-space: nowrap; transition: background-color 0.15s ease; }
+.p-groups__go:hover, .p-groups__go:focus-visible { background: #d95f00; }
+.p-groups__go i, .p-groups__go svg { font-size: 0.85rem; }
 .p-groups__cat { padding-left: 0.75rem; border-left: 1px solid #e4e4e7; }
 .p-groups__filter { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.4rem; padding: 0 0.6rem; border: 0; border-radius: 999px; background: none; color: #334155; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
 .p-groups__filter:hover, .p-groups__filter[aria-expanded="true"] { background: #f4f4f5; }
@@ -143,6 +147,8 @@ main:has(.p-groups) { background: #f4f4f5; }
   .p-groups__field:focus-within { border-color: #fdba74; }
   .p-groups__filters { display: none; }
   .p-groups__sheet-open { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 3rem; height: 3rem; padding: 0; border: 1px solid #e4e4e7; border-radius: 50%; background: #fff; color: #334155; font-size: 0.95rem; }
+  .p-groups__go { width: 3rem; height: 3rem; margin-left: 0; padding: 0; }
+  .p-groups__go-text { display: none; }
   .p-groups__sheet-open.is-on::after { position: absolute; top: 0.55rem; right: 0.55rem; width: 0.5rem; height: 0.5rem; border: 2px solid #fff; border-radius: 50%; background: #f37000; content: ""; box-sizing: content-box; }
   /* The tabs scroll; the order stays on the right as an icon */
   .p-groups__bar { gap: 0.5rem; margin-bottom: 0.9rem; }

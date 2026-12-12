@@ -505,10 +505,7 @@ group.invite.sent:
     - 'Group member administration, message after an admin invited a member. Keep {username}.'
 group.list.distance:
     - 'Distance'
-    - 'Groups list, place filter, the menu of the distance around the place'
-group.list.distance.place:
-    - 'This place only'
-    - 'Groups list, place filter, distance menu, only the groups of the place itself (and of what is in it)'
-group.list.distance.km:
-    - 'Within {km} km'
-    - 'Groups list, place filter, distance menu, the groups within this distance. Keep {km}.'
+    - 'Groups list, place filter, the name of the distance menu (read by screen readers)'
+group.list.distance.add:
+    - '+ km'
+    - 'Groups list, place filter, the small distance menu at the end of the place field when no distance is chosen (the place itself). Keep it very short.'

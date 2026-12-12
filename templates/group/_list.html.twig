@@ -55,15 +55,12 @@
                                        value="{{ search.locationName }}" autocomplete="off" placeholder="{{ 'group.list.place.placeholder'|trans }}">
                             </div>
                             <input type="hidden" id="group_search_location" name="location" value="{{ search.location }}">
-                            {# a place only, or also the groups of the places around it #}
-                            <label class="p-groups__distance">
-                                <span>{{ 'group.list.distance'|trans }}</span>
-                                <select name="distance" class="o-input js-groups-distance">
-                                    {% for _km in constant('App\\Dto\\GroupSearch::DISTANCES') %}
-                                        <option value="{{ _km }}"{% if _km == search.distance %} selected{% endif %}>{{ _km == 0 ? 'group.list.distance.place'|trans : 'group.list.distance.km'|trans({km: _km}) }}</option>
-                                    {% endfor %}
-                                </select>
-                            </label>
+                            {# no distance: the place itself; a distance: also the groups around it #}
+                            <select name="distance" class="o-input p-groups__km js-groups-distance{{ search.distance > 0 ? ' is-on' }}" aria-label="{{ 'group.list.distance'|trans }}">
+                                {% for _km in constant('App\\Dto\\GroupSearch::DISTANCES') %}
+                                    <option value="{{ _km }}"{% if _km == search.distance %} selected{% endif %}>{{ _km == 0 ? 'group.list.distance.add'|trans : _km ~ ' km' }}</option>
+                                {% endfor %}
+                            </select>
                         </div>
                         {% if near and not search.location %}
                             <a class="p-groups__near" href="{{ path('groups_search', search.toQuery(null, 1)|filter((value, key) => key not in ['location', 'locationName', 'page'])|merge({location: near.area.geonameId, locationName: near.area.name})) }}">

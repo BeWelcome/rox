@@ -41,6 +41,8 @@ main:has(.p-groups) { background: #f4f4f5; }
 .p-groups__filter.is-on > i:first-child, .p-groups__filter.is-on > svg:first-child { color: #ea7a2e; }
 /* The place: a pill, orange lined, filled once a place is picked */
 .p-groups__place { position: relative; }
+.p-groups__distance { display: flex; align-items: center; gap: 0.6rem; margin: 0.6rem 0 0; color: #475569; font-size: 0.875rem; font-weight: 600; }
+.p-groups__distance select.o-input { flex: 1; width: auto; min-width: 0; height: 2.5rem; padding-top: 0; padding-bottom: 0; font-size: 0.9375rem; }
 .p-groups__loc { display: inline-flex; align-items: center; gap: 0.45rem; height: 2.4rem; padding: 0 1rem; border: 1.5px solid #ea7a2e; border-radius: 999px; background: #fff; color: #c2410c; font-size: 0.9375rem; font-weight: 700; white-space: nowrap; list-style: none; cursor: pointer; }
 .p-groups__loc::-webkit-details-marker { display: none; }
 .p-groups__loc:hover { background: #fff7ed; }

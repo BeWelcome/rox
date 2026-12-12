@@ -503,3 +503,12 @@ group.member.unbanned:
 group.invite.sent:
     - 'You invited {username}. They join the group when they accept.'
     - 'Group member administration, message after an admin invited a member. Keep {username}.'
+group.list.distance:
+    - 'Distance'
+    - 'Groups list, place filter, the menu of the distance around the place'
+group.list.distance.place:
+    - 'This place only'
+    - 'Groups list, place filter, distance menu, only the groups of the place itself (and of what is in it)'
+group.list.distance.km:
+    - 'Within {km} km'
+    - 'Groups list, place filter, distance menu, the groups within this distance. Keep {km}.'

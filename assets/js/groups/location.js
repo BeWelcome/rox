@@ -29,6 +29,14 @@ if (locationName && location) {
         },
     } : {});
 
+    // The distance around the place: searches at once when a place is there
+    const distance = searchForm ? searchForm.querySelector('.js-groups-distance') : null;
+    distance?.addEventListener('change', () => {
+        if (location.value !== '' && searchesAtOnce()) {
+            searchForm.requestSubmit();
+        }
+    });
+
     // Typing something else drops the picked location.
     locationName.addEventListener('input', () => {
         location.value = '';

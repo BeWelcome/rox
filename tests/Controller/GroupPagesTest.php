@@ -102,9 +102,10 @@ final class GroupPagesTest extends WebTestCase
     }
 
     /**
-     * A place finds the groups of the places around it too (Seyssins the group of Grenoble), not those further away.
+     * A place with a distance finds the groups of the places around it too (Seyssins the group of Grenoble), not those
+     * further away; without one only the place's own groups.
      */
-    public function testAPlaceFindsTheGroupsAroundIt(): void
+    public function testAPlaceWithADistanceFindsTheGroupsAroundIt(): void
     {
         $germany = $this->entityManager->find(Location::class, self::GERMANY);
         $place = static fn (int $id, string $name, float $latitude, float $longitude): Location => new Location()
@@ -121,10 +122,13 @@ final class GroupPagesTest extends WebTestCase
         $this->getGroup('Hiking Enthusiasts')->setLocation($this->entityManager->find(Location::class, self::BERLIN));
         $this->entityManager->flush();
 
-        $nearby = $this->client->request('GET', '/groups/search', ['location' => 2852458]);
+        $placeOnly = $this->client->request('GET', '/groups/search', ['location' => 2852458]);
+        self::assertCount(0, $placeOnly->filter('.p-group-card__name'));
+
+        $nearby = $this->client->request('GET', '/groups/search', ['location' => 2852458, 'distance' => 50]);
         self::assertSame(['Hiking Enthusiasts'], $nearby->filter('.p-group-card__name')->each(static fn ($link) => $link->text()));
 
-        $far = $this->client->request('GET', '/groups/search', ['location' => 2911298]);
+        $far = $this->client->request('GET', '/groups/search', ['location' => 2911298, 'distance' => 100]);
         self::assertCount(0, $far->filter('.p-group-card__name'));
     }
 

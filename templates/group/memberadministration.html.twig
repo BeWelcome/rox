@@ -109,7 +109,7 @@
                 </section>
             {% endif %}
 
-            {# banned by an admin or with their request declined: Unban lets them ask or be invited again #}
+            {# banned by an admin or with their request declined: Unban makes them a member again #}
             {% if banned is not empty %}
                 <section class="p-group-panel" id="banned" aria-labelledby="p-gmembers-banned">
                     <h3 class="p-group-panel__title" id="p-gmembers-banned">{{ 'group.admin.members.banned'|trans }} <span class="p-group-panel__count">{{ banned|length }}</span></h3>

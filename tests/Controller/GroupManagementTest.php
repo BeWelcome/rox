@@ -226,7 +226,7 @@ final class GroupManagementTest extends WebTestCase
         self::assertCount(2, $crawler->filter('#banned .p-gmembers__row'));
 
         $this->adminAction('/unbanmember/', 'member-5');
-        self::assertNull($this->membership('member-5'));
+        self::assertSame(GroupMembershipStatusType::CURRENT_MEMBER, $this->membership('member-5')->getStatus());
 
         $crawler = $this->client->request('GET', $this->url('/memberadministration'));
         $this->client->submit($crawler->filter('form[action$="/invite"]')->form(), ['username' => 'member-6']);

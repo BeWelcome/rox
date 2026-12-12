@@ -465,7 +465,8 @@ class GroupModel
     }
 
     /**
-     * Lifts a ban (or a declined request, which bans too): the member may ask to join or be invited again.
+     * Lifts a ban (or a declined request, which bans too): the member is in the group again, as before a ban by
+     * mistake.
      */
     public function unban(Group $group, Member $member): bool
     {
@@ -474,7 +475,7 @@ class GroupModel
             return false;
         }
 
-        $this->entityManager->remove($membership);
+        $membership->setStatus(GroupMembershipStatusType::CURRENT_MEMBER);
         $this->entityManager->flush();
 
         return true;

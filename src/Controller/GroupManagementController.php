@@ -215,7 +215,8 @@ class GroupManagementController extends AbstractController
         if (null !== $refusal) {
             $this->addTranslatedFlash('error', $refusal, $name);
         } elseif ($this->groupModel->inviteMemberToGroup($group, $member, $this->getMember())) {
-            $this->addTranslatedFlash('notice', 'GroupsInvitedMember');
+            // the old text (GroupsInvitedMember) waited for the username in a parameter it never got
+            $this->addTranslatedFlash('notice', 'group.invite.sent', $name);
         } else {
             $this->addTranslatedFlash('error', 'groupscouldnotinvite');
         }

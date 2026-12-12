@@ -232,6 +232,8 @@ final class GroupManagementTest extends WebTestCase
         $this->client->submit($crawler->filter('form[action$="/invite"]')->form(), ['username' => 'member-6']);
         self::assertResponseRedirects($this->url('/memberadministration'));
         self::assertSame(GroupMembershipStatusType::INVITED_INTO_GROUP, $this->membership('member-6')->getStatus());
+        // the confirmation names the member
+        self::assertStringContainsString('member-6', $this->client->followRedirect()->filter('.bw-toast__body')->text());
     }
 
     public function testActionsNeedTheirToken(): void

@@ -953,3 +953,9 @@ profile.edit.avatar.empty.hint:
 profile.edit.avatar.choose.first:
     - 'Choose a photo'
     - 'Profile picture editor, member without a picture yet: button in the empty frame that opens the file picker'
+notices.group.applicants.title:
+    - '{count, plural, one {A request to join your group} other {# requests to join your group}}'
+    - 'Top bar notifications, for a group''s admins, members asked to join the group'
+notices.group.applicants.text:
+    - '{count, plural, one {A member waits for your approval in {group}.} other {# members wait for your approval in {group}.}}'
+    - 'Top bar notifications, for a group''s admins, under the title; {group} is the group''s name'

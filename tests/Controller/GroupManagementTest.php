@@ -132,6 +132,30 @@ final class GroupManagementTest extends WebTestCase
         self::assertSame('member-3', $crawler->filter('#p-gmembers-invited')->closest('section')->filter('.p-gmembers__name')->text());
     }
 
+    /**
+     * The admins see who asked to join on the group's overview and in the top bar's bell, other members don't.
+     */
+    public function testTheAdminsSeeTheRequestsToJoin(): void
+    {
+        $this->join($this->member('member-5'), $this->group, GroupMembershipStatusType::APPLIED_FOR_MEMBERSHIP);
+        $this->entityManager->clear();
+        $this->client->loginUser($this->member('member-1'));
+
+        $crawler = $this->client->request('GET', '/group/' . $this->group->getId());
+
+        self::assertResponseIsSuccessful();
+        $band = $crawler->filter('a.p-group-applicants');
+        self::assertCount(1, $band);
+        self::assertStringEndsWith($this->url('/memberadministration') . '#requests', (string) $band->attr('href'));
+        self::assertStringContainsString('member-5', $band->text());
+        self::assertCount(1, $crawler->filter('.c-topbar-notices a[href$="/memberadministration#requests"]'));
+
+        $this->client->loginUser($this->member('member-2'));
+        $crawler = $this->client->request('GET', '/group/' . $this->group->getId());
+        self::assertCount(0, $crawler->filter('a.p-group-applicants'));
+        self::assertCount(0, $crawler->filter('.c-topbar-notices a[href$="/memberadministration#requests"]'));
+    }
+
     public function testAnAdminKicksBansAndPromotesMembers(): void
     {
         $this->client->loginUser($this->member('member-1'));

@@ -482,3 +482,9 @@ group.type.empty:
   - 'Please choose who can join the group.'
   - 'Group form: no type (public, approval, invitation) is chosen.'
   - validators
+group.applicants.waiting:
+    - '{count, plural, one {One member asks to join} other {# members ask to join}}'
+    - 'Group overview, for its admins, the band with the members waiting for approval'
+group.applicants.review:
+    - 'Review requests'
+    - 'Group overview and top bar notifications, for a group''s admins, opens the requests to join the group'

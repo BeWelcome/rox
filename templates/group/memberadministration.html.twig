@@ -36,7 +36,7 @@
     <div class="p-gmembers">
         <div class="p-gmembers__main">
             {% if applicants is not empty %}
-                <section class="p-group-panel p-gmembers__requests" aria-labelledby="p-gmembers-requests">
+                <section class="p-group-panel p-gmembers__requests" id="requests" aria-labelledby="p-gmembers-requests">
                     <h3 class="p-group-panel__title" id="p-gmembers-requests">{{ 'group.admin.members.requests'|trans }} <span class="p-group-panel__count">{{ applicants|length }}</span></h3>
                     <ul class="p-gmembers__list">
                         {% for membership in applicants %}

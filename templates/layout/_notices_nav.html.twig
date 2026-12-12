@@ -3,7 +3,8 @@
   instead of a banner above the page. Only shown when there is one:
   - the signup isn't finished (before members:remove:notconfirmed removes the account): the setup,
     or for those who did it the email confirmation, with the date to do it by;
-  - a new email address waiting for its confirmation (Member::newEmail, set by the change email page).
+  - a new email address waiting for its confirmation (Member::newEmail, set by the change email page);
+  - for a group's admins, members who asked to join it (App\Model\GroupApplicantsModel).
   The setup one is left out on the pages that do it (hide_finish_setup).
   Expects loggedInMember.
 #}
@@ -30,6 +31,16 @@
         href: url('change_email', { username: loggedInMember.username })
     }]) %}
 {% endif %}
+{# the groups the member administers where members wait for approval #}
+{% for waiting in group_applications_waiting(loggedInMember) %}
+    {% set notices = notices|merge([{
+        icon: 'fa-user-clock',
+        title: 'notices.group.applicants.title'|trans({count: waiting.count}),
+        text: 'notices.group.applicants.text'|trans({count: waiting.count, group: waiting.group.name}),
+        action: 'group.applicants.review'|trans,
+        href: url('group_memberadministration', { group_id: waiting.group.id }) ~ '#requests'
+    }]) %}
+{% endfor %}
 {% if notices is not empty %}
     <li class="nav-item dropdown topbar-notices">
         <a id="notices_menu_toggle" href="#notices_menu" class="nav-link dropdown-toggle topbar-icon-dropdown"

@@ -49,6 +49,7 @@
         "stof/doctrine-extensions-bundle": "^1.7",
         "symfony/asset": "8.2.*",
         "symfony/cache": "8.2.*",
+        "symfony/clock": "8.2.*",
         "symfony/debug-bundle": "8.2.*",
         "symfony/dotenv": "8.2.*",
         "symfony/expression-language": "8.2.*",

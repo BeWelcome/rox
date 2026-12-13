@@ -176,10 +176,13 @@
                                data-ascending="{{ constant('App\\Repository\\MemberRepository::DIRECTION_ASCENDING') }}"
                                data-descending="{{ constant('App\\Repository\\MemberRepository::DIRECTION_DESCENDING') }}">
                         {% do form.direction.setRendered %}
-                        <button type="button" class="p-search-results__direction js-search-direction-toggle"
-                                aria-label="{{ form.direction.vars.label|trans }}: {{ (descending ? 'search.direction.descending' : 'search.direction.ascending')|trans }}">
-                            <i class="fas {{ descending ? 'fa-arrow-down-wide-short' : 'fa-arrow-up-short-wide' }}" aria-hidden="true"></i>
-                        </button>
+                        {# The recommended order has no direction #}
+                        {% if form.order.vars.value != constant('App\\Repository\\MemberRepository::ORDER_RECOMMENDED') %}
+                            <button type="button" class="p-search-results__direction js-search-direction-toggle"
+                                    aria-label="{{ form.direction.vars.label|trans }}: {{ (descending ? 'search.direction.descending' : 'search.direction.ascending')|trans }}">
+                                <i class="fas {{ descending ? 'fa-arrow-down-wide-short' : 'fa-arrow-up-short-wide' }}" aria-hidden="true"></i>
+                            </button>
+                        {% endif %}
                     </div>
                 </div>
 

@@ -20,6 +20,7 @@ use App\Repository\MemberRepository;
 use App\Security\MemberVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Pagerfanta\Pagerfanta;
+use Psr\Clock\ClockInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -39,6 +40,7 @@ class SearchController extends AbstractController
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
+        private readonly ClockInterface $clock,
     ) {
     }
 
@@ -85,6 +87,11 @@ class SearchController extends AbstractController
                 $searchFormRequest = unserialize($searchOptions);
             } catch (TypeError) {
                 // In case the format is corrupted just reset form. Next successful search will write the correct format
+            }
+            // Options saved before the recommended order came have the accommodation order, then the default:
+            // nobody can tell it was picked, so they get the new default too (#902).
+            if (MemberRepository::ORDER_ACCOMMODATION === $searchFormRequest->order) {
+                $searchFormRequest->order = MemberRepository::ORDER_RECOMMENDED;
             }
         }
         $searchFormRequest->show_map = ('Yes' === $showMap);
@@ -183,7 +190,7 @@ class SearchController extends AbstractController
             $this->entityManager->persist($memberShowOptionsPreference);
             $this->entityManager->flush();
 
-            $searchAdapter = new SearchAdapter($searchFormRequest, $this->entityManager, $member);
+            $searchAdapter = new SearchAdapter($searchFormRequest, $this->entityManager, $member, $this->clock);
             $pager = new Pagerfanta($searchAdapter);
             $pager->setMaxPerPage($searchFormRequest->items > 0 ? $searchFormRequest->items : 20);
             // The page links add ?page= to the search (the page is not a field of the form).

@@ -257,6 +257,7 @@ class SearchFormType extends AbstractType
                 'autocomplete' => true,
                 'plugins' => [],
                 'choices' => [
+                    'search.order.recommended' => \App\Repository\MemberRepository::ORDER_RECOMMENDED,
                     'search.order.accommodation' => \App\Repository\MemberRepository::ORDER_ACCOMMODATION,
                     'search.order.distance' => \App\Repository\MemberRepository::ORDER_DISTANCE,
                     'search.order.login' => \App\Repository\MemberRepository::ORDER_LOGIN,

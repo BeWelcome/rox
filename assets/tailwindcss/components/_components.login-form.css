@@ -22,6 +22,8 @@
 .c-login-form__input::placeholder { color: #a8a29e; }
 .c-login-form__input:focus { outline: none; border-color: #f37000; box-shadow: 0 0 0 4px rgba(243, 112, 0, 0.14); }
 .c-login-form__password .c-login-form__input { padding-right: 3rem; }
+/* the signup page's field (a form theme input) leaves room for the eye too */
+.c-login-form__password input[type="password"], .c-login-form__password input[type="text"] { padding-right: 3rem; }
 .c-login-form__toggle {
   position: absolute;
   top: 50%;

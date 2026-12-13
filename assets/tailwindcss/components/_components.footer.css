@@ -8,10 +8,7 @@
 .bw-foot a:hover, .bw-foot a:focus-visible { color: #fff; text-decoration: none; }
 .bw-foot__top { display: grid; grid-template-columns: minmax(16rem, 1.15fr) minmax(0, 3fr); gap: 2.5rem 3rem; }
 .bw-foot__logo { display: inline-flex; }
-.bw-foot__logo .bw-header-logo { display: flex; align-items: center; gap: 0.6rem; }
-.bw-foot__logo .bw-header-logo__icon { width: 2.4rem; height: 2.4rem; }
-.bw-foot__logo .bw-header-logo__text { height: 1.6rem; width: auto; filter: brightness(0) invert(1); }
-.bw-foot__logo .bw-header-logo__icon { filter: brightness(0) invert(1); }
+.bw-foot__logo img { display: block; width: auto; height: 2.75rem; }
 .bw-foot__tagline { max-width: 23rem; margin: 1rem 0 0; color: #a8a29e; font-size: 0.9375rem; line-height: 1.6; }
 .bw-foot__tools { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; margin-top: 1.5rem; }
 

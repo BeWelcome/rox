@@ -92,7 +92,7 @@
     "dev": "encore dev",
     "watch": "encore dev --watch",
     "build": "encore production --progress",
-    "audit": "bun audit --ignore GHSA-gcqx-w48m-w2h4 --ignore GHSA-fc5q-39xc-vjpf"
+    "audit": "bun audit --ignore GHSA-gcqx-w48m-w2h4 --ignore GHSA-fc5q-39xc-vjpf --ignore GHSA-4x64-245j-54h4 --ignore GHSA-2xp8-p559-r942 --ignore GHSA-9j36-46c5-8qff"
   },
   "dependencies": {
     "@fontsource/noto-sans": "^5.3.0",

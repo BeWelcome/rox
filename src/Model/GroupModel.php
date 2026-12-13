@@ -49,6 +49,8 @@ class GroupModel
             GroupMembershipStatusType::CURRENT_MEMBER => 'group.invite.refused.member',
             GroupMembershipStatusType::INVITED_INTO_GROUP => 'group.invite.refused.invited',
             GroupMembershipStatusType::APPLIED_FOR_MEMBERSHIP => 'group.invite.refused.applied',
+            // an invitation lifts a ban (banned by mistake, or a request declined)
+            GroupMembershipStatusType::KICKED_FROM_GROUP => null,
             default => 'group.invite.refused.banned',
         };
     }
@@ -57,7 +59,8 @@ class GroupModel
     {
         $em = $this->entityManager;
 
-        $membership = new GroupMembership();
+        // a banned member keeps their membership row, invited now
+        $membership = $this->getMembership($group, $member) ?? new GroupMembership();
         $membership->setGroup($group);
         $membership->setMember($member);
         // The invitee's comment until they write their own, in their language
@@ -456,6 +459,23 @@ class GroupModel
         } else {
             $this->entityManager->remove($membership);
         }
+        $this->entityManager->flush();
+
+        return true;
+    }
+
+    /**
+     * Lifts a ban (or a declined request, which bans too): the member is in the group again, as before a ban by
+     * mistake.
+     */
+    public function unban(Group $group, Member $member): bool
+    {
+        $membership = $this->getMembership($group, $member);
+        if (null === $membership || GroupMembershipStatusType::KICKED_FROM_GROUP !== $membership->getStatus()) {
+            return false;
+        }
+
+        $membership->setStatus(GroupMembershipStatusType::CURRENT_MEMBER);
         $this->entityManager->flush();
 
         return true;

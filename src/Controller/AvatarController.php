@@ -33,6 +33,9 @@ class AvatarController extends AbstractController
     private const EXPIRY = 60 * 60 * 24; // One day
     private const string AVATAR_PATH = '../data/user/avatars/';
     private const string EMPTY_AVATAR_PATH = 'images/';
+    // the name of the placeholder copies made for each size: a new one when the placeholder picture changes, so the
+    // copies of the old picture in the avatar directory are no longer served
+    private const string EMPTY_AVATAR_PREFIX = 'empty_avatar_neutral_';
     private const int ORIGINAL_QUALITY = 90;
     // the thumbnails: WebP for the site; JPEG for the links in mails, as mail programs like Outlook show no WebP
     private const int WEBP_QUALITY = 80;
@@ -168,7 +171,7 @@ class AvatarController extends AbstractController
     {
         // the name createEmptyAvatarImage() writes: looked up with ".png" it was never found, so the placeholder was
         // made again for every request, and a request could read it half written
-        $filename = self::AVATAR_PATH . 'empty_avatar_' . $size . '_' . $size;
+        $filename = self::AVATAR_PATH . self::EMPTY_AVATAR_PREFIX . $size . '_' . $size;
 
         if ('original' === $size || !file_exists($filename)) {
             $filename = $this->createEmptyAvatarImage($size);
@@ -250,7 +253,7 @@ class AvatarController extends AbstractController
         if ('original' === $sizeOfAvatar) {
             $filename = $original;
         } else {
-            $filename = self::AVATAR_PATH . 'empty_avatar_' . $sizeOfAvatar . '_' . $sizeOfAvatar;
+            $filename = self::AVATAR_PATH . self::EMPTY_AVATAR_PREFIX . $sizeOfAvatar . '_' . $sizeOfAvatar;
             $img->scale(width: $sizeOfAvatar);
             $img->encode()->save($filename);
         }

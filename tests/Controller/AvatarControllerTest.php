@@ -99,7 +99,7 @@ class AvatarControllerTest extends WebTestCase
     {
         // without a login every avatar is the placeholder
         $client = $this->createAnonymousClient();
-        $placeholder = self::AVATAR_DIRECTORY . 'empty_avatar_48_48';
+        $placeholder = self::AVATAR_DIRECTORY . 'empty_avatar_neutral_48_48';
         $client->request('GET', '/members/avatar/member-2/48');
         $this->assertResponseIsSuccessful();
         self::assertFileExists($placeholder);
@@ -111,7 +111,7 @@ class AvatarControllerTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         self::assertInstanceOf(BinaryFileResponse::class, $client->getResponse());
-        self::assertSame('empty_avatar_48_48', $client->getResponse()->getFile()->getFilename());
+        self::assertSame('empty_avatar_neutral_48_48', $client->getResponse()->getFile()->getFilename());
         clearstatcache();
         self::assertSame($made, filemtime($placeholder), 'the placeholder was written again');
     }

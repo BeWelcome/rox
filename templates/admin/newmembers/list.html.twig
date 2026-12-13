@@ -7,7 +7,7 @@
   Expects members (pager), all, can_change_status, statuses, chosen and addable ({id, name, count}), chosen_languages
   and addable_languages ({code, name, count}, counted in the chosen countries), profile, search (the text searched),
   profile_counts (by profile),
-  waiting and bulk_limit. Newest members first, for every team.
+  waiting, bulk_limit and everyone_limit. Newest members first, for every team.
 #}
 {% set token = csrf_token(constant('App\\Controller\\Admin\\NewMembersController::TOKEN')) %}
 {% set page = members.currentPage %}
@@ -178,6 +178,21 @@
                         <i class="fas fa-paper-plane" aria-hidden="true"></i><span>{{ 'admin.newmembers.send'|trans }}</span>
                     </button>
                 </div>
+                {# all on the page checked, more members on other pages: a link selects every member of the list #}
+                {% set _shown = members.currentPageResults|length %}
+                {% if members.nbResults > _shown %}
+                    {% set _everyone = min(members.nbResults, everyone_limit) %}
+                    <p class="c-newmembers__everyone js-newmembers-everyone" hidden
+                       data-url="{{ path('newmembers_usernames', {profile: profile, q: search}|filter(v => v)) }}"
+                       data-page="{{ 'admin.newmembers.select.page'|trans({count: _shown}) }}"
+                       data-select="{{ 'admin.newmembers.select.everyone'|trans({count: _everyone}) }}"
+                       data-selected="{{ 'admin.newmembers.select.everyone.done'|trans({count: _everyone}) }}"
+                       data-clear="{{ 'admin.newmembers.select.clear'|trans }}"
+                       data-failed="{{ 'admin.newmembers.select.everyone.failed'|trans }}">
+                        <span></span>
+                        <button type="button" class="c-newmembers__everyone-link"></button>
+                    </p>
+                {% endif %}
 
                 <div class="c-newmembers__list">
                     {% for member in members.currentPageResults %}
@@ -287,7 +302,7 @@
                     </div>
                     <button type="button" class="c-newmembers-dialog__close js-newmembers-close" aria-label="{{ 'close'|trans }}"><i class="fas fa-xmark" aria-hidden="true"></i></button>
                 </div>
-                <div class="c-newmembers-dialog__chips js-newmembers-chips"></div>
+                <div class="c-newmembers-dialog__chips js-newmembers-chips" data-avatar="{{ path('avatar', {username: '__username__', size: 50}) }}" data-more="{{ 'admin.newmembers.dialog.more'|trans }}"></div>
                 <div class="c-newmembers-dialog__field" role="radiogroup" aria-labelledby="c-newmembers-counts">
                     <span class="c-newmembers-dialog__label" id="c-newmembers-counts">{{ 'admin.newmembers.dialog.counts.as'|trans }}</span>
                     <div class="c-newmembers__segments">
@@ -310,8 +325,9 @@
                 <p class="c-newmembers-dialog__info"><i class="fas fa-circle-info" aria-hidden="true"></i>{{ 'admin.newmembers.dialog.info'|trans }}</p>
                 <div class="c-newmembers-dialog__actions">
                     <button type="button" class="c-cadmin-btn c-cadmin-btn--quiet js-newmembers-close">{{ 'cancel'|trans }}</button>
-                    <button type="submit" class="c-cadmin-btn c-cadmin-btn--primary"><i class="fas fa-paper-plane" aria-hidden="true"></i><span class="js-newmembers-submit" data-one="{{ 'admin.newmembers.dialog.send.one'|trans }}" data-label="{{ 'admin.newmembers.dialog.send'|trans }}"></span></button>
+                    <button type="submit" class="c-cadmin-btn c-cadmin-btn--primary"><i class="fas fa-paper-plane" aria-hidden="true"></i><span class="js-newmembers-submit" data-one="{{ 'admin.newmembers.dialog.send.one'|trans }}" data-label="{{ 'admin.newmembers.dialog.send'|trans }}" data-sending="{{ 'admin.newmembers.dialog.sending'|trans }}"></span></button>
                 </div>
+                <p class="c-newmembers-dialog__error js-newmembers-error" role="alert" hidden data-text="{{ 'admin.newmembers.bulk.stopped'|trans }}"></p>
             </form>
         </dialog>
     {% endif %}

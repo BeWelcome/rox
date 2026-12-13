@@ -71,12 +71,22 @@ class GroupRepository extends EntityRepository
         }
 
         if (null !== $search->location) {
-            // the location itself or anything in it
+            // the location itself or anything in it; for a place (not a country or a region) with a distance also the
+            // groups around it: Seyssins finds the group of Grenoble
+            $in = 'l.geonameId = :location OR IDENTITY(l.country) = :location OR IDENTITY(l.admin1) = :location'
+                . ' OR IDENTITY(l.admin2) = :location OR IDENTITY(l.admin3) = :location OR IDENTITY(l.admin4) = :location';
+            $place = $this->getEntityManager()->find(Location::class, $search->location);
             $queryBuilder
                 ->join('g.location', 'l')
-                ->andWhere('l.geonameId = :location OR IDENTITY(l.country) = :location OR IDENTITY(l.admin1) = :location'
-                    . ' OR IDENTITY(l.admin2) = :location OR IDENTITY(l.admin3) = :location OR IDENTITY(l.admin4) = :location')
                 ->setParameter('location', $search->location);
+            if (0 < $search->distance && null !== $place && 'A' !== $place->getFeatureClass() && null !== $place->getLatitude()) {
+                $queryBuilder
+                    ->andWhere($in . ' OR ST_Distance_Sphere(l.coordinates, ST_GeomFromText(:centerPoint, 0)) <= :radius')
+                    ->setParameter('centerPoint', \sprintf('POINT(%F %F)', $place->getLongitude(), $place->getLatitude()))
+                    ->setParameter('radius', $search->distance * 1000);
+            } else {
+                $queryBuilder->andWhere($in);
+            }
         }
 
         return $queryBuilder;

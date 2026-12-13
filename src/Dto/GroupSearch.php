@@ -12,6 +12,9 @@ readonly class GroupSearch
     /** Archived groups are renamed with this prefix for now. */
     public const string ARCHIVED_PREFIX = '[Archived]';
 
+    /** The distances a place can be widened by (km); 0: the place only */
+    public const array DISTANCES = [0, 10, 25, 50, 100];
+
     public const array ORDERS = [
         'nameasc', 'namedesc', 'membersasc', 'membersdesc', 'actasc', 'actdesc', 'createdasc', 'createddesc',
     ];
@@ -21,7 +24,10 @@ readonly class GroupSearch
         #[Assert\Length(max: 100)]
         public ?string $name = null,
         public ?int $category = null,
-        /** A geonames id: groups there or anywhere below it (a country finds the groups in its regions and places). */
+        /**
+         * A geonames id: groups there or anywhere below it (a country finds the groups in its regions and places); a
+         * place with a distance also finds those within it.
+         */
         public ?int $location = null,
         /** The location's name as picked, to show it again. */
         #[Assert\Length(max: 200)]
@@ -32,6 +38,9 @@ readonly class GroupSearch
         public int $page = 1,
         /** Only the archived groups (their name starts with "[Archived]"); otherwise they are left out. */
         public bool $archived = false,
+        /** km around a place (not a country or a region): its groups and those of the places around it; 0: the place only */
+        #[Assert\Choice(choices: self::DISTANCES)]
+        public int $distance = 0,
     ) {
     }
 
@@ -67,6 +76,7 @@ readonly class GroupSearch
             'order' => $order ?? $this->order,
             'page' => $page ?? $this->page,
             'archived' => $this->archived ? 1 : null,
+            'distance' => null !== $this->location && 0 < $this->distance ? $this->distance : null,
         ], static fn ($value) => null !== $value && '' !== $value);
     }
 }

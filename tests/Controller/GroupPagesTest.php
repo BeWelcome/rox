@@ -101,6 +101,39 @@ final class GroupPagesTest extends WebTestCase
         self::assertCount(0, $inIndonesia->filter('.p-group-card__name'));
     }
 
+    /**
+     * A place with a distance finds the groups of the places around it too (Seyssins the group of Grenoble), not those
+     * further away; without one only the place's own groups.
+     */
+    public function testAPlaceWithADistanceFindsTheGroupsAroundIt(): void
+    {
+        $germany = $this->entityManager->find(Location::class, self::GERMANY);
+        $place = static fn (int $id, string $name, float $latitude, float $longitude): Location => new Location()
+            ->setGeonameId($id)->setName($name)->setLatitude($latitude)->setLongitude($longitude)
+            ->setFeatureClass('P')->setFeatureCode('PPL')->setCountry($germany);
+        // Potsdam, about 27 km from Berlin; Hamburg, about 255 km
+        $potsdam = $place(2852458, 'Potsdam', 52.39886, 13.06566);
+        $hamburg = $place(2911298, 'Hamburg', 53.55073, 9.99302);
+        foreach ([$potsdam, $hamburg] as $location) {
+            if (null === $this->entityManager->find(Location::class, $location->getGeonameId())) {
+                $this->entityManager->persist($location);
+            }
+        }
+        $this->getGroup('Hiking Enthusiasts')->setLocation($this->entityManager->find(Location::class, self::BERLIN));
+        $this->entityManager->flush();
+
+        $placeOnly = $this->client->request('GET', '/groups/search', ['location' => 2852458, 'locationName' => 'Potsdam, Germany']);
+        self::assertCount(0, $placeOnly->filter('.p-group-card__name'));
+        self::assertSame(['+0 km Potsdam', '+10 km', '+25 km', '+50 km', '+100 km'], $placeOnly->filter('.p-groups__dist .dropdown-menu a')->each(static fn ($pill) => $pill->text()));
+
+        // +50 km in the distance menu searches again around the place
+        $nearby = $this->client->click($placeOnly->filter('.p-groups__dist .dropdown-menu a')->eq(3)->link());
+        self::assertSame(['Hiking Enthusiasts'], $nearby->filter('.p-group-card__name')->each(static fn ($link) => $link->text()));
+
+        $far = $this->client->request('GET', '/groups/search', ['location' => 2911298, 'distance' => 100]);
+        self::assertCount(0, $far->filter('.p-group-card__name'));
+    }
+
     public function testTheSearchOrdersByNumberOfMembers(): void
     {
         $crawler = $this->client->request('GET', '/groups/search', ['order' => 'membersdesc']);

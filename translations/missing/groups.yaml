@@ -482,3 +482,27 @@ group.type.empty:
   - 'Please choose who can join the group.'
   - 'Group form: no type (public, approval, invitation) is chosen.'
   - validators
+group.applicants.waiting:
+    - '{count, plural, one {One member asks to join} other {# members ask to join}}'
+    - 'Group overview, for its admins, the band with the members waiting for approval'
+group.applicants.review:
+    - 'Review requests'
+    - 'Group overview and top bar notifications, for a group''s admins, opens the requests to join the group'
+group.admin.members.banned:
+    - 'Banned'
+    - 'Group member administration, the members banned from the group or whose request was declined'
+group.admin.members.unban:
+    - 'Unban'
+    - 'Group member administration, the button that lifts a ban'
+group.admin.members.banned.hint:
+    - 'Unban makes them a member of the group again. Inviting a banned member lifts the ban too, they join when they accept.'
+    - 'Group member administration, under the banned members'
+group.member.unbanned:
+    - 'The ban is lifted, the member is in the group again.'
+    - 'Group member administration, message after an admin lifted a ban'
+group.invite.sent:
+    - 'You invited {username}. They join the group when they accept.'
+    - 'Group member administration, message after an admin invited a member. Keep {username}.'
+group.list.distance:
+    - 'Distance'
+    - 'Groups list, place filter, the name of the distance menu (read by screen readers)'

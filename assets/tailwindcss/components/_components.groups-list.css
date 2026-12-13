@@ -27,6 +27,10 @@ main:has(.p-groups) { background: #f4f4f5; }
 .p-groups__field input::placeholder { color: #94a3b8; }
 .p-groups__field input:focus { outline: none; }
 .p-groups__filters { display: flex; flex: none; align-items: center; gap: 0.5rem; }
+/* Search: an orange button at the end of the bar */
+.p-groups__go { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 0.45rem; height: 2.5rem; margin-left: 0.5rem; padding: 0 1.1rem; border: 0; border-radius: 999px; background: #f37000; color: #fff; font-size: 0.9375rem; font-weight: 700; white-space: nowrap; transition: background-color 0.15s ease; }
+.p-groups__go:hover, .p-groups__go:focus-visible { background: #d95f00; }
+.p-groups__go i, .p-groups__go svg { font-size: 0.85rem; }
 .p-groups__cat { padding-left: 0.75rem; border-left: 1px solid #e4e4e7; }
 .p-groups__filter { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.4rem; padding: 0 0.6rem; border: 0; border-radius: 999px; background: none; color: #334155; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
 .p-groups__filter:hover, .p-groups__filter[aria-expanded="true"] { background: #f4f4f5; }
@@ -75,6 +79,14 @@ main:has(.p-groups) { background: #f4f4f5; }
 .p-groups__order-btn { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.4rem; padding: 0 0.5rem; border: 0; border-radius: 999px; background: none; color: #0f172a; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
 .p-groups__order-btn:hover, .p-groups__order-btn[aria-expanded="true"] { background: #e4e4e7; }
 .p-groups__order-btn i, .p-groups__order-btn svg { color: #94a3b8; font-size: 0.8rem; }
+/* The distance around the searched place, first in the row: a bordered pill with a chevron, like a select */
+.p-groups__dist { flex: none; }
+.p-groups__dist + .p-groups__tabs { margin-right: auto; }
+.p-groups__dist-btn { display: inline-flex; align-items: center; gap: 0.45rem; height: 2.4rem; padding: 0 0.85rem; border: 1.5px solid #cbd5e1; border-radius: 999px; background: #fff; color: #0f172a; font-size: 0.875rem; font-weight: 700; white-space: nowrap; }
+.p-groups__dist-btn:hover, .p-groups__dist-btn[aria-expanded="true"] { border-color: #94a3b8; }
+.p-groups__dist-btn.is-on { border-color: #ea7a2e; background: #fff7ed; color: #c2410c; }
+.p-groups__dist-btn > i:first-child, .p-groups__dist-btn > svg:first-child { color: #ea7a2e; font-size: 0.85rem; }
+.p-groups__dist-btn .p-groups__caret { color: #64748b; font-size: 0.6rem; }
 
 /* The groups: white cards, three a row */
 .p-groups__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
@@ -143,6 +155,8 @@ main:has(.p-groups) { background: #f4f4f5; }
   .p-groups__field:focus-within { border-color: #fdba74; }
   .p-groups__filters { display: none; }
   .p-groups__sheet-open { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 3rem; height: 3rem; padding: 0; border: 1px solid #e4e4e7; border-radius: 50%; background: #fff; color: #334155; font-size: 0.95rem; }
+  .p-groups__go { width: 3rem; height: 3rem; margin-left: 0; padding: 0; }
+  .p-groups__go-text { display: none; }
   .p-groups__sheet-open.is-on::after { position: absolute; top: 0.55rem; right: 0.55rem; width: 0.5rem; height: 0.5rem; border: 2px solid #fff; border-radius: 50%; background: #f37000; content: ""; box-sizing: content-box; }
   /* The tabs scroll; the order stays on the right as an icon */
   .p-groups__bar { gap: 0.5rem; margin-bottom: 0.9rem; }
@@ -152,6 +166,8 @@ main:has(.p-groups) { background: #f4f4f5; }
   .p-groups__order-btn { justify-content: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid #e4e4e7; background: #fff; }
   .p-groups__order-btn > span { display: none; }
   .p-groups__order-btn i, .p-groups__order-btn svg { color: #334155; }
+  .p-groups__dist-btn { height: 2.25rem; padding: 0 0.7rem; font-size: 0.8125rem; }
+  .p-groups__dist + .p-groups__tabs { margin-right: -0.25rem; }
   /* The groups: a white list from edge to edge */
   .p-groups__list { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0 calc(-1 * var(--bs-gutter-x, 1.5rem) * 0.5); background: #fff; }
   .p-group-card,
@@ -184,10 +200,12 @@ main:has(.p-groups) { background: #f4f4f5; }
 .p-groups-sheet__chip input:focus-visible + span { outline: 2px solid #fdba74; outline-offset: 2px; }
 .p-groups-sheet__place { margin-bottom: 1.25rem; }
 .p-groups-sheet__place .p-groups__place-field { position: relative; }
-.p-groups-sheet__place .p-groups__place-field::before { position: absolute; top: 50%; left: 1rem; z-index: 2; width: 0.7rem; height: 0.95rem; margin-top: -0.475rem; background: #ea7a2e; content: ""; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath d='M215.7 499.2C267 435 384 279.4 384 192 384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2a24 24 0 0 0 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath d='M215.7 499.2C267 435 384 279.4 384 192 384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2a24 24 0 0 0 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.p-groups-sheet__place .p-groups__place-field::before { position: absolute; top: 1.5rem; left: 1rem; z-index: 2; width: 0.7rem; height: 0.95rem; margin-top: -0.475rem; background: #ea7a2e; content: ""; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath d='M215.7 499.2C267 435 384 279.4 384 192 384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2a24 24 0 0 0 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath d='M215.7 499.2C267 435 384 279.4 384 192 384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2a24 24 0 0 0 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .p-groups-sheet__place .o-input { width: 100%; height: 3rem; padding-left: 2.5rem; border-color: #e4e4e7; border-radius: 0.9rem; background: #f8fafc; font-size: 1rem; }
-/* The place's suggestions in the sheet: under the field, in the flow, so the sheet grows and scrolls with them */
-.p-groups .p-groups-sheet .auto-results-wrapper.auto-is-active { position: static; margin-top: 0.4rem; box-shadow: 0 0 0 1px #e4e4e7; }
+/* The place's suggestions in the sheet float above the field: the sheet sits at the bottom of the screen */
+/* while they show, the sheet doesn't clip them: they may rise above its top */
+.p-groups-sheet__panel:has(.auto-results-wrapper.auto-is-active) { overflow: visible; }
+.p-groups .p-groups-sheet .auto-results-wrapper.auto-is-active { top: auto; bottom: calc(100% + 0.4rem); z-index: 60; }
 .p-groups .p-groups-sheet .auto-results-wrapper ul { max-height: 40vh; }
 .p-groups-sheet__show { height: 3rem; border: 0; border-radius: 999px; background: #ea7a2e; color: #fff; font-size: 1rem; font-weight: 700; }
 .p-groups-sheet__show:hover { background: #d9661a; }

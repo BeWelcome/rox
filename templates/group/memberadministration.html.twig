@@ -36,7 +36,7 @@
     <div class="p-gmembers">
         <div class="p-gmembers__main">
             {% if applicants is not empty %}
-                <section class="p-group-panel p-gmembers__requests" aria-labelledby="p-gmembers-requests">
+                <section class="p-group-panel p-gmembers__requests" id="requests" aria-labelledby="p-gmembers-requests">
                     <h3 class="p-group-panel__title" id="p-gmembers-requests">{{ 'group.admin.members.requests'|trans }} <span class="p-group-panel__count">{{ applicants|length }}</span></h3>
                     <ul class="p-gmembers__list">
                         {% for membership in applicants %}
@@ -106,6 +106,24 @@
                             </li>
                         {% endfor %}
                     </ul>
+                </section>
+            {% endif %}
+
+            {# banned by an admin or with their request declined: Unban makes them a member again #}
+            {% if banned is not empty %}
+                <section class="p-group-panel" id="banned" aria-labelledby="p-gmembers-banned">
+                    <h3 class="p-group-panel__title" id="p-gmembers-banned">{{ 'group.admin.members.banned'|trans }} <span class="p-group-panel__count">{{ banned|length }}</span></h3>
+                    <ul class="p-gmembers__list">
+                        {% for membership in banned %}
+                            <li class="p-gmembers__row p-gmembers__row--compact">
+                                {{ admin.person(membership.member, null) }}
+                                <div class="p-gmembers__actions">
+                                    {{ admin.action('group_unbanmember', group, membership.member, 'unban', 'group.admin.members.unban', '', null) }}
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <p class="p-gmembers__hint">{{ 'group.admin.members.banned.hint'|trans }}</p>
                 </section>
             {% endif %}
         </aside>

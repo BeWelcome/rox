@@ -46,7 +46,7 @@
                 <details class="p-groups__place">
                     <summary class="p-groups__loc{{ _place ? ' is-on' }}">
                         <i class="fas fa-location-dot" aria-hidden="true"></i>
-                        <span>{{ _place ? 'group.list.near'|trans({place: _place}) : 'location'|trans }}</span>
+                        <span>{{ _place ? 'group.list.near'|trans({place: _place}) ~ (search.distance > 0 ? ' · ' ~ search.distance ~ ' km') : 'location'|trans }}</span>
                     </summary>
                     <div class="p-groups__place-panel js-groups-place-slot">
                         <div class="p-groups__place-field js-groups-place">
@@ -66,6 +66,10 @@
             </div>
             <button type="button" class="p-groups__sheet-open js-groups-sheet-open{{ _category or _place ? ' is-on' }}" aria-controls="groups-sheet" aria-expanded="false" aria-label="{{ 'group.list.filters'|trans }}">
                 <i class="fas fa-sliders" aria-hidden="true"></i>
+            </button>
+            {# Enter searches too; the button is for those who look for one #}
+            <button type="submit" class="p-groups__go" aria-label="{{ 'search'|trans }}">
+                <i class="fas fa-search" aria-hidden="true"></i><span class="p-groups__go-text">{{ 'search'|trans }}</span>
             </button>
         </div>
 
@@ -110,6 +114,7 @@
             </div>
         </div>
 
+        {% if search.distance > 0 %}<input type="hidden" name="distance" value="{{ search.distance }}">{% endif %}
         {% if tab != 'mine' %}<input type="hidden" name="order" value="{{ search.order }}">{% endif %}
         {% if tab == 'archived' %}<input type="hidden" name="archived" value="1">{% endif %}
     </form>
@@ -118,6 +123,22 @@
     {% endif %}
 
     <div class="p-groups__bar">
+        {# After a place search, first in the row: the place itself (+0 km) or also the groups around it #}
+        {% if _place and tab != 'subscriptions' %}
+            {% set _distanceQuery = search.toQuery(null, 1)|filter((value, key) => key not in ['distance', 'page']) %}
+            <div class="dropdown p-groups__dist">
+                <button type="button" class="p-groups__dist-btn{{ search.distance > 0 ? ' is-on' }}" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ 'group.list.distance'|trans }}">
+                    <i class="fas fa-location-dot" aria-hidden="true"></i>
+                    <span>+{{ search.distance }} km</span>
+                    <i class="fas fa-chevron-down p-groups__caret" aria-hidden="true"></i>
+                </button>
+                <div class="dropdown-menu p-groups__menu">
+                    {% for _km in constant('App\\Dto\\GroupSearch::DISTANCES') %}
+                        <a class="{{ _km == search.distance ? 'is-active' }}" href="{{ path('groups_search', _km > 0 ? _distanceQuery|merge({distance: _km}) : _distanceQuery) }}">+{{ _km }} km{% if _km == 0 %} <span>{{ _place }}</span>{% endif %}</a>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
         <nav class="p-groups__tabs">
             <a class="p-groups__tab{{ tab == 'mine' ? ' is-active' }}" href="{{ path('groups_mygroups') }}"{% if tab == 'mine' %} aria-current="page"{% endif %}>
                 {{ 'group.list.mine'|trans }} <span class="p-groups__count">{{ myCount }}</span>

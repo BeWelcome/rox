@@ -324,6 +324,51 @@ class NewMembersAndSubscriptionsTest extends WebTestCase
         self::assertStringContainsString($sent, $crawler->text());
     }
 
+    public function testTheWholeListCanBeSelected(): void
+    {
+        $this->client->loginUser($this->member('member-2'));
+
+        $this->client->request('GET', '/admin/newmembers/usernames', [], [], ['HTTP_ACCEPT' => 'application/json']);
+
+        $this->assertResponseIsSuccessful();
+        $usernames = json_decode((string) $this->client->getResponse()->getContent(), true)['usernames'];
+        self::assertContains('member-6', $usernames);
+
+        $this->client->loginUser($this->member('member-6'));
+        $this->client->request('GET', '/admin/newmembers/usernames');
+        $this->assertResponseStatusCodeSame(403);
+    }
+
+    /**
+     * The page sends a large selection in parts and asks for JSON; the last part adds the confirmation with the
+     * members of all parts.
+     */
+    public function testTheStandardGreetingIsSentInParts(): void
+    {
+        $this->client->loginUser($this->member('member-2'));
+        $token = $this->token($this->client->request('GET', '/admin/newmembers'));
+        $messages = $this->messagesTo($this->newMember);
+
+        $this->client->request('POST', '/admin/newmembers/greeting/local', [
+            '_token' => $token,
+            'usernames' => ['member-6'],
+            'subject' => 'Welcome',
+            'text' => 'Hi {username}',
+            'before' => 50,
+            'last' => 1,
+        ], [], ['HTTP_ACCEPT' => 'application/json']);
+
+        $this->assertResponseIsSuccessful();
+        $answer = json_decode((string) $this->client->getResponse()->getContent(), true);
+        self::assertSame(1, $answer['sent']);
+        self::assertSame('/admin/newmembers', $answer['redirect']);
+        self::assertSame($messages + 1, $this->messagesTo($this->newMember));
+
+        $crawler = $this->client->request('GET', '/admin/newmembers');
+        $sent = static::getContainer()->get(TranslatorInterface::class)->trans('admin.newmembers.bulk.sent.local', ['count' => 51]);
+        self::assertStringContainsString($sent, $crawler->text());
+    }
+
     public function testTheStandardGreetingNeedsMembersATextAndTheToken(): void
     {
         $this->client->loginUser($this->member('member-2'));

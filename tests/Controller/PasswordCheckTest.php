@@ -29,6 +29,18 @@ class PasswordCheckTest extends WebTestCase
         self::assertSame(4, json_decode((string) $client->getResponse()->getContent(), true)['score']);
     }
 
+    public function testTheSignupPasswordCanBeShown(): void
+    {
+        $client = static::createClient();
+
+        $crawler = $client->request('GET', '/signup');
+
+        $this->assertResponseIsSuccessful();
+        $toggle = $crawler->filter('.c-login-form__password input[type="password"] + .js-password-show-hide');
+        self::assertCount(1, $toggle);
+        self::assertNotEmpty($toggle->attr('aria-label'));
+    }
+
     public function testAPostWithoutFieldsScoresAnEmptyPassword(): void
     {
         $client = static::createClient();

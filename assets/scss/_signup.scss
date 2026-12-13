@@ -233,8 +233,6 @@
 
   &__login-link {
     flex: 1 1 auto;
-    display: flex;
-    align-items: center;
     margin: 0;
     line-height: 1.2;
     color: #6b7280;
@@ -243,6 +241,23 @@
 
     a {
       font-weight: 600;
+    }
+  }
+
+  // On phones: Join on the whole width, then "Already a member? Log in" on one centred line
+  @media (max-width: 576px) {
+    &__actions {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 0.85rem;
+    }
+
+    &__submit {
+      width: 100%;
+    }
+
+    &__login-link {
+      text-align: center;
     }
   }
 }

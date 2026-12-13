@@ -459,9 +459,6 @@ profile.active.month:
 profile.member.for:
     - 'Member for {duration}'
     - 'At the top of a profile: how long the person has been a member, e.g. "Member for 2 years"'
-profile.comment.answer.toggle:
-    - "{username}'s answer"
-    - Small button under a comment on the comments page of a profile that opens or folds the answer the member wrote back
 profile.setlocation.drag:
     - 'Pick your town above, then drag the pin to where you live'
     - Hint over the map of the "set location" page, the orange pin can be moved with the mouse or a finger
@@ -953,3 +950,12 @@ profile.edit.avatar.empty.hint:
 profile.edit.avatar.choose.first:
     - 'Choose a photo'
     - 'Profile picture editor, member without a picture yet: button in the empty frame that opens the file picker'
+notices.group.applicants.title:
+    - '{count, plural, one {A request to join your group} other {# requests to join your group}}'
+    - 'Top bar notifications, for a group''s admins, members asked to join the group'
+notices.group.applicants.text:
+    - '{count, plural, one {A member waits for your approval in {group}.} other {# members wait for your approval in {group}.}}'
+    - 'Top bar notifications, for a group''s admins, under the title; {group} is the group''s name'
+profile.comment.reply.toggle:
+    - "{username}'s comment"
+    - Small button under a comment on the comments page of a profile that opens or folds the comment the member wrote back. Keep {username}.

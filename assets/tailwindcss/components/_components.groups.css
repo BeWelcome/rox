@@ -87,6 +87,19 @@ a.p-group-head__place:hover span { color: #9a3412; }
 .p-group-panel__more, .p-group-panel__more:hover { color: #c2410c; font-size: 0.875rem; font-weight: 700; text-decoration: none; }
 .p-group-panel__empty { margin: 0; color: #64748b; font-size: 0.875rem; }
 .p-group-notice { color: #9a3412; background: #fff7ed; box-shadow: inset 0 0 0 1px #fed7aa; }
+/* the admins: members waiting for approval, a band to the member administration */
+.p-group-applicants,
+.p-group-applicants:hover { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; color: #9a3412; background: #fff7ed; box-shadow: inset 0 0 0 1px #fdba74; text-decoration: none; }
+.p-group-applicants:hover { background: #ffedd5; }
+.p-group-applicants__stack { display: flex; flex: none; align-items: center; padding-left: 0.5rem; }
+.p-group-applicants__stack img,
+.p-group-applicants__stack span { width: 2.25rem; height: 2.25rem; margin-left: -0.5rem; border: 2px solid #fff; border-radius: 50%; object-fit: cover; }
+.p-group-applicants__stack span { display: inline-flex; align-items: center; justify-content: center; background: #fed7aa; color: #9a3412; font-size: 0.75rem; font-weight: 700; }
+.p-group-applicants__text { display: flex; flex: 1; flex-direction: column; min-width: 12rem; }
+.p-group-applicants__text strong { color: #7c2d12; font-size: 0.9375rem; }
+.p-group-applicants__text span { overflow: hidden; color: #9a3412; font-size: 0.8125rem; text-overflow: ellipsis; white-space: nowrap; }
+.p-group-applicants__go { display: inline-flex; flex: none; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem; border-radius: 999px; background: #f37000; color: #fff; font-size: 0.875rem; font-weight: 700; }
+.p-group-applicants__go i, .p-group-applicants__go svg { font-size: 0.75rem; }
 
 /* the description next to the members, the admins and the member's tools */
 .p-group-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1rem; align-items: start; margin-bottom: 1rem; }

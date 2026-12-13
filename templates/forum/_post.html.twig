@@ -1,8 +1,9 @@
 {#
   One post of a thread. The first post is a big white card (photo with a ring, "Started the topic", its day and
   time, Reply and the number of replies under it); the others hang on the thread's line: the photo on the line,
-  a white card with the name, tags (Author, You), the time and who can see it if not everyone. On the right
-  Reply and a menu of what the viewer can do with it (link, edit their own, translate, report, moderate).
+  a white card with the name, tags (Author, You), the time and who can see it if not everyone. On the right a
+  menu of what the viewer can do with it (link, edit their own, translate, report, moderate); no Reply on each
+  post: a reply goes at the end of the thread, so only the thread's Reply buttons.
   The viewer's own posts are cream.
   replyUrl, replyTitle: Reply in the side panel, when the viewer may reply. replies: the number of replies.
   starter: the thread's oldest post (id, author id), or null.
@@ -59,11 +60,6 @@
                 {% endif %}
             </div>
             <div class="p-thread-post__tools">
-                {% if replyUrl|default(null) and not _starter %}
-                    <a class="p-thread-post__tool js-contact-open" href="{{ replyUrl }}" data-title="{{ replyTitle }}" aria-label="{{ 'forumreply'|trans }}">
-                        <i class="fas fa-reply" aria-hidden="true"></i>
-                    </a>
-                {% endif %}
                 {% if moderator %}
                     <a class="p-thread-post__tool p-mod-post-shield{{ selected|default(false) ? ' is-on' }}" href="{{ _panelUrl }}" data-moderate-post="{{ post.id }}" title="{{ 'forum.moderation.post.moderate'|trans }}" aria-label="{{ 'forum.moderation.post.moderate'|trans }}"{% if selected|default(false) %} aria-current="true"{% endif %}>
                         <i class="fas fa-shield-halved" aria-hidden="true"></i>

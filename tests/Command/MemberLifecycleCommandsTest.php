@@ -73,6 +73,26 @@ final class MemberLifecycleCommandsTest extends KernelTestCase
         self::assertCount(0, $this->mailsTo('member-5'));
     }
 
+    public function testSchedulingSuspendedMembersForDeletionRespectsTheBatchSize(): void
+    {
+        $this->setMember('member-4', MemberStatusType::SUSPENDED, lastActive: '-6 years', updated: '-3 months');
+        $this->setMember('member-5', MemberStatusType::SUSPENDED, lastActive: '-6 years', updated: '-3 months');
+        $this->connection->executeStatement(
+            "UPDATE member SET Reminders = 100 WHERE Username IN ('member-4', 'member-5')"
+        );
+        $this->removeComments('member-4', received: true, written: true);
+        $this->removeComments('member-5', received: true, written: true);
+
+        $this->execute('members:suspend:notification', ['batch-size' => 1]);
+
+        $statuses = [
+            $this->member('member-4')['Status'],
+            $this->member('member-5')['Status'],
+        ];
+        sort($statuses);
+        self::assertSame([MemberStatusType::ASKED_TO_LEAVE, MemberStatusType::SUSPENDED], $statuses);
+    }
+
     /**
      * A run finishes its batch however long it takes; one that starts meanwhile (the cron starts one every 30
      * minutes) ends at once and leaves the members to the run at work.
@@ -450,11 +470,14 @@ final class MemberLifecycleCommandsTest extends KernelTestCase
         return (int) $this->connection->lastInsertId();
     }
 
-    private function execute(string $command): string
+    /**
+     * @param array<string, mixed> $input
+     */
+    private function execute(string $command, array $input = []): string
     {
         static::getContainer()->get(EntityManagerInterface::class)->clear();
         $tester = new CommandTester(new Application(self::$kernel)->find($command));
-        self::assertSame(0, $tester->execute([]), $tester->getDisplay());
+        self::assertSame(0, $tester->execute($input), $tester->getDisplay());
 
         return $tester->getDisplay();
     }

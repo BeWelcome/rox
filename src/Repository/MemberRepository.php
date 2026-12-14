@@ -286,7 +286,7 @@ class MemberRepository extends ServiceEntityRepository implements UserLoaderInte
      *
      * @return int the number of members
      */
-    public function scheduleSuspendedMembersForDeletion(): int
+    public function scheduleSuspendedMembersForDeletion(int $limit): int
     {
         $ids = $this->createQueryBuilder('m')
             ->select('m.id')
@@ -301,6 +301,8 @@ class MemberRepository extends ServiceEntityRepository implements UserLoaderInte
             ->setParameter('suspendedAfterReminders', MembersSuspendCommand::REMINDERS_SUSPENDED)
             ->setParameter('twoMonthsAgo', new DateTime('-2 months'))
             ->setParameter('oneYearAgo', new DateTime('-1 year'))
+            ->orderBy('m.id', 'ASC')
+            ->setMaxResults($limit)
             ->getQuery()
             ->getSingleColumnResult();
 

@@ -79,7 +79,7 @@ class MembersSuspendCommand extends Command
     private function suspend(SymfonyStyle $io, int $batchSize): void
     {
         // the ones suspended in earlier runs first, so that a member suspended now gets the two months
-        $scheduled = $this->memberRepository->scheduleSuspendedMembersForDeletion();
+        $scheduled = $this->memberRepository->scheduleSuspendedMembersForDeletion($batchSize);
 
         $members = $this->memberRepository->findMembersToSuspend($batchSize);
         $deletionDate = new DateTime('+2 months');

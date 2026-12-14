@@ -74,10 +74,9 @@ RUN set -eux; \
 	\
 	apk del .build-deps
 
-# https://github.com/nodejs/docker-node/issues/1126
-RUN set -eux; \
-	echo "@edge http://nl.alpinelinux.org/alpine/edge/main" >> /etc/apk/repositories; \
-	apk add --no-cache yarn@edge
+# yarn comes from edge (https://github.com/nodejs/docker-node/issues/1126). It is installed only to build the
+# assets below and the dev stage, so production runs without node and yarn.
+RUN echo "@edge http://nl.alpinelinux.org/alpine/edge/main" >> /etc/apk/repositories
 
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 RUN export PATH="/usr/local/bin:$PATH"
@@ -135,10 +134,12 @@ RUN set -eux; \
 # prevent the reinstallation of node_modules at every changes in the source code
 COPY package.json yarn.lock webpack.config.js postcss.config.js tailwind.config.js tsconfig.json ./
 RUN set -eux; \
+	apk add --no-cache --virtual .assets-deps yarn@edge; \
 	yarn install --frozen-lock; \
 	yarn encore production --mode=production; \
 	rm -rf node_modules; \
-	yarn cache clean --force
+	yarn cache clean --force; \
+	apk del .assets-deps
 
 # do not use .env files in production
 COPY .env ./
@@ -201,6 +202,7 @@ RUN set -eux; \
 		gcompat \
 		bash \
 		nodejs \
+		yarn@edge \
 		procps; \
 	install-php-extensions xdebug
 

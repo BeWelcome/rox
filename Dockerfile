@@ -140,7 +140,7 @@ RUN set -eux; \
 	rm -rf node_modules; \
 	yarn cache clean --force; \
 	apk del yarn; \
-	! command -v node
+	if command -v node; then echo "node is still in the image" >&2; exit 1; fi
 
 # do not use .env files in production
 COPY .env ./

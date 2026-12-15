@@ -53,7 +53,9 @@ class MassmailController extends AbstractController
                         'unsubscribe_key' => 'ebe4add6264a01e54cb4f1bb774f36886bbf11d236f03444072760cf4ee3e2dd',
                     ]);
                 } catch (UntranslatedNewsletterException $exception) {
-                    $this->addFlash('error', sprintf('%s: %s', $member->getUsername(), $exception->getMessage()));
+                    $this->addFlash('error', htmlspecialchars(
+                        sprintf('%s: %s', $member->getUsername(), $exception->getMessage())
+                    ));
                 }
             }
 

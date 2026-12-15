@@ -95,7 +95,7 @@ class MassmailControllerTest extends TestCase
         $this->assertInstanceOf(RedirectResponse::class, $response);
         $this->assertSame(['ben'], $sent);
         $this->assertSame(
-            [['error', 'anna: No translation of "broadcast_title_x", the mail is not sent.']],
+            [['error', 'anna: No translation of &quot;broadcast_title_x&quot;, the mail is not sent.']],
             $flashes
         );
     }
@@ -115,5 +115,25 @@ class MassmailControllerTest extends TestCase
             $this->entityManager([$this->member('anna')]),
             $mailer
         );
+    }
+
+    public function testTheFlashEscapesHtmlFromTheNewsletterName(): void
+    {
+        $flashes = [];
+        $mailer = $this->createStub(Mailer::class);
+        $mailer->method('sendNewsletterEmail')->willThrowException(
+            new UntranslatedNewsletterException('No translation of "<b>news</b>", the mail is not sent.')
+        );
+
+        $this->controller($flashes)->testMassmailSending(
+            new Request(),
+            new Newsletter(),
+            $this->entityManager([$this->member('anna')]),
+            $mailer
+        );
+
+        $this->assertCount(1, $flashes);
+        $this->assertStringNotContainsString('<b>', $flashes[0][1]);
+        $this->assertStringContainsString('&lt;b&gt;news&lt;/b&gt;', $flashes[0][1]);
     }
 }

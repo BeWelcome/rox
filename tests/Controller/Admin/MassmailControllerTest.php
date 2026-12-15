@@ -6,9 +6,9 @@ use App\Controller\Admin\MassmailController;
 use App\Entity\Member;
 use App\Entity\Newsletter;
 use App\Exception\UntranslatedNewsletterException;
-use App\Repository\MemberRepository;
 use App\Service\Mailer;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\Persistence\ObjectRepository;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -55,7 +55,7 @@ class MassmailControllerTest extends TestCase
 
     private function entityManager(array $members): EntityManagerInterface
     {
-        $repository = $this->createStub(MemberRepository::class);
+        $repository = $this->createStub(ObjectRepository::class);
         $repository->method('findBy')->willReturn($members);
         $entityManager = $this->createStub(EntityManagerInterface::class);
         $entityManager->method('getRepository')->willReturn($repository);

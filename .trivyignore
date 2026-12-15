@@ -12,3 +12,8 @@ CVE-2026-86144
 # Track: https://pkgs.alpinelinux.org/packages?name=musl&branch=v3.24
 # Remove once Alpine 3.24 ships musl >= 1.2.6-r6, or Trivy stops reporting it for 1.2.6-r3.
 CVE-2026-107891
+# CVE-2026-140044: busybox, ssl_client 1.37.0-r32; Trivy expects 1.38.0-r9, the version that fixes it in Alpine edge.
+# Alpine 3.24 lists the CVE as fixed in 1.37.0-r32 (https://secdb.alpinelinux.org/v3.24/main.json), which the image has.
+# Track: https://pkgs.alpinelinux.org/packages?name=busybox&branch=v3.24
+# Remove once Alpine 3.24 ships busybox >= 1.38.0-r9, or Trivy stops reporting it for 1.37.0-r32.
+CVE-2026-140044

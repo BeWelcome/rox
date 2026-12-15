@@ -286,13 +286,13 @@
         <h4 class="homehfour">{{ 'landing.beinvolved.title' | trans }}<br/><span
             class="homesubt">{{ 'landing.beinvolved.donate' | trans }}</span></h4>
 
-        <p class="u-font-display u-text-center u-mb-16 u-font-300 u-text-18">{{ 'landing.beinvolved.goalfor' | trans }} {{ campaign.year }}
+        <p id="donation-goal" class="u-font-display u-text-center u-mb-16 u-font-300 u-text-18">{{ 'landing.beinvolved.goalfor' | trans }} {{ campaign.year }}
           - {{ campaign.year + 1 }}:
           <strong>€{{ campaign.yearNeeded }}</strong></p>
 
 			{% if campaign.yearDonated < campaign.yearNeeded %}
 				<div class="progress">
-            <div class="progress-bar" role="progressbar"
+            <div class="progress-bar" role="progressbar" aria-labelledby="donation-goal"
                style="width: {{ (campaign.yearDonated / campaign.yearNeeded) * 100 }}%;"
                aria-valuenow="{{ campaign.yearDonated }}" aria-valuemin="0"
                aria-valuemax="{{ campaign.yearNeeded }}"></div>
@@ -301,12 +301,12 @@
 				<div class="progress">
             <div class="progress-bar" role="progressbar"
                style="width: {{ (campaign.yearNeeded / campaign.yearDonated) * 100 }}%"
-               aria-valuenow="campaign.yearNeeded" aria-valuemin="0" aria-valuemax="campaign.yearDonated"
+               aria-valuenow="{{ campaign.yearNeeded }}" aria-valuemin="0" aria-valuemax="{{ campaign.yearDonated }}"
                title="{{ 'donation.needed'|trans }}"></div>
             <div class="progress-bar bg-success" role="progressbar"
                style="width: {{ ((campaign.yearDonated - campaign.yearNeeded) / campaign.yearDonated) * 100 }}%"
-               aria-valuenow="((campaign.yearDonated - campaign.yearNeeded) / campaign.yearDonated)"
-               aria-valuemin="0" aria-valuemax="100" title="{{ 'donation.additional'|trans }}"></div>
+               aria-valuenow="{{ campaign.yearDonated - campaign.yearNeeded }}"
+               aria-valuemin="0" aria-valuemax="{{ campaign.yearDonated }}" title="{{ 'donation.additional'|trans }}"></div>
 				</div>
 			{% endif %}
 

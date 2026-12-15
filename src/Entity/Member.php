@@ -3243,7 +3243,7 @@ class Member implements \Serializable, ObjectManagerAware, UserInterface, Passwo
     {
         $birthday = $this->getBirthdate();
 
-        return $birthday->diffInYears();
+        return (int) $birthday->diffInYears();
     }
 
     public function getAvatar(): string

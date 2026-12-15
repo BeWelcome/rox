@@ -74,11 +74,6 @@ RUN set -eux; \
 	\
 	apk del .build-deps
 
-# https://github.com/nodejs/docker-node/issues/1126
-RUN set -eux; \
-	echo "@edge http://nl.alpinelinux.org/alpine/edge/main" >> /etc/apk/repositories; \
-	apk add --no-cache yarn@edge
-
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 RUN export PATH="/usr/local/bin:$PATH"
 
@@ -134,11 +129,15 @@ RUN set -eux; \
 
 # prevent the reinstallation of node_modules at every changes in the source code
 COPY package.json yarn.lock webpack.config.js postcss.config.js tailwind.config.js tsconfig.json ./
+# yarn (and the nodejs it needs) only for the asset build, so production runs without them
 RUN set -eux; \
+	apk add --no-cache yarn; \
 	yarn install --frozen-lock; \
 	yarn encore production --mode=production; \
 	rm -rf node_modules; \
-	yarn cache clean --force
+	yarn cache clean --force; \
+	apk del yarn; \
+	if command -v node; then echo "node is still in the image" >&2; exit 1; fi
 
 # do not use .env files in production
 COPY .env ./
@@ -173,6 +172,8 @@ CMD ["php-fpm"]
 FROM nginx:${NGINX_VERSION}-alpine AS bewelcome_nginx
 
 COPY docker/nginx/conf.d/default.conf /etc/nginx/conf.d/default.conf
+# Sets the resolver of default.conf on engines other than Docker (Podman, Kubernetes)
+COPY docker/nginx/docker-entrypoint.d/ /docker-entrypoint.d/
 
 WORKDIR /srv/bewelcome/public
 
@@ -186,7 +187,7 @@ FROM bewelcome_php AS bewelcome_php_dev
 # build for production
 ARG NODE_ENV=production
 
-COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+COPY --from=docker.io/mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 
 # git and openssh-client are only needed in development (docker-entrypoint writes VERSION from
 # git outside prod; .git is not in the image). Keeping them out of the runtime image also keeps
@@ -201,6 +202,7 @@ RUN set -eux; \
 		gcompat \
 		bash \
 		nodejs \
+		yarn \
 		procps; \
 	install-php-extensions xdebug
 

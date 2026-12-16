@@ -157,7 +157,11 @@ class ConversationController extends AbstractController
     }
 
     /**
-     * @Route("/conversation/{id}/report", name="conversation_report_spam")
+     * @Route("/conversation/{id}/report", name="conversation_report_spam",
+     *     requirements={"id": "\d+"}
+     * )
+     *
+     * @IsGranted("CONVERSATION_VIEW", subject="message")
      */
     public function reportAsSpam(Request $request, Message $message): Response
     {
@@ -185,7 +189,11 @@ class ConversationController extends AbstractController
     }
 
     /**
-     * @Route("/conversation/{id}/nospam", name="conversation_mark_nospam")
+     * @Route("/conversation/{id}/nospam", name="conversation_mark_nospam",
+     *     requirements={"id": "\d+"}
+     * )
+     *
+     * @IsGranted("CONVERSATION_VIEW", subject="message")
      */
     public function unmarkAsSpam(Message $message): Response
     {

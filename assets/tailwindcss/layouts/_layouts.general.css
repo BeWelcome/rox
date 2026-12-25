@@ -7119,9 +7119,6 @@ body:has(.p-search) footer:has(#footer_content) { display: none; }
 .p-search-card__avatar .p-search-card__host--yes { background: #3fa75a; }
 .p-search-card__avatar .p-search-card__host--no { background: #94a3b8; }
 .p-search-card .p-search-card__about { display: -webkit-box; grid-area: about; margin: 1.1rem 0 0; overflow: hidden; color: #334155; font-size: 0.9375rem; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.p-search-card .p-search-card__occupation { grid-area: occupation; margin: 0.2rem 0 0; overflow: hidden; color: #c2410c; font-size: 0.9375rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.p-search-card__occupation i,
-.p-search-card__occupation svg { display: none; }
 .p-search-card__foot { display: flex; flex-wrap: wrap; grid-area: foot; align-items: center; gap: 0.35rem 1.5rem; margin-top: 0.35rem; color: #64748b; font-size: 0.9375rem; }
 .p-search-card__comments { display: none; }
 .p-search-card__activity { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.45rem; color: #64748b; }
@@ -7796,7 +7793,6 @@ legend.p-search-options__label { float: none; width: auto; padding: 0; }
   .p-search-card__who { font-size: 0.8125rem; }
   .p-search-card__username { display: none; }
   .p-search-card__avatar .p-search-card__host { right: -0.1rem; bottom: -0.1rem; width: 2rem; height: 2rem; font-size: 0.75rem; }
-  .p-search-card .p-search-card__occupation { margin-top: 0.15rem; }
   .p-search-card__meta { font-size: 0.875rem; }
   /* Phones: the flag says the country, the town alone fits on one line */
   .p-search-card__country,
@@ -14637,7 +14633,6 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .p-search-results .p-search-card__name,
   .p-search-results .p-search-card__name:hover { font-size: 1.15rem; }
   .p-search-results .p-search-card__username { font-size: 0.875rem; }
-  .p-search-results .p-search-card .p-search-card__occupation { margin-top: 0.1rem; font-size: 0.875rem; }
   .p-search-results .p-search-card__meta,
   .p-search-results .p-search-card__foot { margin-top: 0.15rem; font-size: 0.875rem; }
   .p-search-results .p-search-card .p-search-card__about { margin-top: 0.7rem; font-size: 0.875rem; line-height: 1.5; }
@@ -14650,7 +14645,6 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .p-search-results .p-search-card__avatar .p-search-card__host { width: 1.5rem; height: 1.5rem; font-size: 0.6rem; }
   .p-search-results .p-search-card__name,
   .p-search-results .p-search-card__name:hover { font-size: 1.05rem; }
-  .p-search-results .p-search-card .p-search-card__occupation { margin-top: 0.05rem; font-size: 0.8125rem; }
   .p-search-results .p-search-card__meta,
   .p-search-results .p-search-card__foot { margin-top: 0.1rem; font-size: 0.8125rem; }
   .p-search-results .p-search-card .p-search-card__about { margin-top: 0.6rem; font-size: 0.875rem; line-height: 1.45; }

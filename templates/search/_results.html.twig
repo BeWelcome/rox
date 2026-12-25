@@ -102,11 +102,11 @@
                 <span class="p-search-card__comments{% if commentCount %} has-comments{% endif %}">
                     <i class="fas fa-comments" aria-hidden="true"></i> {{ commentCount }} {{ 'search.preview.comments'|trans({ count: commentCount }) }}
                 </span>
-                {% if lastActive or (result.replyRate ?? null) is not null %}
+                {% if lastActive or (result.replyLevel ?? null) is not null %}
                 <span class="p-search-card__activity">
                     <i class="far fa-clock" aria-hidden="true"></i>
-                    {%- if (result.replyRate ?? null) is not null -%}
-                        {% include 'profile/_reply_rate.html.twig' with { percent: result.replyRate, variant: 'card' } %}
+                    {%- if (result.replyLevel ?? null) is not null -%}
+                        {% include 'profile/_reply_rate.html.twig' with { reply_level: result.replyLevel, variant: 'card' } %}
                         {%- if lastActive %}<span class="p-search-card__dot" aria-hidden="true">·</span>{% endif -%}
                     {%- endif -%}
                     {%- if lastActive %}

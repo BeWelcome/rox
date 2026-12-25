@@ -85,8 +85,8 @@
             </span>
         {% endif %}
         {# How often they answer requests (from 3 received, last 12 months) #}
-        {% set replyRate = member_reply_rate(member, '-12 months').shownPercentage %}
-        {% include 'profile/_reply_rate.html.twig' with { percent: replyRate, variant: 'chip' } %}
+        {% set replyLevel = member_reply_rate(member, '-12 months').shownLevel %}
+        {% include 'profile/_reply_rate.html.twig' with { reply_level: replyLevel, variant: 'chip' } %}
         {# The comments: the count of each quality, as on the cards of the list #}
         <div class="p-search-preview__quality{% if commentsTotal %} has-comments{% endif %}">
             {% for quality, icon in { positive: 'thumbs-up', neutral: 'minus', negative: 'thumbs-down' } %}
@@ -103,9 +103,9 @@
             <span class="visually-hidden">{{ commentsTotal }} {{ 'search.preview.comments'|trans({ count: commentsTotal }) }}</span>
         </div>
     </div>
-    {% if replyRate is not null %}
-        {# Phones: the sentence of the reply rate, a tooltip on a computer #}
-        <p class="p-search-preview__reply-note">{{ 'profile.reply.rate.sentence'|trans({ percent: replyRate }) }}</p>
+    {% if replyLevel is not null %}
+        {# Phones: the explanation of the reply rate, a tooltip on a computer #}
+        <p class="p-search-preview__reply-note">{{ 'profile.reply.level.sentence'|trans }}</p>
     {% endif %}
 
     {% if _leg %}

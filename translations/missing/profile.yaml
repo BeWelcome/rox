@@ -813,18 +813,21 @@ profile.in.language:
 profile.contact.conversation:
     - 'Conversation going on'
     - Line next to the Send button of a profile when a conversation with that member already exists, followed by the date of its last message
-profile.reply.rate:
-    - 'Replies to {percent}% of requests'
-    - Pill in the profile head on a computer, share of hosting requests and invitations the member answered in the last 12 months
-profile.reply.rate.short:
-    - '{percent}% reply'
-    - Short reply rate, on the search results and in the profile head on phones
-profile.reply.rate.label:
-    - 'reply rate'
-    - Small words under the percentage in the reply rate tile of the search preview
-profile.reply.rate.sentence:
-    - 'Replies to {percent}% of the hosting requests received in the last 12 months.'
-    - Explanation of the reply rate, a tooltip on a computer and a line under the tile of the search preview on phones
+profile.reply.level.usually:
+    - 'Usually responds'
+    - Reply rate of a member who answered 80% or more of the hosting requests and invitations received in the last 12 months (profile head, search results and preview)
+profile.reply.level.often:
+    - 'Often responds'
+    - Reply rate of a member who answered 50 to 79% of the hosting requests and invitations received in the last 12 months (profile head, search results and preview)
+profile.reply.level.sometimes:
+    - 'Sometimes responds'
+    - Reply rate of a member who answered 20 to 49% of the hosting requests and invitations received in the last 12 months (profile head, search results and preview)
+profile.reply.level.rarely:
+    - 'Rarely responds'
+    - Reply rate of a member who answered less than 20% of the hosting requests and invitations received in the last 12 months (profile head, search results and preview)
+profile.reply.level.sentence:
+    - 'Based on the hosting requests and invitations received in the last 12 months.'
+    - Explanation of the reply rate (Usually responds etc.), a tooltip on a computer and a line under the pill of the search preview on phones
 member.hosting.yes:
     - 'Can host'
     - Short hosting status of a member with a house icon (profile head, search preview, places), the member hosts

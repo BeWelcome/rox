@@ -9517,23 +9517,17 @@ main:has(.p-pro) { margin-top: 0 !important; background: #f4f5f7; }
 }
 .p-pro__place-text { min-width: 0; }
 .p-pro__trust .p-quality-pill { gap: 0.4rem; }
-/* Reply rate: a ring that fills up, the percentage and "reply" (profile/_reply_rate) */
-.c-reply-rate { --reply: #94a3b8; --reply-text: #475569; --reply-bg: #f1f5f9; position: relative; display: inline-flex; align-items: center; gap: 0.45rem; color: var(--reply-text); }
-.c-reply-rate--high { --reply: #43a047; --reply-text: #2f7a43; --reply-bg: #e3f7e8; }
-.c-reply-rate--mid { --reply: #f59e0b; --reply-text: #a16207; --reply-bg: #fef3c7; }
-.c-reply-ring { flex-shrink: 0; width: 1.15em; height: 1.15em; transform: rotate(-90deg); }
-.c-reply-ring circle { fill: none; stroke-width: 3; }
-.c-reply-ring__track { stroke: #e2e8f0; }
-.c-reply-ring__fill { stroke: var(--reply); stroke-linecap: round; }
+/* Reply rate: Usually, Often, Sometimes or Rarely responds, one colour per level (profile/_reply_rate) */
+.c-reply-rate { --reply-text: #475569; --reply-bg: #f1f5f9; position: relative; display: inline-flex; align-items: center; gap: 0.45rem; color: var(--reply-text); }
+.c-reply-rate--usually { --reply-text: #2f7a43; --reply-bg: #e3f7e8; }
+.c-reply-rate--often { --reply-text: #0f766e; --reply-bg: #dff5f1; }
+.c-reply-rate--sometimes { --reply-text: #a16207; --reply-bg: #fef3c7; }
+.c-reply-rate--rarely { --reply-text: #64748b; --reply-bg: #f1f5f9; }
+.c-reply-rate > i,
+.c-reply-rate > svg { flex-shrink: 0; font-size: 0.8em; }
 .c-reply-rate--card strong { color: var(--reply-text); font-weight: 700; }
 .c-reply-rate--pill { padding: 0.45rem 1rem; border-radius: 999px; background: var(--reply-bg); font-size: 1rem; font-weight: 700; white-space: nowrap; }
-.c-reply-rate--pill .c-reply-ring { width: 1.35em; height: 1.35em; }
-.c-reply-rate__short { display: none; }
-.c-reply-rate--chip { padding: 0.4rem 0.85rem 0.4rem 0.45rem; border-radius: 999px; background: var(--reply-bg); color: var(--reply-text); font-size: 0.9375rem; font-weight: 700; white-space: nowrap; }
-.c-reply-rate__gauge { position: relative; display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; }
-.c-reply-rate__gauge .c-reply-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
-.c-reply-rate__gauge > i,
-.c-reply-rate__gauge > svg:not(.c-reply-ring) { color: #475569; font-size: 0.6rem; }
+.c-reply-rate--chip { padding: 0.4rem 0.85rem; border-radius: 999px; background: var(--reply-bg); color: var(--reply-text); font-size: 0.9375rem; font-weight: 700; white-space: nowrap; }
 /* Search preview: hosting, reply rate and comments as one row of small pills */
 .p-search-preview__chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.95rem; border-radius: 999px; background: #f1f5f9; color: #475569; font-size: 0.9375rem; font-weight: 700; white-space: nowrap; }
 .p-search-preview__chip--host-yes { background: #e3f7e8; color: #2f7a43; }
@@ -9551,8 +9545,6 @@ main:has(.p-pro) { margin-top: 0 !important; background: #f4f5f7; }
 }
 @media (max-width: 767.98px) {
   .c-reply-rate--pill { padding: 0.4rem 0.85rem; font-size: 0.9375rem; }
-  .c-reply-rate--pill .c-reply-rate__long { display: none; }
-  .c-reply-rate--pill .c-reply-rate__short { display: inline; }
 }
 .p-pro__trust .p-quality-pill__item { padding: 0.3rem 0.75rem; }
 /* The language switch under the actions, on the right */
@@ -14012,7 +14004,6 @@ a.c-home-trip__name:hover { color: #c2410c; }
 .p-pro__trust .p-pro__hosting + .p-quality-pill { padding-left: 0.75rem; }
 .p-pro__trust .p-quality-pill { gap: 0.3rem; }
 .p-pro__trust .c-reply-rate--pill { gap: 0.35rem; padding: 0.3rem 0.85rem; font-size: 0.875rem; }
-.p-pro__trust .c-reply-rate--pill .c-reply-ring { width: 1.15em; height: 1.15em; }
 .p-pro__trust .p-quality-pill__item { gap: 0.25rem; padding: 0.2rem 0.6rem; font-size: 0.8125rem; }
 @media (max-width: 767.98px) {
   .p-pro__trust .p-pro__hosting + .p-quality-pill { padding-left: 0; }
@@ -14674,10 +14665,7 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* Search preview drawer: Can host and the reply rate smaller and the same height, on every screen */
 .p-search-preview__tiles .p-search-preview__chip,
 .p-search-preview__tiles .c-reply-rate--chip { box-sizing: border-box; height: 1.9rem; padding: 0 0.75rem; font-size: 0.8125rem; line-height: 1; }
-.p-search-preview__tiles .c-reply-rate--chip { gap: 0.35rem; padding-left: 0.3rem; }
-.p-search-preview__tiles .c-reply-rate--chip .c-reply-rate__gauge { width: 1.3rem; height: 1.3rem; }
-.p-search-preview__tiles .c-reply-rate--chip .c-reply-rate__gauge > i,
-.p-search-preview__tiles .c-reply-rate--chip .c-reply-rate__gauge > svg:not(.c-reply-ring) { font-size: 0.5rem; }
+.p-search-preview__tiles .c-reply-rate--chip { gap: 0.35rem; }
 
 /* Home hello card on phones: Not hosting smaller and on one line */
 @media (max-width: 767.98px) {

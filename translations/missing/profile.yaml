@@ -827,7 +827,7 @@ profile.reply.level.rarely:
     - Reply rate of a member who answered less than 20% of the hosting requests and invitations received in the last 12 months (profile head, search results and preview)
 profile.reply.level.sentence:
     - 'Based on the hosting requests and invitations received in the last 12 months.'
-    - Explanation of the reply rate (Usually responds etc.), a tooltip on a computer and a line under the pill of the search preview on phones
+    - Explanation of the reply rate (Usually responds etc.), a tooltip on a computer
 member.hosting.yes:
     - 'Can host'
     - Short hosting status of a member with a house icon (profile head, search preview, places), the member hosts

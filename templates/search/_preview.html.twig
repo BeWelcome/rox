@@ -103,10 +103,6 @@
             <span class="visually-hidden">{{ commentsTotal }} {{ 'search.preview.comments'|trans({ count: commentsTotal }) }}</span>
         </div>
     </div>
-    {% if replyLevel is not null %}
-        {# Phones: the explanation of the reply rate, a tooltip on a computer #}
-        <p class="p-search-preview__reply-note">{{ 'profile.reply.level.sentence'|trans }}</p>
-    {% endif %}
 
     {% if _leg %}
         {% set _lookingForHost = constant('App\\Doctrine\\LegOptionsType::LOOKING_FOR_HOST') in _leg.options %}

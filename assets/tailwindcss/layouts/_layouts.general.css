@@ -9532,15 +9532,11 @@ main:has(.p-pro) { margin-top: 0 !important; background: #f4f5f7; }
 .p-search-preview__chip--host-yes { background: #e3f7e8; color: #2f7a43; }
 .p-search-preview__tiles .p-search-preview__quality { border: 0; background: transparent; }
 .p-search-preview__tiles { flex-wrap: wrap; }
-.p-search-preview__reply-note { display: none; margin: 0.6rem 0 0; color: #64748b; font-size: 0.875rem; }
 /* The sentence as a tooltip, on screens with a mouse */
 @media (hover: hover) {
   .c-reply-rate[data-tip] { cursor: help; }
   .c-reply-rate[data-tip]::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 0.5rem); left: 50%; z-index: 30; width: max-content; max-width: 16rem; padding: 0.5rem 0.75rem; border-radius: 0.6rem; background: #0f172a; color: #fff; font-size: 0.8125rem; font-weight: 500; line-height: 1.35; text-align: center; white-space: normal; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.2); opacity: 0; pointer-events: none; transform: translate(-50%, 0.25rem); transition: opacity 0.15s ease, transform 0.15s ease; }
   .c-reply-rate[data-tip]:hover::after { opacity: 1; transform: translate(-50%, 0); }
-}
-@media (hover: none) {
-  .p-search-preview__reply-note { display: block; }
 }
 @media (max-width: 767.98px) {
   .c-reply-rate--pill { padding: 0.4rem 0.85rem; font-size: 0.9375rem; }

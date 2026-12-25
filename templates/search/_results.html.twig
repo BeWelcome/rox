@@ -67,7 +67,8 @@
             </div>
 
             {# Comments: a small pill at the top right on phones, a line at the bottom on larger screens. #}
-            {# With comments: the count of each quality (only the non-zero ones), as on the profile tab. #}
+            {# The count of each quality (only the non-zero ones), as on the profile tab; nothing without comments. #}
+            {% if commentCount %}
             {% set byQuality = { positive: result.positiveCount ?? 0, neutral: result.neutralCount ?? 0, negative: result.negativeCount ?? 0 } %}
             {% set hasQualities = commentCount and (byQuality.positive + byQuality.neutral + byQuality.negative) > 0 %}
             <span class="p-search-card__comments-pill{% if commentCount %} has-comments{% endif %}{% if hasQualities %} has-qualities{% endif %}">
@@ -85,15 +86,18 @@
                 {% endif %}
                 <span class="visually-hidden">{{ 'search.preview.comments'|trans({ count: commentCount }) }}</span>
             </span>
+            {% endif %}
 
             {% if aboutMe %}
                 <p class="p-search-card__about">{{ aboutMe|truncate(300) }}</p>
             {% endif %}
 
             <div class="p-search-card__foot">
-                <span class="p-search-card__comments{% if commentCount %} has-comments{% endif %}">
+                {% if commentCount %}
+                <span class="p-search-card__comments has-comments">
                     <i class="fas fa-comments" aria-hidden="true"></i> {{ commentCount }} {{ 'search.preview.comments'|trans({ count: commentCount }) }}
                 </span>
+                {% endif %}
                 {% if lastActive or (result.replyLevel ?? null) is not null %}
                 <span class="p-search-card__activity">
                     <i class="far fa-clock" aria-hidden="true"></i>

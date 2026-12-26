@@ -36,7 +36,8 @@
                     {# Gender and age as one small badge next to the name, coloured by gender. #}
                     {% set gender = member.isGenderVisible and member.gender in ['female', 'male', 'other'] ? member.gender : null %}
                     {% set age = member.isAgeVisible and member.age ? member.age : null %}
-                    {% if gender or age %}
+                    {# "Other" alone (no age) is not shown: a lone symbol says nothing #}
+                    {% if age or gender in ['female', 'male'] %}
                         <span class="p-search-card__who p-search-card__who--{{ gender ?: 'none' }}">
                             {%- if gender -%}
                                 <i class="fas {{ { female: 'fa-venus', male: 'fa-mars', other: 'fa-genderless' }[gender] }}" aria-hidden="true"></i>

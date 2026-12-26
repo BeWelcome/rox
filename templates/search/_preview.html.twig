@@ -62,7 +62,8 @@
         <div class="p-search-preview__names">
             <p class="p-search-preview__title">
                 <span class="p-search-preview__name" id="search-preview-title">{{ displayName }}</span>
-                {% if gender or age %}
+                {# "Other" alone (no age) is not shown: a lone symbol says nothing #}
+                {% if age or gender in ['female', 'male'] %}
                     <span class="p-search-card__who p-search-card__who--{{ gender ?: 'none' }}">
                         {%- if gender -%}
                             <i class="fas {{ { female: 'fa-venus', male: 'fa-mars', other: 'fa-genderless' }[gender] }}" aria-hidden="true"></i>

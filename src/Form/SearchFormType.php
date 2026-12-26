@@ -238,17 +238,19 @@ class SearchFormType extends AbstractType
                 'translation_domain' => 'messages',
             ])
             ->add('last_active', ChoiceType::class, [
-                'label' => 'search.filter.last.active',
+                // The search.filter.last.login.* keys: already translated ("Last activity", "1 month ago"...); the
+                // search.filter.last.active.* keys never were and showed as raw keys.
+                'label' => 'search.filter.last.login',
                 'autocomplete' => true,
                 'plugins' => [],
                 'choices' => [
-                    'search.filter.last.active.1month' => 1,
-                    'search.filter.last.active.2months' => 2,
-                    'search.filter.last.active.3months' => 3,
-                    'search.filter.last.active.6months' => 6,
-                    'search.filter.last.active.year' => 12,
-                    'search.filter.last.active.2years' => 24,
-                    'search.filter.last.active.all' => 2400,
+                    'search.filter.last.login.1month' => 1,
+                    'search.filter.last.login.2months' => 2,
+                    'search.filter.last.login.3months' => 3,
+                    'search.filter.last.login.6months' => 6,
+                    'search.filter.last.login.year' => 12,
+                    'search.filter.last.login.2years' => 24,
+                    'search.filter.last.login.all' => 2400,
                 ],
                 'translation_domain' => 'messages',
             ])

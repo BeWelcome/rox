@@ -66,26 +66,10 @@
                 {% endif %}
             </div>
 
-            {# Comments: a small pill at the top right on phones, a line at the bottom on larger screens. #}
-            {# The count of each quality (only the non-zero ones), as on the profile tab; nothing without comments. #}
+            {# The number of comments in grey words on the name's line (at the end of the activity line on phones);
+               the split by quality is in the preview and on the profile #}
             {% if commentCount %}
-            {% set byQuality = { positive: result.positiveCount ?? 0, neutral: result.neutralCount ?? 0, negative: result.negativeCount ?? 0 } %}
-            {% set hasQualities = commentCount and (byQuality.positive + byQuality.neutral + byQuality.negative) > 0 %}
-            <span class="p-search-card__comments-pill{% if commentCount %} has-comments{% endif %}{% if hasQualities %} has-qualities{% endif %}">
-                {% if hasQualities %}
-                    {% for quality, icon in { positive: 'thumbs-up', neutral: 'minus', negative: 'thumbs-down' } %}
-                        {% if byQuality[quality] %}
-                            <span class="p-search-card__quality p-search-card__quality--{{ quality }}">
-                                <i class="fas fa-{{ icon }}" aria-hidden="true"></i> {{ byQuality[quality] }}
-                                <span class="visually-hidden">{{ ('comment.quality.' ~ quality)|trans|striptags }}</span>
-                            </span>
-                        {% endif %}
-                    {% endfor %}
-                {% else %}
-                    <i class="fas fa-comments" aria-hidden="true"></i> {{ commentCount }}
-                {% endif %}
-                <span class="visually-hidden">{{ 'search.preview.comments'|trans({ count: commentCount }) }}</span>
-            </span>
+                <span class="p-search-card__count">{{ 'search.card.comments'|trans({ count: commentCount }) }}</span>
             {% endif %}
 
             {% if aboutMe %}
@@ -93,12 +77,7 @@
             {% endif %}
 
             <div class="p-search-card__foot">
-                {% if commentCount %}
-                <span class="p-search-card__comments has-comments">
-                    <i class="fas fa-comments" aria-hidden="true"></i> {{ commentCount }} {{ 'search.preview.comments'|trans({ count: commentCount }) }}
-                </span>
-                {% endif %}
-                {% if lastActive or (result.replyLevel ?? null) is not null %}
+                {% if lastActive or (result.replyLevel ?? null) is not null or commentCount %}
                 <span class="p-search-card__activity">
                     <i class="far fa-clock" aria-hidden="true"></i>
                     {%- if (result.replyLevel ?? null) is not null -%}
@@ -109,6 +88,10 @@
                         {# A dot, green when active in the last month #}
                         <span class="p-search-card__online{{ activityDays <= 30 ? ' is-recent' : '' }}" aria-hidden="true"></span>
                         <span><strong>{{ lastActive }}</strong></span>
+                    {%- endif -%}
+                    {#- Phones: the number of comments ends this line, the name keeps the whole first line -#}
+                    {%- if commentCount -%}
+                        <span class="p-search-card__count-line">{% if lastActive or (result.replyLevel ?? null) is not null %}<span class="p-search-card__dot" aria-hidden="true">·</span> {% endif %}{{ 'search.card.comments'|trans({ count: commentCount }) }}</span>
                     {%- endif -%}
                 </span>
                 {% endif %}

@@ -9538,9 +9538,9 @@ main:has(.p-pro) { margin-top: 0 !important; background: #f4f5f7; }
 .p-pro__trust .p-quality-pill { gap: 0.4rem; }
 /* Reply rate: Usually, Often, Sometimes or Rarely responds, one colour per level (profile/_reply_rate) */
 .c-reply-rate { --reply-text: #475569; --reply-bg: #f1f5f9; position: relative; display: inline-flex; align-items: center; gap: 0.45rem; color: var(--reply-text); }
-.c-reply-rate--usually { --reply-text: #2f7a43; --reply-bg: #e3f7e8; }
-.c-reply-rate--often { --reply-text: #0f766e; --reply-bg: #dff5f1; }
-.c-reply-rate--sometimes { --reply-text: #a16207; --reply-bg: #fef3c7; }
+.c-reply-rate--usually { --reply-text: #c2410c; --reply-bg: #fff1e6; }
+.c-reply-rate--often { --reply-text: #a0522d; --reply-bg: #fbeee4; }
+.c-reply-rate--sometimes { --reply-text: #86654f; --reply-bg: #f5eee9; }
 .c-reply-rate--rarely { --reply-text: #64748b; --reply-bg: #f1f5f9; }
 .c-reply-rate > i,
 .c-reply-rate > svg { flex-shrink: 0; font-size: 0.8em; }

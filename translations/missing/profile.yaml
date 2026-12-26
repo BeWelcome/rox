@@ -456,6 +456,9 @@ profile.active.week:
 profile.active.month:
     - 'Active this month'
     - Label at the top of a profile when the member logged in during the last 30 days
+profile.active.ago:
+    - 'Active {ago}'
+    - Last activity of a member longer than a month ago (profile, search results and preview); {ago} is a time such as 2 months ago or 1 year ago
 profile.member.for:
     - 'Member for {duration}'
     - 'At the top of a profile: how long the person has been a member, e.g. "Member for 2 years"'

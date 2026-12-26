@@ -169,7 +169,7 @@
             {% elseif _days <= 30 %}
               {{ 'profile.active.month'|trans }}
             {% else %}
-              {{ 'profile.last.activity'|trans }} {{ lastActivity.diffForHumans }}
+              {{ 'profile.active.ago'|trans({ ago: lastActivity.diffForHumans }) }}
             {% endif %}
             {%- if admin %} ({{ lastActivity|format_datetime() }}){% endif -%}
           </span>

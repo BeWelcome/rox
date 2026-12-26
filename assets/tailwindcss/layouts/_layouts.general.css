@@ -7826,7 +7826,6 @@ legend.p-search-options__label { float: none; width: auto; padding: 0; }
   .p-search-card__country,
   .p-pro__country-part { display: none; }
   .p-search-card__foot { align-self: start; margin-top: 0.3rem; font-size: 0.875rem; }
-  .p-search-card__login-label { display: none; }
   .p-search-card .p-search-card__about { margin-top: 0.85rem; }
   .p-search-card__comments-pill { margin-left: 0.5rem; padding: 0.3rem 0.7rem; }
   .p-search-card__quality { font-size: 0.8125rem; }

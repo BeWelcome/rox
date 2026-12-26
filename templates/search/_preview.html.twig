@@ -36,7 +36,7 @@
    (the sign-up date when the member never logged in). #}
 {% set _activity = member.lastActive ?: member.created %}
 {% set activityDays = _activity ? _activity.diffInDays() : null %}
-{% set lastActive = _activity ? (activityDays <= 7 ? 'profile.active.week'|trans : (activityDays <= 30 ? 'profile.active.month'|trans : _activity.diffForHumans)) : null %}
+{% set lastActive = _activity ? (activityDays <= 7 ? 'profile.active.week'|trans : (activityDays <= 30 ? 'profile.active.month'|trans : 'profile.active.ago'|trans({ ago: _activity.diffForHumans }))) : null %}
 
 {# The profile picture large across the top, as on the profile page on phones; a click shows it in the photo
    viewer (preview.js). Without a picture the small round placeholder stays next to the name. #}
@@ -80,7 +80,7 @@
     <p class="p-search-preview__activity">
         {%- if lastActive -%}
             <span class="p-search-card__online{{ activityDays <= 30 ? ' is-recent' : '' }}" aria-hidden="true"></span>
-            <span>{% if activityDays > 30 %}{{ 'profile.last.activity'|trans|trim(': ') }} {% endif %}{{ lastActive }}</span>
+            <span>{{ lastActive }}</span>
             <span class="p-search-card__dot" aria-hidden="true">·</span>
         {%- endif -%}
         <span>{{ 'search.member.duration'|trans({ duration: member.created.diffForHumans({ syntax: 1 }) }) }}</span>

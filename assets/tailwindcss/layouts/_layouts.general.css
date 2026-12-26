@@ -9705,7 +9705,7 @@ a.p-pro__tile--comments:hover { border-color: #e2e8f0; background: #f8fafc; }
 .p-pro-hostbar > .p-pro-hostbar__seg:first-child { border-radius: 999px 2px 2px 999px; }
 .p-pro-hostbar > .p-pro-hostbar__seg:not(:first-child):not(:last-child) { border-radius: 2px; }
 .p-pro-hostbar > .p-pro-hostbar__seg:last-child { border-radius: 2px 999px 999px 2px; }
-.p-pro-hostbar__seg.is-on { background: color-mix(in srgb, #d4844c calc(var(--step) * 10%), #f4bf80); }
+.p-pro-hostbar__seg.is-on { background: color-mix(in srgb, #2e7d32 calc(var(--step) * 10%), #a5d6a7); }
 
 /* Facts card, first on the profile tab: label on the left, value on the right */
 .p-pro-card.p-pro-facts { padding-top: 0.4rem; padding-bottom: 1rem; }
@@ -9758,7 +9758,7 @@ a.p-pro__tile--comments:hover { border-color: #e2e8f0; background: #f8fafc; }
 /* Icons on the left: the Font Awesome svg would otherwise stretch to the tile width, its glyph centred. */
 .p-pro-stat > i,
 .p-pro-stat > svg { align-self: flex-start; width: auto; height: 1em; margin: 0 0 0.35rem; color: #64748b; font-size: 0.9rem; }
-.p-pro-stat > .p-pro-stat__icon--star { color: #ea7a2e; }
+.p-pro-stat > .p-pro-stat__icon--star { color: #43a047; }
 .p-pro-stat__label { color: #64748b; font-size: 0.75rem; }
 .p-pro-stat__value { color: #0f172a; font-size: 0.9375rem; font-weight: 700; }
 .p-pro-stat__value::first-letter { text-transform: uppercase; }
@@ -11355,7 +11355,7 @@ body.is-embedded { background: #fff; }
 .p-pe-tile--location.is-todo { border-color: #fbc99f; background: #fff7ed; }
 .p-pe-tile--location.is-todo .p-pe-tile__icon, .p-pe-tile--location.is-todo .p-pe-tile__value { color: #c2410c; }
 a.p-pe-tile:hover { border-color: #fbc99f; }
-.p-pe-tile--interest .p-pe-tile__icon { color: #e8772e; }
+.p-pe-tile--interest .p-pe-tile__icon { color: #43a047; }
 .is-not-hosting .js-pe-hosting-only { opacity: 0.45; pointer-events: none; }
 .p-pe-stepper { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.1rem; }
 .p-pe-stepper__btn { display: inline-flex; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; padding: 0; border: 1px solid #e2e8f0; border-radius: 50%; background: #fff; color: #334155; font-size: 0.65rem; cursor: pointer; }
@@ -11465,7 +11465,8 @@ a.p-pe-tile:hover { border-color: #fbc99f; }
 .p-pe-tile__value.is-empty { color: #94a3b8; }
 .p-pe-interest__bar { display: flex; gap: 0.2rem; width: 100%; margin-top: 0.4rem; }
 .p-pe-interest__seg { flex: 1; height: 0.4rem; border-radius: 999px; background: #e5e7eb; }
-.p-pe-interest__seg.is-on, .p-pe-interest-pop__step.is-on { background: color-mix(in srgb, #d4844c calc(var(--step) * 10%), #f4bf80); }
+/* Hosting interest in the green of "Yes, be welcome": light to strong */
+.p-pe-interest__seg.is-on, .p-pe-interest-pop__step.is-on { background: color-mix(in srgb, #2e7d32 calc(var(--step) * 10%), #a5d6a7); }
 
 .p-pe-interest-pop { position: absolute; top: calc(100% + 0.75rem); right: 0; z-index: 20; width: min(24rem, calc(100vw - 2rem)); padding: 1.25rem 1.25rem 1.1rem; border: 1px solid #eef2f6; border-radius: 1.1rem; background: #fff; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16); cursor: default; }
 .p-pe-interest-pop[hidden] { display: none; }
@@ -11479,7 +11480,7 @@ a.p-pe-tile:hover { border-color: #fbc99f; }
 .p-pe-interest-pop__steps { display: flex; align-items: flex-end; gap: 0.35rem; height: 5.5rem; }
 .p-pe-interest-pop__step { flex: 1; height: calc(2.6rem + var(--step) * 0.29rem); padding: 0; border: 0; border-radius: 0.55rem; background: #e9ebef; cursor: pointer; transition: background-color 0.12s ease; }
 .p-pe-interest-pop__step:hover:not(.is-on) { background: #dde1e7; }
-.p-pe-interest-pop__step.is-picked { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #e8772e; }
+.p-pe-interest-pop__step.is-picked { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #2e7d32; }
 .p-pe-interest-pop__scale { display: flex; justify-content: space-between; margin-top: 0.6rem; color: #64748b; font-size: 0.8125rem; font-weight: 600; }
 .p-pe-interest-pop__foot { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
 .p-pe-interest-pop__unset { padding: 0.3rem 0; border: 0; background: none; color: #64748b; font-size: 0.875rem; font-weight: 600; cursor: pointer; }

@@ -7082,7 +7082,7 @@ body:has(.p-search) footer:has(#footer_content) { display: none; }
 .p-search-card__meta { grid-area: meta; margin: 0.2rem 0 0; overflow: hidden; color: #64748b; font-size: 0.9375rem; text-overflow: ellipsis; white-space: nowrap; }
 .p-search-card__meta i,
 .p-search-card__meta svg { margin-right: 0.2rem; color: #f37000; }
-/* Gender and age: one small badge next to the name, tinted by gender. */
+/* Gender and age: one small neutral grey badge next to the name, the same for every gender (beta feedback: no pink and blue). */
 .p-search-card__who {
   display: inline-flex;
   align-self: center;
@@ -7096,9 +7096,8 @@ body:has(.p-search) footer:has(#footer_content) { display: none; }
   font-weight: 700;
   line-height: 1.4;
 }
-.p-search-card__who--female { background: #fce7f3; color: #be185d; }
-.p-search-card__who--male { background: #e0f2fe; color: #0369a1; }
-.p-search-card__who--other { background: #ede9fe; color: #6d28d9; }
+.p-search-card__who i,
+.p-search-card__who svg { color: #475569; }
 /* Hosting: a round tinted icon at the top right on larger screens, next to the name on phones. */
 .p-search-card__head .p-search-card__host { display: none; }
 .p-search-card__host { display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; }
@@ -11603,9 +11602,7 @@ a.p-pe-tile:hover { border-color: #fbc99f; }
 .p-pe-account__value { overflow: hidden; color: #0f172a; font-size: 0.95rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 .p-pe-account__value.is-empty { color: #cbd5e1; }
 .p-pe-account__extra { margin-left: 0.25rem; color: #94a3b8; font-size: 0.8125rem; font-weight: 500; }
-.p-pe-account__pill { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: #e0e7ff; color: #3730a3; font-size: 0.85rem; }
-.p-pe-account__pill--female { background: #fce7f3; color: #9d174d; }
-.p-pe-account__pill--other { background: #f1f5f9; color: #334155; }
+.p-pe-account__pill { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: #eef2f7; color: #334155; font-size: 0.85rem; }
 .p-pe-account__pill i, .p-pe-account__pill svg { font-size: 0.75rem; }
 .p-pe-account__seen { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 2.2rem; height: 2.2rem; padding: 0; border: 0; border-radius: 50%; background: #eef1f5; color: #64748b; font-size: 0.85rem; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
 button.p-pe-account__seen:hover { background: #e2e8f0; }
@@ -11691,8 +11688,6 @@ svg.p-pe-account__eye-on, svg.p-pe-account__eye-off { display: none; }
 .p-sf .p-pill-option__label:hover { border-color: #cbd5e1; background: #fff; }
 .p-sf .p-pill-option__input:checked + .p-pill-option__label { border-color: #f37000; background: #fff7ed; box-shadow: none; color: #9a3412; }
 .p-sf .p-pill-option__input:checked + .p-pill-option__label .p-pill-option__icon { background: #f37000; color: #fff; }
-.p-sf-gender--male { color: #3730a3; }
-.p-sf-gender--female { color: #9d174d; }
 
 /* Mother tongues: the chips picked, above the search */
 .p-sf-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.75rem; }

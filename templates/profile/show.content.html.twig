@@ -7,6 +7,7 @@
 {% set address = member.activeAddress %}
 {% set profileTranslation = translated_fields[profile_language] ?? [] %}
 {% set aboutMe = profileTranslation['AboutMe'] ?? '' %}
+{% set occupation = (profileTranslation['Occupation'] ?? '')|striptags|trim %}
 {% set offerHosts = profileTranslation['OfferHosts'] ?? '' %}
 {% set interestFields = [
   {text: profileTranslation['Hobbies'] ?? '', label: 'profile.hobbies', icon: 'fa-person-hiking'},
@@ -44,8 +45,12 @@
 
       {# ── About me, and what the member can offer their hosts ── #}
       {% set spokenLanguages = member.levelLanguages %}
-      {% if aboutMe|length > 0 or offerHosts|length > 0 or spokenLanguages|length > 0 %}
+      {% if aboutMe|length > 0 or offerHosts|length > 0 or spokenLanguages|length > 0 or occupation %}
         <section class="p-pro-card">
+          {# The occupation, discreet, just above "About me" (as in the search preview) #}
+          {% if occupation %}
+            <p class="p-pro-occupation"><i class="fas fa-briefcase" aria-hidden="true"></i> <span class="visually-hidden">{{ 'profile.occupation'|trans({}, 'messages', profile_language) }}:</span> {{ occupation }}</p>
+          {% endif %}
           <div class="p-pro-card__head p-pro-about__head">
             <h2 class="p-pro-card__title">{{ 'profile.about.me'|trans({}, 'messages', profile_language)|raw }}</h2>
             {# Phones: how long they have been a member here, right of the title (no room on the facts line of the head) #}

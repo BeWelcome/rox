@@ -9606,7 +9606,9 @@ main:has(.p-pro) { margin-top: 0 !important; background: #f4f5f7; }
 .p-pro__place a:hover { text-decoration: underline; }
 .p-pro__place .p-pro__city { color: #0f172a; font-weight: 700; }
 .p-pro__place--empty { color: #94a3b8; }
-.p-pro__occupation { color: #9a3412; font-weight: 600; }
+.p-pro-occupation { display: flex; align-items: baseline; gap: 0.5rem; margin: 0 0 0.9rem; color: #64748b; font-size: 0.9375rem; font-weight: 400; overflow-wrap: anywhere; }
+.p-pro-occupation i,
+.p-pro-occupation svg { flex-shrink: 0; color: #94a3b8; font-size: 0.8125rem; }
 .p-pro .p-pro__activity { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.75rem; margin: 0.35rem 0 0; color: #64748b; font-size: 0.9375rem; }
 .p-pro .p-pro__meta { color: #334155; font-size: 1rem; }
 .p-pro__status { display: inline-flex; align-items: center; gap: 0.4rem; color: #475569; }

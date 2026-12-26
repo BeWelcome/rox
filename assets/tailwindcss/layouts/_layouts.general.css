@@ -7137,14 +7137,13 @@ body:has(.p-search) footer:has(#footer_content) { display: none; }
 .p-search-card__online { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: #cbd5e1; }
 .p-search-card__online.is-recent { background: #4cbb6c; }
 /* Comments: their number in grey words, on the right of the name's line */
-.p-search-card__count { display: inline-flex; grid-area: pill; align-self: center; align-items: center; gap: 0.3rem; margin-left: 0.75rem; color: #64748b; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
-.p-search-card__count { font-weight: 500; }
+/* The same neutral grey pill as the gender/age badge: the bubble and "4 comments", the bubble and the number on phones */
+.p-search-card__count { display: inline-flex; grid-area: pill; align-self: center; align-items: center; gap: 0.3rem; margin-left: 0.75rem; padding: 0.1rem 0.55rem; border-radius: 999px; background: #eef2f7; color: #334155; font-size: 0.875rem; font-weight: 700; line-height: 1.4; white-space: nowrap; }
 .p-search-card__count i,
-.p-search-card__count svg { color: #94a3b8; font-size: 0.85em; }
-.p-search-card__count > i, .p-search-card__count > svg, .p-search-card__count-num { display: none; }
+.p-search-card__count svg { color: #64748b; font-size: 0.85em; }
+.p-search-card__count-num { display: none; }
 @media (max-width: 767.98px) {
-  .p-search-card__count { font-weight: 600; }
-  .p-search-card__count > i, .p-search-card__count > svg { display: inline-block; }
+  .p-search-card__count { font-size: 0.8125rem; }
   .p-search-card__count-num { display: inline; }
   .p-search-card__count-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
@@ -14663,7 +14662,6 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .p-search-results .p-search-card__meta,
   .p-search-results .p-search-card__foot { margin-top: 0.1rem; font-size: 0.8125rem; }
   .p-search-results .p-search-card .p-search-card__about { margin-top: 0.6rem; font-size: 0.875rem; line-height: 1.45; }
-  .p-search-results .p-search-card__count { font-size: 0.8125rem; }
 }
 
 /* Trip panel: Meet locals as an orange note: info icon and the sentence */

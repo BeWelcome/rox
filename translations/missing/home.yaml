@@ -90,10 +90,10 @@ frontpage.how.title:
     - Front page, title of the five steps
 frontpage.how.hosting:
     - 'Hosting'
-    - Front page, drawing of the map search, filter for members who host
-frontpage.how.search:
-    - 'Search the map'
-    - Front page, step 1 title
+    - Front page, drawing of the member search, filter for members who host
+frontpage.how.search.members:
+    - 'Search members'
+    - Front page, step 1 title, above a drawing of search results
 frontpage.how.search.with.comments:
     - 'Type a city, pick your dates and see who hosts around you, with their languages, interests and comments.'
     - Front page, step 1 text
@@ -108,10 +108,10 @@ frontpage.how.trip.invited:
     - Front page, drawing of a trip, hosts who invited the traveller
 frontpage.how.trip:
     - 'Post a public trip'
-    - Front page, step 2 title
+    - Front page, step 3 title
 frontpage.how.trip.text:
     - "Share where you're going. Hosts along the way can invite you, no need to write to everyone."
-    - Front page, step 2 text
+    - Front page, step 3 text
 frontpage.how.request.message:
     - "Hi Lena! I'm in Berlin for a conference, could you host me?"
     - Front page, drawing of a stay request, the guest's message
@@ -123,10 +123,10 @@ frontpage.how.request.reply:
     - Front page, drawing of a stay request, the host's reply in the small conversation before Accepted
 frontpage.how.request:
     - 'Request a stay'
-    - Front page, step 3 title
+    - Front page, step 2 title
 frontpage.how.request.text:
     - 'Pick your dates in two taps and say hello. Your host answers Accept, Maybe or Decline.'
-    - Front page, step 3 text
+    - Front page, step 2 text
 frontpage.how.meet.picnic:
     - 'Picnic at Tempelhofer Feld'
     - Front page, drawing of an activity, its name

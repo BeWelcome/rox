@@ -7340,6 +7340,11 @@ body:has(.p-search) footer:has(#footer_content) { display: none; }
 .p-search-preview__content { padding: 1.25rem 1.5rem 1.75rem; }
 .p-search-preview__body > .p-search-preview__content:first-child { padding-top: 2.5rem; } /* no pictures: room for the close button */
 .p-search-preview__who { display: flex; align-items: center; gap: 1rem; }
+/* The profile picture large across the top (as on the profile page on phones); the white content slides up over
+   its bottom edge, rounded on top. A click opens the photo viewer. */
+.p-search-preview__hero { display: block; width: 100%; aspect-ratio: 1 / 1; max-height: 26rem; padding: 0; overflow: hidden; border: 0; background: #e2e8f0; cursor: zoom-in; }
+.p-search-preview__hero img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.p-search-preview__hero + .p-search-preview__content { position: relative; margin-top: -1.5rem; padding-top: 1.25rem; border-radius: 1.5rem 1.5rem 0 0; background: #fff; box-shadow: 0 -6px 18px rgba(15, 23, 42, 0.12); }
 .p-search-preview__photos + .p-search-preview__content .p-search-preview__who { align-items: flex-end; margin-top: -3.25rem; }
 .p-search-preview__picture { position: relative; flex-shrink: 0; }
 .p-search-preview__avatar-open { display: block; padding: 0; border: 0; border-radius: 50%; background: none; cursor: zoom-in; }
@@ -7453,7 +7458,7 @@ a.p-search-preview__comments:hover { border-color: #e2e8f0; background: #f8fafc;
   .p-search-preview__bar { justify-content: flex-end; height: 3rem; padding: 0.6rem 0.75rem; pointer-events: auto; touch-action: none; }
   .p-search-preview__grip { position: absolute; top: 0.55rem; left: 50%; display: block; width: 2.5rem; height: 0.25rem; border-radius: 999px; background: #cbd5e1; transform: translateX(-50%); }
   .p-search-preview__close { width: 2rem; height: 2rem; }
-  .p-search-preview:has(.p-search-preview__photos) .p-search-preview__grip { background: rgba(255, 255, 255, 0.85); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3); }
+  .p-search-preview:has(.p-search-preview__photos, .p-search-preview__hero) .p-search-preview__grip { background: rgba(255, 255, 255, 0.85); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3); }
   .p-search-preview__counter { top: 0.75rem; left: 0.75rem; }
   .p-search-preview__content { padding: 1rem 1.25rem 1.5rem; }
   .p-search-preview__body > .p-search-preview__content:first-child { padding-top: 2.75rem; }

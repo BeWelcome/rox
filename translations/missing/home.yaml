@@ -1,9 +1,9 @@
 home.find.location:
     - 'Find members on the map'
     - Used on the landing page as placeholder in the find members input field
-frontpage.join:
+frontpage.join.short:
     - 'Join'
-    - Front page top bar, button to sign up
+    - Top bar of the front page and of the pages for visitors, short button to sign up (keep it one short word, it must fit on phones)
 frontpage.tagline:
     - 'The Largest Free Hospitality Community'
     - Front page, official tagline of BeWelcome in the small orange label above the big title

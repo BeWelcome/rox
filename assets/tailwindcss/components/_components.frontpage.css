@@ -25,6 +25,9 @@ body:has(.fp) { background: #fffaf4; }
 .fp-top__join:hover { display: inline-flex; align-items: center; gap: 0.5rem; margin-left: 0.35rem; padding: 0.45rem 1.1rem; border: 2px solid #fff; border-radius: 999px; background: transparent; color: #fff; font-size: 0.9375rem; font-weight: 700; text-decoration: none; }
 .fp-top__join:hover { background: rgba(255, 255, 255, 0.16); }
 .fp-top__join i, .fp-top__join svg { font-size: 0.95em; }
+/* Log in, the language and Join stay on one line each, also in longer languages */
+.fp-top__link, .fp-top__join { white-space: nowrap; }
+.fp-top__nav { flex-shrink: 0; }
 
 /* Buttons, labels, avatars */
 .fp-btn,
@@ -223,6 +226,7 @@ body:has(.fp) { background: #fffaf4; }
   .fp-top__logo .bw-header-logo__text { display: none; }
   .fp-top__link { padding: 0.4rem; font-size: 0.875rem; }
   .fp-top__join { padding: 0.45rem 0.9rem; font-size: 0.875rem; }
+  .fp-top__nav { gap: 0.25rem; }
   .fp-hero { padding: 2rem 0 2.5rem; }
   .fp-hero__in, .fp-community__in, .fp-last__card { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .fp .fp-hero__title { font-size: 2.6rem; }
@@ -435,4 +439,13 @@ body:has(.fp) { background: #fffaf4; }
 .fp-support__btn:hover { background-color: #cd5e00; background-image: linear-gradient(110deg, #e66a00 0%, #f37000 25%, #e66a00 50%, #cd5e00 75%, #e66a00 100%); box-shadow: 0 14px 28px rgba(243, 112, 0, 0.32); }
 @media (prefers-reduced-motion: reduce) {
   .fp-support__btn, .fp-support__btn:hover { animation: none; }
+}
+
+/* Small phones: the globe alone says the language (the button keeps its label for screen readers), Join without its icon */
+@media (max-width: 399.98px) {
+  .fp-top__lang-name { display: none; }
+  .fp-top__join { margin-left: 0.15rem; padding: 0.4rem 0.8rem; }
+}
+@media (max-width: 339.98px) {
+  .fp-top__join i, .fp-top__join svg { display: none; }
 }

@@ -1,5 +1,5 @@
 {#
-  The top bar of the pages for visitors (the front page, log in, forgotten password): language, Log in, Join free.
+  The top bar of the pages for visitors (the front page, log in, forgotten password): language, Log in, Join.
   login_panel: Log in opens the login panel of the front page (home.js) instead of going to the login page.
 #}
 {% set _panel = login_panel ?? false %}
@@ -9,7 +9,7 @@
         <nav class="fp-top__nav">
             <div class="dropdown">
                 <button type="button" class="fp-top__link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ 'menu.language.toggle'|trans }}">
-                    <i class="fas fa-globe" aria-hidden="true"></i> {{ language_name(app.request.locale) }}
+                    <i class="fas fa-globe" aria-hidden="true"></i> <span class="fp-top__lang-name">{{ language_name(app.request.locale) }}</span>
                 </button>
                 <div class="dropdown-menu dropdown-menu-end fp-top__langs">
                     {% for lang in locales %}
@@ -18,7 +18,7 @@
                 </div>
             </div>
             <a class="fp-top__link{{ _panel ? ' js-home-login-open' }}" href="{{ url('security_login') }}"{% if _panel %} role="button" aria-controls="home-login" aria-expanded="false"{% endif %}>{{ 'login'|trans }}</a>
-            <a class="fp-top__join" href="{{ url('signup') }}"><i class="fas fa-user-plus" aria-hidden="true"></i> {{ 'frontpage.join'|trans }}</a>
+            <a class="fp-top__join" href="{{ url('signup') }}"><i class="fas fa-user-plus" aria-hidden="true"></i> {{ 'frontpage.join.short'|trans }}</a>
         </nav>
     </div>
 </header>

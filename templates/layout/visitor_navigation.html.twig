@@ -1,11 +1,11 @@
-{# The top bar for visitors (not logged in), as on the front page: the logo, the language, Log in and Join free. #}
+{# The top bar for visitors (not logged in), as on the front page: the logo, the language, Log in and Join. #}
 <header class="fp-top bw-visitor-top">
     <div class="container-lg fp-top__in">
         <a class="fp-top__logo" href="{{ url('homepage') }}">{% include 'logo.html.twig' %}</a>
         <nav class="fp-top__nav">
             <div class="dropdown">
                 <button type="button" class="fp-top__link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ 'menu.language.toggle'|trans }}">
-                    <i class="fas fa-globe" aria-hidden="true"></i> {{ language_name(app.request.locale) }}
+                    <i class="fas fa-globe" aria-hidden="true"></i> <span class="fp-top__lang-name">{{ language_name(app.request.locale) }}</span>
                 </button>
                 <div class="dropdown-menu dropdown-menu-end fp-top__langs">
                     {% for lang in locales %}
@@ -14,7 +14,7 @@
                 </div>
             </div>
             <a class="fp-top__link" href="{{ url('security_login') }}">{{ 'login'|trans }}</a>
-            <a class="fp-top__join" href="{{ url('signup') }}"><i class="fas fa-user-plus" aria-hidden="true"></i> {{ 'frontpage.join'|trans }}</a>
+            <a class="fp-top__join" href="{{ url('signup') }}"><i class="fas fa-user-plus" aria-hidden="true"></i> {{ 'frontpage.join.short'|trans }}</a>
         </nav>
     </div>
 </header>

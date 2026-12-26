@@ -102,7 +102,7 @@
                 {% endif %}
             </div>
 
-            {# Phones only: how long they have been a member, a third grey line beside the photo ("Member for 3 years") #}
+            {# Phones only: how long they have been a member, a line under the name beside the photo ("Member for 3 years") #}
             {% if member.created %}
                 <p class="p-search-card__since">{{ 'profile.member.for'|trans({ duration: member.created.diffForHumans({ syntax: 1 }) }) }}</p>
             {% endif %}

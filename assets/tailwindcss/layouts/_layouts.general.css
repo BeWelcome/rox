@@ -9536,15 +9536,12 @@ main:has(.p-pro) { margin-top: 0 !important; background: #f4f5f7; }
 }
 .p-pro__place-text { min-width: 0; }
 .p-pro__trust .p-quality-pill { gap: 0.4rem; }
-/* Reply rate: Usually, Often, Sometimes or Rarely responds, one colour per level (profile/_reply_rate) */
-.c-reply-rate { --reply-text: #475569; --reply-bg: #f1f5f9; position: relative; display: inline-flex; align-items: center; gap: 0.45rem; color: var(--reply-text); }
-.c-reply-rate--usually { --reply-text: #c2410c; --reply-bg: #fff1e6; }
-.c-reply-rate--often { --reply-text: #a0522d; --reply-bg: #fbeee4; }
-.c-reply-rate--sometimes { --reply-text: #86654f; --reply-bg: #f5eee9; }
-.c-reply-rate--rarely { --reply-text: #64748b; --reply-bg: #f1f5f9; }
+/* Reply rate: Usually, Often, Sometimes or Rarely responds, without colour: neutral grey for every level, a grey pill like the gender/age one (profile/_reply_rate) */
+.c-reply-rate { --reply-text: #334155; --reply-bg: #eef2f7; position: relative; display: inline-flex; align-items: center; gap: 0.45rem; color: var(--reply-text); }
 .c-reply-rate > i,
 .c-reply-rate > svg { flex-shrink: 0; font-size: 0.8em; }
-.c-reply-rate--card strong { color: var(--reply-text); font-weight: 600; }
+/* Search results: the words in the activity line stay neutral (the colour is for the preview pill and the profile, where the label stands alone) */
+.c-reply-rate--card strong { color: #475569; font-weight: 500; }
 .c-reply-rate--pill { padding: 0.45rem 1rem; border-radius: 999px; background: var(--reply-bg); font-size: 1rem; font-weight: 700; white-space: nowrap; }
 .c-reply-rate--chip { padding: 0.4rem 0.85rem; border-radius: 999px; background: var(--reply-bg); color: var(--reply-text); font-size: 0.9375rem; font-weight: 700; white-space: nowrap; }
 /* Search preview: hosting, reply rate and comments as one row of small pills */
@@ -14664,19 +14661,19 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .p-search-results .p-search-card__meta,
   .p-search-results .p-search-card__foot { margin-top: 0.1rem; font-size: 0.8125rem; }
   .p-search-results .p-search-card .p-search-card__about { margin-top: 0.6rem; font-size: 0.875rem; line-height: 1.45; }
-  /* A third line beside the photo: how long they have been a member, in discreet grey under the activity */
+  /* A line beside the photo under the name: how long they have been a member, then the place and the activity */
   .p-search-results .p-search-card {
     grid-template-rows: 1fr auto auto auto auto 1fr auto;
     grid-template-areas:
       "avatar . ."
       "avatar title pill"
+      "avatar since since"
       "avatar meta meta"
       "avatar foot foot"
-      "avatar since since"
       "avatar . ."
       "about about about";
   }
-  .p-search-results .p-search-card .p-search-card__since { display: block; grid-area: since; margin: 0.1rem 0 0; overflow: hidden; color: #94a3b8; font-size: 0.8125rem; text-overflow: ellipsis; white-space: nowrap; }
+  .p-search-results .p-search-card .p-search-card__since { display: block; grid-area: since; margin: 0.1rem 0 0; overflow: hidden; color: #475569; font-size: 0.8125rem; text-overflow: ellipsis; white-space: nowrap; }
 }
 
 /* Trip panel: Meet locals as an orange note: info icon and the sentence */

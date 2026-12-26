@@ -15060,3 +15060,26 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
   70% { filter: brightness(0.55) blur(0); }
   100% { transform: scale(1.25); filter: brightness(0.3) blur(3px); }
 }
+
+/* Conversation of a hosting request or an invitation: the stay card folds into one line while the member reads the
+   messages (conversations/stay-fold.js); the line opens it again */
+.c-stay2__mini[hidden] { display: none; }
+.c-stay2:not(.is-folded) > .c-stay2__mini,
+.c-stay2.is-folded > .c-stay2__full { display: none; }
+.c-stay2.is-folded { padding: 0.45rem 0.85rem 0.45rem 0.55rem; }
+.c-stay2__mini { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 999px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.c-stay2__mini:focus-visible { outline: 2px solid rgba(243, 112, 0, 0.5); outline-offset: 3px; }
+.c-stay2__mini-icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #fdeee0; color: #ea7a2e; font-size: 0.8rem; }
+.c-stay2__mini-text { flex: 1; min-width: 0; overflow: hidden; color: #0f172a; font-size: 0.9375rem; text-overflow: ellipsis; white-space: nowrap; }
+.c-stay2__mini-text strong { font-family: Signika, sans-serif; font-weight: 700; }
+.c-stay2__mini-facts { color: #64748b; font-size: 0.8125rem; }
+.c-stay2__mini .c-stay2__sep { display: inline; }
+.c-stay2__mini .c-stay2__status { padding: 0.2rem 0.6rem; font-size: 0.75rem; }
+.c-stay2__mini-chevron { flex-shrink: 0; color: #94a3b8; font-size: 0.75rem; }
+.c-stay2__mini:hover .c-stay2__mini-chevron { color: #475569; }
+@media (max-width: 767.98px) {
+  .c-stay2.is-folded { padding: 0.4rem 0.7rem 0.4rem 0.45rem; }
+  .c-stay2__mini { gap: 0.5rem; }
+  .c-stay2__mini-text { font-size: 0.875rem; }
+  .c-stay2__mini-facts { font-size: 0.75rem; }
+}

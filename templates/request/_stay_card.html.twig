@@ -6,13 +6,28 @@
   Expects stay (the HostingRequest), status (key, tone, icon), nights, kind ('request' or
   'invitation'), decider (bool: the viewer answers), other (the other member), subject, menu
   (the card's "⋯" menu, request/_card_menu.html.twig, as HTML) and warning (optional HTML).
+  In a conversation the card folds into one line (c-stay2__mini: dates, nights, travellers, status)
+  while the member reads the messages, and opens again from that line or at the top of the messages
+  (conversations/stay-fold.js); elsewhere the line stays hidden.
 #}
 {% set S = 'App\\Entity\\HostingRequest::' %}
 {% set sameYear = stay.arrival|date('Y') == stay.departure|date('Y') %}
 {% set statusLabel = status.key == 'open' ? (decider ? 'request.status.to.answer' : 'request.status.waiting.guest') : (status.key ? 'request.status.' ~ status.key : null) %}
 {% set statusIcon = status.key == 'open' ? 'fas fa-clock' : status.icon %}
 
-<section class="c-stay2 c-stay2--{{ status.tone }}">
+<section class="c-stay2 c-stay2--{{ status.tone }} js-stay-fold">
+    <button type="button" class="c-stay2__mini js-stay-unfold" aria-expanded="false" hidden>
+        <span class="c-stay2__mini-icon"><i class="fas {{ kind == 'invitation' ? 'fa-house-user' : 'fa-bed' }}" aria-hidden="true"></i></span>
+        <span class="c-stay2__mini-text">
+            <strong>{{ stay.arrival|format_date(pattern='d MMM') }} – {{ stay.departure|format_date(pattern='d MMM') }}</strong>
+            <span class="c-stay2__mini-facts"><span class="c-stay2__sep"> · </span>{{ 'contact.trip.nights'|trans({ count: nights }) }}<span class="c-stay2__sep"> · </span>{{ 'request.card.persons'|trans({ count: stay.numberOfTravellers }) }}</span>
+        </span>
+        {% if statusLabel %}
+            <span class="c-stay2__status"><i class="{{ statusIcon }}" aria-hidden="true"></i> {{ statusLabel|trans }}</span>
+        {% endif %}
+        <i class="fas fa-chevron-down c-stay2__mini-chevron" aria-hidden="true"></i>
+    </button>
+    <div class="c-stay2__full">
     <div class="c-stay2__top">
         <span class="c-stay2__icon"><i class="fas {{ kind == 'invitation' ? 'fa-house-user' : 'fa-bed' }}" aria-hidden="true"></i></span>
         <p class="c-stay2__kind">
@@ -57,4 +72,5 @@
 
     {# Accept, Maybe, Decline: above the answer field under the messages (request/_respond_host.html.twig);
        once answered, the edit button next to the status shows them again there. #}
+    </div>
 </section>

@@ -7137,8 +7137,23 @@ body:has(.p-search) footer:has(#footer_content) { display: none; }
 .p-search-card__online { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: #cbd5e1; }
 .p-search-card__online.is-recent { background: #4cbb6c; }
 /* Comments: their number in grey words, on the right of the name's line */
-.p-search-card__count-line { display: none; }
-.p-search-card__count { grid-area: pill; align-self: center; margin-left: 0.75rem; color: #64748b; font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
+.p-search-card__count { display: inline-flex; grid-area: pill; align-self: center; align-items: center; gap: 0.3rem; margin-left: 0.75rem; color: #64748b; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+.p-search-card__count { font-weight: 500; }
+.p-search-card__count i,
+.p-search-card__count svg { color: #94a3b8; font-size: 0.85em; }
+.p-search-card__count > i, .p-search-card__count > svg, .p-search-card__count-num { display: none; }
+@media (max-width: 767.98px) {
+  .p-search-card__count { font-weight: 600; }
+  .p-search-card__count > i, .p-search-card__count > svg { display: inline-block; }
+  .p-search-card__count-num { display: inline; }
+  .p-search-card__count-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* The activity line never wraps: last activity first, then the reply label, which is cut with … if there is no room */
+.p-search-card .p-search-card__activity { flex-wrap: nowrap; min-width: 0; max-width: 100%; overflow: hidden; color: #475569; }
+.p-search-card__last { display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.45rem; }
+.p-search-card__reply { display: inline-flex; align-items: center; gap: 0.45rem; min-width: 0; overflow: hidden; }
+.p-search-card__reply .c-reply-rate { min-width: 0; overflow: hidden; }
+.p-search-card__reply .c-reply-rate strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .p-search-card__quality {
   display: inline-flex;
   align-items: center;
@@ -7807,10 +7822,6 @@ legend.p-search-options__label { float: none; width: auto; padding: 0; }
   .p-pro__country-part { display: none; }
   .p-search-card__foot { align-self: start; margin-top: 0.3rem; font-size: 0.875rem; }
   .p-search-card .p-search-card__about { margin-top: 0.85rem; }
-  /* The name takes the whole first line, the number of comments ends the activity line */
-  .p-search-card { grid-template-areas: "avatar . ." "avatar title title" "avatar meta meta" "avatar foot foot" "avatar . ." "about about about"; }
-  .p-search-card__count { display: none; }
-  .p-search-card__count-line { display: inline-flex; gap: 0.45rem; white-space: nowrap; }
   .p-search-card__quality { font-size: 0.8125rem; }
 
   /* Search options as a sheet from the bottom */

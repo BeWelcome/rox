@@ -66,10 +66,14 @@
                 {% endif %}
             </div>
 
-            {# The number of comments in grey words on the name's line (at the end of the activity line on phones);
-               the split by quality is in the preview and on the profile #}
+            {# The number of comments on the right of the name's line: "4 comments" in grey words on large screens, a small
+               bubble with the number on phones (the words for screen readers); the split by quality is in the preview and on the profile #}
             {% if commentCount %}
-                <span class="p-search-card__count">{{ 'search.card.comments'|trans({ count: commentCount }) }}</span>
+                {% set _commentsLabel = 'search.card.comments'|trans({ count: commentCount }) %}
+                <span class="p-search-card__count" title="{{ _commentsLabel }}">
+                    <i class="far fa-comment" aria-hidden="true"></i> <span class="p-search-card__count-num" aria-hidden="true">{{ commentCount }}</span>
+                    <span class="p-search-card__count-text">{{ _commentsLabel }}</span>
+                </span>
             {% endif %}
 
             {% if aboutMe %}
@@ -77,21 +81,22 @@
             {% endif %}
 
             <div class="p-search-card__foot">
-                {% if lastActive or (result.replyLevel ?? null) is not null or commentCount %}
+                {% if lastActive or (result.replyLevel ?? null) is not null %}
+                {# One line: the last activity first (darker), then how often they answer; the reply label gives way on narrow screens #}
                 <span class="p-search-card__activity">
                     <i class="far fa-clock" aria-hidden="true"></i>
-                    {%- if (result.replyLevel ?? null) is not null -%}
-                        {% include 'profile/_reply_rate.html.twig' with { reply_level: result.replyLevel, variant: 'card' } %}
-                        {%- if lastActive %}<span class="p-search-card__dot" aria-hidden="true">·</span>{% endif -%}
-                    {%- endif -%}
                     {%- if lastActive %}
-                        {# A dot, green when active in the last month #}
-                        <span class="p-search-card__online{{ activityDays <= 30 ? ' is-recent' : '' }}" aria-hidden="true"></span>
-                        <span><strong>{{ lastActive }}</strong></span>
+                        <span class="p-search-card__last">
+                            {# A dot, green when active in the last month #}
+                            <span class="p-search-card__online{{ activityDays <= 30 ? ' is-recent' : '' }}" aria-hidden="true"></span>
+                            <strong>{{ lastActive }}</strong>
+                        </span>
                     {%- endif -%}
-                    {#- Phones: the number of comments ends this line, the name keeps the whole first line -#}
-                    {%- if commentCount -%}
-                        <span class="p-search-card__count-line">{% if lastActive or (result.replyLevel ?? null) is not null %}<span class="p-search-card__dot" aria-hidden="true">·</span> {% endif %}{{ 'search.card.comments'|trans({ count: commentCount }) }}</span>
+                    {%- if (result.replyLevel ?? null) is not null -%}
+                        <span class="p-search-card__reply">
+                            {%- if lastActive %}<span class="p-search-card__dot" aria-hidden="true">·</span>{% endif -%}
+                            {% include 'profile/_reply_rate.html.twig' with { reply_level: result.replyLevel, variant: 'card' } %}
+                        </span>
                     {%- endif -%}
                 </span>
                 {% endif %}

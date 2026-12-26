@@ -7082,7 +7082,8 @@ body:has(.p-search) footer:has(#footer_content) { display: none; }
 .p-search-card__meta { grid-area: meta; margin: 0.2rem 0 0; overflow: hidden; color: #64748b; font-size: 0.9375rem; text-overflow: ellipsis; white-space: nowrap; }
 .p-search-card__meta i,
 .p-search-card__meta svg { margin-right: 0.2rem; color: #f37000; }
-/* Gender and age: one small neutral grey badge next to the name, the same for every gender (beta feedback: no pink and blue). */
+/* Gender and age: one small neutral grey badge next to the name (beta feedback: no pink and blue backgrounds);
+   only the sign keeps the colour of its gender. */
 .p-search-card__who {
   display: inline-flex;
   align-self: center;
@@ -7098,6 +7099,15 @@ body:has(.p-search) footer:has(#footer_content) { display: none; }
 }
 .p-search-card__who i,
 .p-search-card__who svg { color: #475569; }
+.p-search-card__who--male i, .p-search-card__who--male svg,
+.p-pe-account__pill--male i, .p-pe-account__pill--male svg,
+.p-pill-option__icon.p-sf-gender--male { color: #0369a1; }
+.p-search-card__who--female i, .p-search-card__who--female svg,
+.p-pe-account__pill--female i, .p-pe-account__pill--female svg,
+.p-pill-option__icon.p-sf-gender--female { color: #be185d; }
+.p-search-card__who--other i, .p-search-card__who--other svg,
+.p-pe-account__pill--other i, .p-pe-account__pill--other svg,
+.p-pill-option__icon.p-sf-gender--other { color: #6d28d9; }
 /* Hosting: a round tinted icon at the top right on larger screens, next to the name on phones. */
 .p-search-card__head .p-search-card__host { display: none; }
 .p-search-card__host { display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; }

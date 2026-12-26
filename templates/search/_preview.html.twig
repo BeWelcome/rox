@@ -76,7 +76,6 @@
         </div>
     </div>
 
-    {% if occupation %}<p class="p-search-preview__occupation">{{ occupation }}</p>{% endif %}
 
     <p class="p-search-preview__activity">
         {%- if lastActive -%}
@@ -161,6 +160,11 @@
         {% if existingConversation ?? null %}
             {% include 'profile/_contact_status.html.twig' with { conversation: existingConversation, place: 'preview', link_class: 'js-search-contact-open' } %}
         {% endif %}
+    {% endif %}
+
+    {# The occupation, discreet, just before "About me" #}
+    {% if occupation %}
+        <p class="p-search-preview__occupation"><i class="fas fa-briefcase" aria-hidden="true"></i> <span class="visually-hidden">{{ 'profile.occupation'|trans }}:</span> {{ occupation }}</p>
     {% endif %}
 
     {% if aboutMe %}

@@ -7376,9 +7376,11 @@ body:has(.p-search) footer:has(#footer_content) { display: none; }
 .p-search-preview .p-search-preview__title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem; margin: 0; }
 .p-search-preview__name { color: #0f172a; font-family: var(--font-signika, "Signika", sans-serif); font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
 .p-search-preview .p-search-preview__username { margin: 0.2rem 0 0; color: #94a3b8; font-size: 0.9375rem; }
-.p-search-preview .p-search-preview__occupation { margin: 1rem 0 0; color: #c2410c; font-size: 1rem; font-weight: 600; }
+.p-search-preview .p-search-preview__occupation { display: flex; align-items: baseline; gap: 0.5rem; margin: 1.6rem 0 0; color: #64748b; font-size: 0.9375rem; font-weight: 400; overflow-wrap: anywhere; }
+.p-search-preview__occupation i,
+.p-search-preview__occupation svg { flex-shrink: 0; color: #94a3b8; font-size: 0.8125rem; }
+.p-search-preview__occupation + .p-search-preview__section { margin-top: 0.9rem; }
 .p-search-preview .p-search-preview__activity { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.5rem; margin: 0.9rem 0 0; color: #64748b; font-size: 0.9375rem; }
-.p-search-preview__occupation + .p-search-preview__activity { margin-top: 0.3rem; }
 
 /* Hosting on its own line, then the comments with the positive / neutral / negative split */
 .p-search-preview__tiles { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.1rem; }

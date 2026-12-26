@@ -65,15 +65,15 @@
     <section class="fp-hero">
         <div class="fp-wrap fp-hero__in">
             <div class="fp-hero__copy">
-                <p class="fp-badge"><i class="fas fa-heart" aria-hidden="true"></i> {{ 'frontpage.badge'|trans }}</p>
+                {# The official tagline, the one place where the hero says free #}
+                <p class="fp-badge"><i class="fas fa-heart" aria-hidden="true"></i> {{ 'frontpage.tagline'|trans }}</p>
                 <h1 class="fp-hero__title">
                     <span>{{ 'frontpage.title.stay'|trans }}</span>
-                    <span>{{ 'frontpage.title.host'|trans }}</span>
-                    <span class="fp-orange">{{ 'frontpage.title.free'|trans }}</span>
+                    <span class="fp-orange">{{ 'frontpage.title.host'|trans }}</span>
                 </h1>
                 <p class="fp-hero__lead">{{ 'frontpage.lead'|trans }}</p>
                 <div class="fp-hero__actions">
-                    <a class="fp-btn fp-btn--primary" href="{{ url('signup') }}">{{ 'frontpage.join.button'|trans }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <a class="fp-btn fp-btn--primary" href="{{ url('signup') }}">{{ 'frontpage.join.bewelcome'|trans }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     <a class="fp-btn fp-btn--light" href="#how">{{ 'frontpage.how'|trans }}</a>
                 </div>
                 <dl class="fp-hero__facts">
@@ -261,7 +261,7 @@
                     <span class="fp-stack fp-stack--big" aria-hidden="true"><span class="fp-av fp-av--brown"><img src="{{ asset('images/avatars/2.webp') }}" alt=""></span><span class="fp-av fp-av--purple"><img src="{{ asset('images/avatars/10.webp') }}" alt=""></span><span class="fp-av fp-av--slate"><img src="{{ asset('images/avatars/8.webp') }}" alt=""></span><span class="fp-av"><img src="{{ asset('images/avatars/1.webp') }}" alt=""></span><span class="fp-av"><img src="{{ asset('images/avatars/7.webp') }}" alt=""></span></span>
                     <h2 class="fp-h2">{{ 'frontpage.last.title'|trans }} <span class="fp-orange">{{ 'frontpage.last.world'|trans }}</span></h2>
                     <p>{{ 'frontpage.last.text'|trans }}</p>
-                    <a class="fp-btn fp-btn--primary" href="{{ url('signup') }}">{{ 'frontpage.last.join'|trans }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <a class="fp-btn fp-btn--primary" href="{{ url('signup') }}">{{ 'frontpage.join.bewelcome'|trans }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
                 <img class="fp-last__photo" src="{{ asset(images[3].high) }}" srcset="{{ asset(images[3].high) }} 1200w, {{ asset(images[3].low) }} 576w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy">
             </div>

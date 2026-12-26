@@ -1,27 +1,24 @@
 home.find.location:
     - 'Find members on the map'
     - Used on the landing page as placeholder in the find members input field
-frontpage.join.free:
-    - 'Join free'
+frontpage.join:
+    - 'Join'
     - Front page top bar, button to sign up
-frontpage.badge:
-    - 'Non-profit · run by volunteers'
-    - Front page, small orange label above the big title
+frontpage.tagline:
+    - 'The Largest Free Hospitality Community'
+    - Front page, official tagline of BeWelcome in the small orange label above the big title
+frontpage.join.bewelcome:
+    - 'Join BeWelcome'
+    - Front page, main button to sign up (under the big title and at the end of the page)
 frontpage.title.stay:
     - 'Stay with locals.'
     - Front page big title, first line
 frontpage.title.host:
     - 'Host travelers.'
-    - Front page big title, second line
-frontpage.title.free:
-    - 'Free, forever.'
-    - Front page big title, third line in orange
+    - Front page big title, second line in orange
 frontpage.lead:
     - 'BeWelcome is a hospitality community where people open their homes, show their city and meet travelers. No fees, no subscription, no ads.'
     - Front page, text under the big title
-frontpage.join.button:
-    - "Join BeWelcome, it's free"
-    - Front page, main button to sign up
 frontpage.how:
     - 'How it works'
     - Front page, button that scrolls to the How it works part
@@ -187,9 +184,6 @@ frontpage.last.world:
 frontpage.last.text:
     - "Let people stay over or just show them around. It's easy, and it's called hospitality."
     - Front page, last part text
-frontpage.last.join:
-    - 'Join for free'
-    - Front page, last button to sign up
 frontpage.note.invitation:
     - '{name} invited you to stay'
     - Front page, sample notification in the hero, a host invites you

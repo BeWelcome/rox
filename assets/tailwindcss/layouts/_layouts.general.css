@@ -7150,9 +7150,13 @@ body:has(.p-search) footer:has(#footer_content) { display: none; }
   .p-search-card__count-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 /* The activity line never wraps: last activity first, then the reply label, which is cut with … if there is no room */
-.p-search-card .p-search-card__activity { flex-wrap: nowrap; min-width: 0; max-width: 100%; overflow: hidden; color: #475569; }
-.p-search-card__last { display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.45rem; }
-.p-search-card__reply { display: inline-flex; align-items: center; gap: 0.45rem; min-width: 0; overflow: hidden; }
+/* When the reply label doesn't fit after the activity it goes to its own line, and its dot is then hidden: the line
+   starts 1.2rem left of the column (the dot's width) and clip-path cuts that strip off */
+.p-search-card .p-search-card__activity { flex-wrap: wrap; gap: 0.1rem 0; min-width: 0; max-width: calc(100% + 1.2rem); margin-left: -1.2rem; overflow: hidden; clip-path: inset(0 0 0 1.2rem); color: #475569; }
+.p-search-card__last { display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.45rem; margin-left: 1.2rem; }
+.p-search-card__reply { display: inline-flex; align-items: center; min-width: 0; max-width: 100%; margin-left: 1.2rem; overflow: hidden; }
+.p-search-card__last + .p-search-card__reply { margin-left: 0; }
+.p-search-card__reply .p-search-card__dot { flex-shrink: 0; width: 1.2rem; text-align: center; }
 .p-search-card__reply .c-reply-rate { min-width: 0; overflow: hidden; }
 .p-search-card__reply .c-reply-rate strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .p-search-card__quality {

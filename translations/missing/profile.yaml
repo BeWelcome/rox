@@ -816,9 +816,12 @@ profile.in.language:
 profile.contact.conversation:
     - 'Conversation going on'
     - Line next to the Send button of a profile when a conversation with that member already exists, followed by the date of its last message
+profile.reply.level.almost:
+    - 'Almost always responds'
+    - Reply rate of a member who answered 90% or more of the hosting requests and invitations received in the last 12 months (profile head, search results and preview)
 profile.reply.level.usually:
     - 'Usually responds'
-    - Reply rate of a member who answered 80% or more of the hosting requests and invitations received in the last 12 months (profile head, search results and preview)
+    - Reply rate of a member who answered 80 to 89% of the hosting requests and invitations received in the last 12 months (profile head, search results and preview)
 profile.reply.level.often:
     - 'Often responds'
     - Reply rate of a member who answered 50 to 79% of the hosting requests and invitations received in the last 12 months (profile head, search results and preview)

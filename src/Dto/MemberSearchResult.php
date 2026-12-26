@@ -16,7 +16,7 @@ readonly class MemberSearchResult
         public readonly int $positiveCount = 0,
         public readonly int $neutralCount = 0,
         public readonly int $negativeCount = 0,
-        // How often the member answered hosting requests in the last 12 months (usually, often, sometimes, rarely),
+        // How often the member answered hosting requests in the last 12 months (almost, usually, often, sometimes, rarely),
         // null when too few (ReplyRate::getShownLevel())
         public readonly ?string $replyLevel = null,
     ) {

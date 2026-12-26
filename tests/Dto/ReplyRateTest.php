@@ -14,7 +14,9 @@ class ReplyRateTest extends TestCase
     public static function rates(): iterable
     {
         yield 'too few requests' => [2, 2, null];
-        yield 'all answered' => [3, 3, 'usually'];
+        yield 'all answered' => [3, 3, 'almost'];
+        yield '90%' => [10, 9, 'almost'];
+        yield '89%' => [100, 89, 'usually'];
         yield '80%' => [5, 4, 'usually'];
         yield '79%' => [100, 79, 'often'];
         yield '50%' => [4, 2, 'often'];

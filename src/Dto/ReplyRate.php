@@ -23,6 +23,7 @@ readonly class ReplyRate
      * What members see instead of a percentage: the lowest percentage of each level, from the highest level.
      */
     public const array LEVELS = [
+        'almost' => 90,
         'usually' => 80,
         'often' => 50,
         'sometimes' => 20,
@@ -62,7 +63,7 @@ readonly class ReplyRate
     }
 
     /**
-     * The level shown to members (usually, often, sometimes or rarely responds), null under SHOWN_FROM
+     * The level shown to members (almost always, usually, often, sometimes or rarely responds), null under SHOWN_FROM
      * requests received.
      */
     public function getShownLevel(): ?string

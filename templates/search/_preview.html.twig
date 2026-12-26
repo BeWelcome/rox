@@ -213,6 +213,7 @@
 
 <div class="p-search-preview__foot">
     <a class="p-search-preview__full" href="{{ profileUrl }}"{% if _panel %} target="_top"{% else %} target="_blank" rel="noopener"{% endif %}>
+        <img class="p-search-preview__full-avatar" src="{{ path('avatar', { username: member.username, size: 192 }) }}" alt="" loading="lazy">
         {{ 'search.preview.full'|trans }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
     </a>
 </div>

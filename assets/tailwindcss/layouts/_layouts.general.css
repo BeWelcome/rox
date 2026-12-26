@@ -7456,6 +7456,8 @@ a.p-search-preview__comments:hover { border-color: #e2e8f0; background: #f8fafc;
 .p-search-preview__full:hover { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; min-height: 3rem; padding: 0.8rem 1rem; border-radius: 999px; background: #0f172a; color: #fff; font-size: 1rem; font-weight: 700; text-decoration: none; }
 .p-search-preview__full:hover { background: #1e293b; }
 .p-search-preview__full i, .p-search-preview__full svg { font-size: 0.85rem; }
+/* The member's small round picture before "See the full profile" */
+.p-search-preview__full-avatar { flex-shrink: 0; width: 1.9rem; height: 1.9rem; margin: -0.3rem 0.15rem -0.3rem -0.2rem; border-radius: 50%; object-fit: cover; background: #334155; box-shadow: 0 0 0 2px #fff; }
 .p-search-preview__loading { width: 2rem; height: 2rem; margin: 6rem auto; border: 3px solid #fde6d2; border-top-color: #ea7a2e; border-radius: 50%; animation: p-search-preview-spin 0.8s linear infinite; }
 @keyframes p-search-preview-spin { to { transform: rotate(360deg); } }
 .p-search-preview .p-search-preview__error { margin: 6rem 1.5rem; color: #64748b; text-align: center; }

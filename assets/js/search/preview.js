@@ -39,7 +39,89 @@ function hidePreview() {
     document.querySelectorAll('.p-search-card.is-previewed').forEach((card) => card.classList.remove('is-previewed'));
 }
 
+// The large picture on top: a tap on its left or right third (or a swipe) shows the previous or next
+// picture (profile picture, then the gallery), a tap in the middle opens the photo viewer there.
+function initPreviewHero(root) {
+    const hero = root.querySelector('.js-preview-hero');
+    if (!hero) {
+        return;
+    }
+    const open = hero.querySelector('.js-preview-hero-open');
+    const img = hero.querySelector('.js-preview-hero-img');
+    const count = hero.querySelector('.js-preview-hero-count');
+    const photos = JSON.parse(hero.dataset.photos || '[]');
+    let index = 0;
+    let swiped = false;
+
+    // The medium copy on top (the mosaic loads the same ones), the large one in the viewer
+    const shown = (i) => photos[(i + photos.length) % photos.length].thumb || photos[(i + photos.length) % photos.length].src;
+    // The pictures next to the one shown load in the background, so the next tap shows them at once
+    const preload = () => {
+        new Image().src = shown(index + 1);
+        new Image().src = shown(index - 1);
+    };
+    const show = (next) => {
+        if (photos.length < 2) {
+            return;
+        }
+        index = (next + photos.length) % photos.length;
+        img.src = shown(index);
+        if (count) {
+            count.textContent = String(index + 1);
+        }
+        preload();
+    };
+    if (photos.length > 1) {
+        preload();
+    }
+
+    open.addEventListener('click', (event) => {
+        if (swiped) {
+            swiped = false;
+            return;
+        }
+        // A tap or click (not Enter or Space): on the sides it changes the picture
+        if (event.detail > 0 && photos.length > 1) {
+            const box = open.getBoundingClientRect();
+            const x = (event.clientX - box.left) / box.width;
+            if (x < 1 / 3 || x > 2 / 3) {
+                show(index + (x < 1 / 3 ? -1 : 1));
+                return;
+            }
+        }
+        openPhotoViewer(photos, index, hero.dataset);
+    });
+    open.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            show(index + (event.key === 'ArrowLeft' ? -1 : 1));
+        }
+    });
+
+    // Phones: a sideways swipe
+    let startX = null;
+    let startY = null;
+    open.addEventListener('touchstart', (event) => {
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+    }, {passive: true});
+    open.addEventListener('touchend', (event) => {
+        if (startX === null) {
+            return;
+        }
+        const dx = event.changedTouches[0].clientX - startX;
+        const dy = event.changedTouches[0].clientY - startY;
+        startX = null;
+        if (photos.length > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            swiped = true;
+            show(index + (dx < 0 ? 1 : -1));
+            setTimeout(() => { swiped = false; }, 400);
+        }
+    }, {passive: true});
+}
+
 function initPreviewPhotos(root) {
+    initPreviewHero(root);
     const avatar = root.querySelector('.js-preview-avatar');
     if (avatar) {
         avatar.addEventListener('click', () => openPhotoViewer([{src: avatar.dataset.src, title: ''}], 0));

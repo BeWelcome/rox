@@ -38,13 +38,30 @@
 {% set activityDays = _activity ? _activity.diffInDays() : null %}
 {% set lastActive = _activity ? (activityDays <= 7 ? 'profile.active.week'|trans : (activityDays <= 30 ? 'profile.active.month'|trans : 'profile.active.ago'|trans({ ago: _activity.diffForHumans }))) : null %}
 
-{# The profile picture large across the top, as on the profile page on phones; a click shows it in the photo
-   viewer (preview.js). Without a picture the small round placeholder stays next to the name. #}
+{# The member's pictures (gallery), for the mosaic below and the large picture on top #}
+{% set images = [] %}
+{% for picture in (pictures ?? [])|slice(0, 40) %}
+    {% set images = images|merge([{ src: url('gallery_image', {id: picture.id, size: 'large'}), thumb: url('gallery_image', {id: picture.id, size: 'medium'}), width: picture.width|default(0), height: picture.height|default(0), title: picture.title }]) %}
+{% endfor %}
+
+{# The profile picture large across the top, as on the profile page on phones. With gallery pictures, a tap on
+   the right or left of it (or a swipe) shows the next or previous one, a small camera with "1 / 6" says where we are;
+   a tap in the middle shows it in the photo viewer (preview.js). Without a picture the small round placeholder
+   stays next to the name. #}
 {% set _bigPhoto = has_photo ?? false %}
 {% if _bigPhoto %}
-    <button type="button" class="p-search-preview__hero js-preview-avatar" data-src="{{ path('avatar', { username: member.username, size: 800 }) }}" aria-label="{{ 'profile.picture.title'|trans|striptags }}">
-        <img src="{{ path('avatar', { username: member.username, size: 800 }) }}" alt="">
-    </button>
+    {% set _avatar800 = path('avatar', { username: member.username, size: 800 }) %}
+        {# thumb: the medium copy (500 px, the one the mosaic below already loads) shown on top; src: the large one for the viewer #}
+    {% set _heroPhotos = [{ src: _avatar800, thumb: _avatar800, title: '' }]|merge(images|map(i => { src: i.src, thumb: i.thumb, title: i.title })) %}
+    <div class="p-search-preview__hero js-preview-hero" data-photos="{{ _heroPhotos|json_encode|e('html_attr') }}"
+         data-label-close="{{ 'close'|trans|striptags }}" data-label-previous="{{ 'landing.beinformed.previous'|trans|striptags }}" data-label-next="{{ 'landing.beinformed.next'|trans|striptags }}">
+        <button type="button" class="p-search-preview__hero-open js-preview-hero-open" aria-label="{{ 'profile.picture.title'|trans|striptags }}">
+            <img class="js-preview-hero-img" src="{{ _avatar800 }}" alt="">
+        </button>
+        {% if _heroPhotos|length > 1 %}
+            <span class="p-search-preview__hero-count" aria-hidden="true"><i class="fas fa-camera"></i> <span class="js-preview-hero-count">1</span> / {{ _heroPhotos|length }}</span>
+        {% endif %}
+    </div>
 {% endif %}
 
 {# Nothing here links to the profile except the button at the bottom. #}
@@ -182,10 +199,6 @@
     {% if pictures|length %}
         {% set shown = pictures|slice(0, 6) %}
         {% set more = pictures|length - shown|length %}
-        {% set images = [] %}
-        {% for picture in pictures|slice(0, 40) %}
-            {% set images = images|merge([{ src: url('gallery_image', {id: picture.id, size: 'large'}), thumb: url('gallery_image', {id: picture.id, size: 'medium'}), width: picture.width|default(0), height: picture.height|default(0), title: picture.title }]) %}
-        {% endfor %}
         <section class="p-search-preview__section">
             <h3>{{ 'profile.menu.images'|trans|striptags }}</h3>
             <div class="p-search-preview__mosaic js-preview-gallery" data-images="{{ images|json_encode|e('html_attr') }}"

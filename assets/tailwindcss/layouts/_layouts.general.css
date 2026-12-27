@@ -15106,3 +15106,6 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .p-search-preview__body,
 html:has(.c-contact--preview),
 html:has(.c-contact--preview) body { overscroll-behavior: none; }
+
+/* Search results: the whole row opens the member's preview (search/preview.js) */
+.p-search-card:has(.js-search-preview-open) { cursor: pointer; }

@@ -311,7 +311,13 @@ export function initMemberPreview(options = {}) {
     }
 
     document.addEventListener('click', (event) => {
-        const link = event.target.closest('.js-search-preview-open');
+        // The whole row of a search result opens the preview, wherever it is clicked (the name's link covers
+        // most of it, not the activity line or the country flag), except another link or button inside it
+        let link = event.target.closest('.js-search-preview-open');
+        if (!link && !event.target.closest('a, button, input, select, label, summary')) {
+            const row = event.target.closest('.p-search-card');
+            link = row ? row.querySelector('.js-search-preview-open') : null;
+        }
         if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
             return;
         }

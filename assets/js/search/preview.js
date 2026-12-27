@@ -39,14 +39,14 @@ function hidePreview() {
     document.querySelectorAll('.p-search-card.is-previewed').forEach((card) => card.classList.remove('is-previewed'));
 }
 
-// The large picture on top: a tap on its left or right third (or a swipe) shows the previous or next
-// picture (profile picture, then the gallery), a tap in the middle opens the photo viewer there.
+// The large picture on top: a tap on its left or right half (or a swipe) shows the previous or next
+// picture (profile picture, then the gallery). Only there with two pictures or more.
 function initPreviewHero(root) {
     const hero = root.querySelector('.js-preview-hero');
-    if (!hero) {
+    const open = hero ? hero.querySelector('.js-preview-hero-open') : null;
+    if (!open) {
         return;
     }
-    const open = hero.querySelector('.js-preview-hero-open');
     const img = hero.querySelector('.js-preview-hero-img');
     const count = hero.querySelector('.js-preview-hero-count');
     const photos = JSON.parse(hero.dataset.photos || '[]');
@@ -80,16 +80,10 @@ function initPreviewHero(root) {
             swiped = false;
             return;
         }
-        // A tap or click (not Enter or Space): on the sides it changes the picture
-        if (event.detail > 0 && photos.length > 1) {
-            const box = open.getBoundingClientRect();
-            const x = (event.clientX - box.left) / box.width;
-            if (x < 1 / 3 || x > 2 / 3) {
-                show(index + (x < 1 / 3 ? -1 : 1));
-                return;
-            }
-        }
-        openPhotoViewer(photos, index, hero.dataset);
+        // A tap or click on the left half goes back; on the right half, or Enter / Space, to the next one
+        const box = open.getBoundingClientRect();
+        const back = event.detail > 0 && event.clientX - box.left < box.width / 2;
+        show(index + (back ? -1 : 1));
     });
     open.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {

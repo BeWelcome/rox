@@ -45,19 +45,22 @@
 {% endfor %}
 
 {# The profile picture large across the top, as on the profile page on phones. With gallery pictures, a tap on
-   the right or left of it (or a swipe) shows the next or previous one, a small camera with "1 / 6" says where we are;
-   a tap in the middle shows it in the photo viewer (preview.js). Without a picture the small round placeholder
+   its right or left half (or a swipe) shows the next or previous one, a small camera with "1 / 6" says where we
+   are (preview.js); the gallery tiles below open the viewer. Without a picture the small round placeholder
    stays next to the name. #}
 {% set _bigPhoto = has_photo ?? false %}
 {% if _bigPhoto %}
     {% set _avatar800 = path('avatar', { username: member.username, size: 800 }) %}
         {# thumb: the medium copy (500 px, the one the mosaic below already loads) shown on top; src: the large one for the viewer #}
     {% set _heroPhotos = [{ src: _avatar800, thumb: _avatar800, title: '' }]|merge(images|map(i => { src: i.src, thumb: i.thumb, title: i.title })) %}
-    <div class="p-search-preview__hero js-preview-hero" data-photos="{{ _heroPhotos|json_encode|e('html_attr') }}"
-         data-label-close="{{ 'close'|trans|striptags }}" data-label-previous="{{ 'landing.beinformed.previous'|trans|striptags }}" data-label-next="{{ 'landing.beinformed.next'|trans|striptags }}">
-        <button type="button" class="p-search-preview__hero-open js-preview-hero-open" aria-label="{{ 'profile.picture.title'|trans|striptags }}">
-            <img class="js-preview-hero-img" src="{{ _avatar800 }}" alt="">
-        </button>
+    <div class="p-search-preview__hero js-preview-hero" data-photos="{{ _heroPhotos|json_encode|e('html_attr') }}">
+        {% if _heroPhotos|length > 1 %}
+            <button type="button" class="p-search-preview__hero-open js-preview-hero-open" aria-label="{{ 'landing.beinformed.next'|trans|striptags }}">
+                <img class="js-preview-hero-img" src="{{ _avatar800 }}" alt="">
+            </button>
+        {% else %}
+            <img src="{{ _avatar800 }}" alt="">
+        {% endif %}
         {% if _heroPhotos|length > 1 %}
             <span class="p-search-preview__hero-count" aria-hidden="true"><i class="fas fa-camera"></i> <span class="js-preview-hero-count">1</span> / {{ _heroPhotos|length }}</span>
         {% endif %}

@@ -16,13 +16,14 @@ readonly class MemberSearchResult
         public readonly int $positiveCount = 0,
         public readonly int $neutralCount = 0,
         public readonly int $negativeCount = 0,
-        // Share of hosting requests answered in the last 12 months, null when too few (ReplyRate::getShownPercentage())
-        public readonly ?int $replyRate = null,
+        // How often the member answered hosting requests in the last 12 months (almost, usually, often, sometimes, rarely),
+        // null when too few (ReplyRate::getShownLevel())
+        public readonly ?string $replyLevel = null,
     ) {
         $this->messageCount = $messageSentCount + $messageReceivedCount;
     }
 
-    public function withReplyRate(?int $replyRate): self
+    public function withReplyLevel(?string $replyLevel): self
     {
         return new self(
             $this->member,
@@ -32,7 +33,7 @@ readonly class MemberSearchResult
             $this->positiveCount,
             $this->neutralCount,
             $this->negativeCount,
-            $replyRate,
+            $replyLevel,
         );
     }
 }

@@ -1,7 +1,7 @@
 {#
   The latest messages received, in the Messages card of the home page: who wrote and when, then
-  one line, the start of the message, or for a hosting request or invitation its kind and dates
-  and then the start of the message.
+  one line, the start of the message, or its subject and then the start of the message, or for a
+  hosting request or invitation its kind and dates and then the start of the message.
   Where a request stands shows as an icon on the avatar, like in the inbox
   (conversations/_request_state.html.twig).
 #}
@@ -10,6 +10,8 @@
         {% set unread = (message.firstRead is null) or (message.firstRead == '0000-00-00 00:00.00') %}
         {% set request = message.request %}
         {% set closed = request and request.status in [1, 2] %}
+        {# A message with a subject: the subject on the first line, the start of the message under it (as for a request) #}
+        {% set _subject = not request and message.subject ? message.subject.subject|striptags|trim : '' %}
         {#
           A request or invitation from someone else, still open and not over, whose last message is
           not from the member: waiting for their answer, even once read
@@ -49,6 +51,8 @@
                         {%- else -%}
                             {{ _from|format_date(pattern='MMM d') }} – {{ _to|format_date(pattern='MMM d') }}
                         {%- endif -%}
+                    {%- elseif _subject -%}
+                        {{ _subject|truncate(90) }}
                     {%- else -%}
                         {{ message.message|striptags|truncate(90) }}
                     {%- endif -%}
@@ -58,8 +62,8 @@
                         <span class="c-home-msg__waiting"><i class="fas fa-clock" aria-hidden="true"></i> {{ 'request.status.to.answer'|trans }}</span>
                     {%- endif -%}
                 </span>
-                {# A request: the start of its message too #}
-                {% if request %}<span class="c-home-msg__line c-home-msg__line--text">{{ message.message|striptags|truncate(90) }}</span>{% endif %}
+                {# A request or a message with a subject: the start of its message too #}
+                {% if request or _subject %}<span class="c-home-msg__line c-home-msg__line--text">{{ message.message|striptags|truncate(90) }}</span>{% endif %}
             </span>
         </a>
     {% else %}

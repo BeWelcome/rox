@@ -61,7 +61,7 @@ class SignupFormType extends AbstractType
                     'class' => 'js-password-input',
                 ],
                 'always_empty' => false,
-                'help' => 'help.password',
+                'help' => 'help.password.min',
                 'required' => false,
                 'constraints' => [
                     new NotBlank(message: 'signup.error.password.blank'),

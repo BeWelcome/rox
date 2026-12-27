@@ -39,7 +39,83 @@ function hidePreview() {
     document.querySelectorAll('.p-search-card.is-previewed').forEach((card) => card.classList.remove('is-previewed'));
 }
 
+// The large picture on top: a tap on its left or right half (or a swipe) shows the previous or next
+// picture (profile picture, then the gallery). Only there with two pictures or more.
+function initPreviewHero(root) {
+    const hero = root.querySelector('.js-preview-hero');
+    const open = hero ? hero.querySelector('.js-preview-hero-open') : null;
+    if (!open) {
+        return;
+    }
+    const img = hero.querySelector('.js-preview-hero-img');
+    const count = hero.querySelector('.js-preview-hero-count');
+    const photos = JSON.parse(hero.dataset.photos || '[]');
+    let index = 0;
+    let swiped = false;
+
+    // The medium copy on top (the mosaic loads the same ones), the large one in the viewer
+    const shown = (i) => photos[(i + photos.length) % photos.length].thumb || photos[(i + photos.length) % photos.length].src;
+    // The pictures next to the one shown load in the background, so the next tap shows them at once
+    const preload = () => {
+        new Image().src = shown(index + 1);
+        new Image().src = shown(index - 1);
+    };
+    const show = (next) => {
+        if (photos.length < 2) {
+            return;
+        }
+        index = (next + photos.length) % photos.length;
+        img.src = shown(index);
+        if (count) {
+            count.textContent = String(index + 1);
+        }
+        preload();
+    };
+    if (photos.length > 1) {
+        preload();
+    }
+
+    open.addEventListener('click', (event) => {
+        if (swiped) {
+            swiped = false;
+            return;
+        }
+        // A tap or click on the left half goes back; on the right half, or Enter / Space, to the next one
+        const box = open.getBoundingClientRect();
+        const back = event.detail > 0 && event.clientX - box.left < box.width / 2;
+        show(index + (back ? -1 : 1));
+    });
+    open.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            show(index + (event.key === 'ArrowLeft' ? -1 : 1));
+        }
+    });
+
+    // Phones: a sideways swipe
+    let startX = null;
+    let startY = null;
+    open.addEventListener('touchstart', (event) => {
+        startX = event.touches[0].clientX;
+        startY = event.touches[0].clientY;
+    }, {passive: true});
+    open.addEventListener('touchend', (event) => {
+        if (startX === null) {
+            return;
+        }
+        const dx = event.changedTouches[0].clientX - startX;
+        const dy = event.changedTouches[0].clientY - startY;
+        startX = null;
+        if (photos.length > 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            swiped = true;
+            show(index + (dx < 0 ? 1 : -1));
+            setTimeout(() => { swiped = false; }, 400);
+        }
+    }, {passive: true});
+}
+
 function initPreviewPhotos(root) {
+    initPreviewHero(root);
     const avatar = root.querySelector('.js-preview-avatar');
     if (avatar) {
         avatar.addEventListener('click', () => openPhotoViewer([{src: avatar.dataset.src, title: ''}], 0));
@@ -235,7 +311,13 @@ export function initMemberPreview(options = {}) {
     }
 
     document.addEventListener('click', (event) => {
-        const link = event.target.closest('.js-search-preview-open');
+        // The whole row of a search result opens the preview, wherever it is clicked (the name's link covers
+        // most of it, not the activity line or the country flag), except another link or button inside it
+        let link = event.target.closest('.js-search-preview-open');
+        if (!link && !event.target.closest('a, button, input, select, label, summary')) {
+            const row = event.target.closest('.p-search-card');
+            link = row ? row.querySelector('.js-search-preview-open') : null;
+        }
         if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
             return;
         }

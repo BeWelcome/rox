@@ -1,27 +1,24 @@
 home.find.location:
     - 'Find members on the map'
     - Used on the landing page as placeholder in the find members input field
-frontpage.join.free:
-    - 'Join free'
-    - Front page top bar, button to sign up
-frontpage.badge:
-    - 'Non-profit · run by volunteers'
-    - Front page, small orange label above the big title
+frontpage.join.short:
+    - 'Join'
+    - Top bar of the front page and of the pages for visitors, short button to sign up (keep it one short word, it must fit on phones)
+frontpage.tagline:
+    - 'The Largest Free Hospitality Community'
+    - Front page, official tagline of BeWelcome in the small orange label above the big title
+frontpage.join.bewelcome:
+    - 'Join BeWelcome'
+    - Front page, main button to sign up (under the big title and at the end of the page)
 frontpage.title.stay:
     - 'Stay with locals.'
     - Front page big title, first line
 frontpage.title.host:
     - 'Host travelers.'
-    - Front page big title, second line
-frontpage.title.free:
-    - 'Free, forever.'
-    - Front page big title, third line in orange
+    - Front page big title, second line in orange
 frontpage.lead:
     - 'BeWelcome is a hospitality community where people open their homes, show their city and meet travelers. No fees, no subscription, no ads.'
     - Front page, text under the big title
-frontpage.join.button:
-    - "Join BeWelcome, it's free"
-    - Front page, main button to sign up
 frontpage.how:
     - 'How it works'
     - Front page, button that scrolls to the How it works part
@@ -93,10 +90,10 @@ frontpage.how.title:
     - Front page, title of the five steps
 frontpage.how.hosting:
     - 'Hosting'
-    - Front page, drawing of the map search, filter for members who host
-frontpage.how.search:
-    - 'Search the map'
-    - Front page, step 1 title
+    - Front page, drawing of the member search, filter for members who host
+frontpage.how.search.members:
+    - 'Search members'
+    - Front page, step 1 title, above a drawing of search results
 frontpage.how.search.with.comments:
     - 'Type a city, pick your dates and see who hosts around you, with their languages, interests and comments.'
     - Front page, step 1 text
@@ -111,10 +108,10 @@ frontpage.how.trip.invited:
     - Front page, drawing of a trip, hosts who invited the traveller
 frontpage.how.trip:
     - 'Post a public trip'
-    - Front page, step 2 title
+    - Front page, step 3 title
 frontpage.how.trip.text:
     - "Share where you're going. Hosts along the way can invite you, no need to write to everyone."
-    - Front page, step 2 text
+    - Front page, step 3 text
 frontpage.how.request.message:
     - "Hi Lena! I'm in Berlin for a conference, could you host me?"
     - Front page, drawing of a stay request, the guest's message
@@ -126,10 +123,10 @@ frontpage.how.request.reply:
     - Front page, drawing of a stay request, the host's reply in the small conversation before Accepted
 frontpage.how.request:
     - 'Request a stay'
-    - Front page, step 3 title
+    - Front page, step 2 title
 frontpage.how.request.text:
     - 'Pick your dates in two taps and say hello. Your host answers Accept, Maybe or Decline.'
-    - Front page, step 3 text
+    - Front page, step 2 text
 frontpage.how.meet.picnic:
     - 'Picnic at Tempelhofer Feld'
     - Front page, drawing of an activity, its name
@@ -187,9 +184,6 @@ frontpage.last.world:
 frontpage.last.text:
     - "Let people stay over or just show them around. It's easy, and it's called hospitality."
     - Front page, last part text
-frontpage.last.join:
-    - 'Join for free'
-    - Front page, last button to sign up
 frontpage.note.invitation:
     - '{name} invited you to stay'
     - Front page, sample notification in the hero, a host invites you

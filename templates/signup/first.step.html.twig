@@ -48,10 +48,10 @@
 
             <div class="o-form-group u:mt-8">
                 {{ form_label(signup.password) }}
-                {# the eye shows the password: there is no second field to check it #}
+                {# the password is shown by default (there is no second field to check it), the eye hides it #}
                 <div class="c-login-form__password">
-                    {{ form_widget(signup.password) }}
-                    {% include 'partials/_password_toggle.html.twig' %}
+                    {{ form_widget(signup.password, { type: 'text', attr: { class: 'js-password-input', autocomplete: 'new-password', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' } }) }}
+                    {% include 'partials/_password_toggle.html.twig' with { shown: true } %}
                 </div>
                 {{ form_errors(signup.password) }}
                 <div class="u:flex u:flex-row u:space-x-4 u:my-4 u:px-8 js-password-strength">

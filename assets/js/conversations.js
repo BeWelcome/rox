@@ -4,6 +4,7 @@ import {initRequests} from './request-page';
 import {initInboxNav} from './conversations/inbox-nav';
 import {highlightSearch} from './conversations/search-highlight';
 import {initSearch} from './conversations/search';
+import {initStayFold} from './conversations/stay-fold';
 
 // The folder drop-down under the list title closes when clicking elsewhere.
 document.addEventListener('click', (event) => {
@@ -174,6 +175,7 @@ initList();
 initReply();
 initMessagePhotos();
 initBubblePhotos();
+initStayFold();
 highlightSearch();
 initSearch(() => {
     initList();
@@ -184,6 +186,7 @@ initSearch(() => {
 initInboxNav(() => {
     initReply();
     initRequests();
+    initStayFold();
     highlightSearch();
 });
 

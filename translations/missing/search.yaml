@@ -19,6 +19,9 @@ search.preview.full:
 search.preview.error:
     - 'This profile could not be loaded.'
     - Shown in the member preview of the search results when loading fails
+search.card.comments:
+    - '{count, plural, one {# comment} other {# comments}}'
+    - Number of comments of a member on the right of the name, in the search results. Copy/paste the English version and translate only the words.
 search.preview.comments:
     - '{count, plural, one {comment} other {comments}}'
     - After the number of comments in the member preview of the search results, e.g. "12 comments". Copy/paste the English version and translate only the words.
@@ -55,3 +58,21 @@ search.start.options:
 search.loading:
     - 'Searching…'
     - Shown over the search results while new results load
+search.filter.active.less:
+    - 'Last activity less than'
+    - Label of the select in the search options, followed by a duration such as 2 years or 1 month
+search.filter.active.less.2years:
+    - '2 years'
+    - Option of the select Last activity less than (search options)
+search.filter.active.less.1year:
+    - '1 year'
+    - Option of the select Last activity less than (search options)
+search.filter.active.less.6months:
+    - '6 months'
+    - Option of the select Last activity less than (search options)
+search.filter.active.less.2months:
+    - '2 months'
+    - Option of the select Last activity less than (search options)
+search.filter.active.less.1month:
+    - '1 month'
+    - Option of the select Last activity less than (search options)

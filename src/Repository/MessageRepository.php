@@ -9,6 +9,7 @@ use App\Doctrine\MessageResultSetMapping;
 use App\Doctrine\MessageStatusType;
 use App\Doctrine\SpamInfoType;
 use App\Dto\ReplyRate;
+use App\Entity\HostingRequest;
 use App\Entity\Member;
 use App\Entity\Message;
 use App\Service\MessageSearchIndex;
@@ -170,8 +171,13 @@ class MessageRepository extends EntityRepository
 
     /**
      * Hosting requests and invitations the member received (the first message of each conversation, no spam,
-     * drafts or messages still held back) and how many of them the member answered with any later message in
-     * that conversation. With $since only requests sent after that time count.
+     * drafts or messages still held back) and how many of them the member answered. With $since only requests
+     * sent after that time count.
+     *
+     * A request is answered when the member wrote any later message in that conversation or set its status
+     * (accepted, maybe, declined: a decline needs no message). An unanswered request doesn't count at all when
+     * the sender cancelled it, when it is younger than ReplyRate::GRACE_DAYS (the member still has time) or when
+     * its sender has been banned or suspended since.
      */
     public function getReplyRate(Member $member, ?DateTimeInterface $since = null): ReplyRate
     {
@@ -198,38 +204,61 @@ class MessageRepository extends EntityRepository
                 WITH RECURSIVE chain (member_id, root_id, id) AS (
                     SELECT m.receiver_id, m.id, m.id
                     FROM message m
+                    JOIN member s ON s.id = m.sender_id
                     WHERE m.receiver_id IN (:members)
                         AND m.parent_id IS NULL
                         AND m.request_id IS NOT NULL
                         AND m.folder NOT IN (:hiddenFolders)
                         AND m.status NOT IN (:notDelivered)
+                        AND s.Status NOT IN (:excludedSenders)
                         {$sinceCondition}
                     UNION
                     SELECT c.member_id, c.root_id, r.id
                     FROM message r
                     JOIN chain c ON r.parent_id = c.id
+                ),
+                written (member_id, root_id, wrote) AS (
+                    SELECT c.member_id, c.root_id,
+                        MAX(CASE WHEN m.sender_id = c.member_id AND m.id <> c.root_id AND m.status <> :draft THEN 1 ELSE 0 END)
+                    FROM chain c
+                    JOIN message m ON m.id = c.id
+                    GROUP BY c.member_id, c.root_id
+                ),
+                requests (member_id, answered, status, created) AS (
+                    SELECT w.member_id,
+                        CASE WHEN w.wrote = 1 OR rq.status IN (:answeredStatuses) THEN 1 ELSE 0 END,
+                        rq.status,
+                        root.created
+                    FROM written w
+                    JOIN message root ON root.id = w.root_id
+                    JOIN request rq ON rq.id = root.request_id
                 )
-                SELECT
-                    c.member_id,
-                    COUNT(DISTINCT c.root_id) AS received,
-                    COUNT(DISTINCT CASE
-                        WHEN m.sender_id = c.member_id AND m.id <> c.root_id AND m.status <> :draft THEN c.root_id
-                    END) AS answered
-                FROM chain c
-                JOIN message m ON m.id = c.id
-                GROUP BY c.member_id
+                SELECT member_id, COUNT(*) AS received, SUM(answered) AS answered
+                FROM requests
+                WHERE answered = 1 OR (status <> :cancelled AND created <= :graceEnd)
+                GROUP BY member_id
             SQL;
 
         $parameters = [
             'members' => $memberIds,
             'hiddenFolders' => [InFolderType::SPAM, InFolderType::DRAFT],
             'notDelivered' => [MessageStatusType::DRAFT, MessageStatusType::CHECK, MessageStatusType::FROZEN],
+            'excludedSenders' => [MemberStatusType::BANNED, MemberStatusType::SUSPENDED],
             'draft' => MessageStatusType::DRAFT,
+            'answeredStatuses' => [
+                HostingRequest::REQUEST_DECLINED,
+                HostingRequest::REQUEST_TENTATIVELY_ACCEPTED,
+                HostingRequest::REQUEST_ACCEPTED,
+            ],
+            'cancelled' => HostingRequest::REQUEST_CANCELLED,
+            'graceEnd' => new DateTimeImmutable('-' . ReplyRate::GRACE_DAYS . ' days')->format('Y-m-d H:i:s'),
         ];
         $types = [
             'members' => ArrayParameterType::INTEGER,
             'hiddenFolders' => ArrayParameterType::STRING,
             'notDelivered' => ArrayParameterType::STRING,
+            'excludedSenders' => ArrayParameterType::STRING,
+            'answeredStatuses' => ArrayParameterType::INTEGER,
         ];
         if (null !== $since) {
             $parameters['since'] = $since->format('Y-m-d H:i:s');

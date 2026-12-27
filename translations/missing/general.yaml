@@ -57,9 +57,9 @@ placeholder.password:
 error.password.blank:
     - You need to enter a password.
     - Error message shown in case the password field on signup and other places is empty.
-help.password:
-    - The password needs to be at least 6 characters long. But it is a good idea to choose a longer and complex password.
-    - Help text for the password field.
+help.password.min:
+    - The password needs to be at least 8 characters long. But it is a good idea to choose a longer and complex password.
+    - Help text for the password field on signup (the old key help.password said 6 characters, the form asks for 8)
 label.trips_notifications:
     - How often do you want to be informed about members visiting your area?
     - Label for the drop down for trips notifications.

@@ -126,6 +126,13 @@ class SearchFormType extends AbstractType
 
     public function preSubmit(FormEvent $event): void
     {
+        // Last activity: 3 months is no longer offered; an old link or form with it searches 6 months.
+        $data = $event->getData();
+        if (\is_array($data) && '3' === (string) ($data['last_active'] ?? '')) {
+            $data['last_active'] = '6';
+            $event->setData($data);
+        }
+
         $form = $event->getForm();
         if (!$form->has('resetOptions')) {
             $form
@@ -238,17 +245,18 @@ class SearchFormType extends AbstractType
                 'translation_domain' => 'messages',
             ])
             ->add('last_active', ChoiceType::class, [
-                'label' => 'search.filter.last.active',
+                // "Last activity less than" 2 years, 1 year, 6 months, 2 months, 1 month, then Anytime (new keys: the
+                // search.filter.last.login.* texts say "2 years ago"). 3 months was dropped: preSubmit() reads an old 3 as 6.
+                'label' => 'search.filter.active.less',
                 'autocomplete' => true,
                 'plugins' => [],
                 'choices' => [
-                    'search.filter.last.active.1month' => 1,
-                    'search.filter.last.active.2months' => 2,
-                    'search.filter.last.active.3months' => 3,
-                    'search.filter.last.active.6months' => 6,
-                    'search.filter.last.active.year' => 12,
-                    'search.filter.last.active.2years' => 24,
-                    'search.filter.last.active.all' => 2400,
+                    'search.filter.active.less.2years' => 24,
+                    'search.filter.active.less.1year' => 12,
+                    'search.filter.active.less.6months' => 6,
+                    'search.filter.active.less.2months' => 2,
+                    'search.filter.active.less.1month' => 1,
+                    'search.filter.last.login.all' => 2400,
                 ],
                 'translation_domain' => 'messages',
             ])

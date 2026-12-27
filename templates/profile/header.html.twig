@@ -138,9 +138,6 @@
               {{ member.visibleName != '' ? member.visibleName : member.Username }}
             {%- endif -%}
           </h1>
-          {# The occupation next to the name (the username says nothing more than the name) #}
-          {% set _occupation = (memberfields.Occupation ?? '')|striptags|trim %}
-          {% if _occupation %}<span class="p-pro__username p-pro__occupation">{{ _occupation }}</span>{% endif %}
         </div>
 
         {# Place and activity: one line on large screens, two on phones #}
@@ -172,7 +169,7 @@
             {% elseif _days <= 30 %}
               {{ 'profile.active.month'|trans }}
             {% else %}
-              {{ 'profile.last.activity'|trans }} {{ lastActivity.diffForHumans }}
+              {{ 'profile.active.ago'|trans({ ago: lastActivity.diffForHumans }) }}
             {% endif %}
             {%- if admin %} ({{ lastActivity|format_datetime() }}){% endif -%}
           </span>

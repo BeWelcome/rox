@@ -17,14 +17,18 @@
    panel closes: a cross on the right, like any drawer. #}
 {% set _goesBack = kind == 'preview' or app.request.query.get('back') %}
 <header class="c-contact-head">
+    {% set _backLabel = kind == 'preview' ? (app.request.query.get('back') starts with '/conversation' ? 'contact.conversation.back' : 'contact.trip.back')|trans : 'back'|trans %}
     {% if _goesBack %}
-    <button type="button" class="c-contact-head__back js-contact-back" aria-label="{{ 'back'|trans }}">
-        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+    {# The member's preview with a large picture: a round cross alone on the picture's top right, like the search
+       preview's (the words as its label); it goes back the same way #}
+    {% set _onPhoto = kind == 'preview' and (has_photo ?? false) %}
+    <button type="button" class="c-contact-head__back js-contact-back" aria-label="{{ _backLabel }}">
+        <i class="fas {{ _onPhoto ? 'fa-times' : 'fa-arrow-left' }}" aria-hidden="true"></i>
     </button>
     {% endif %}
     {% if kind == 'preview' %}
     {# From a conversation (its back path starts with /conversation) or from a trip #}
-    <p class="c-contact-head__backlabel">{{ (app.request.query.get('back') starts with '/conversation' ? 'contact.conversation.back' : 'contact.trip.back')|trans }}</p>
+    <p class="c-contact-head__backlabel" aria-hidden="true">{{ _backLabel }}</p>
     {% else %}
     {# No preview of a member who left, was banned or suspended (retired by data:retention too), for volunteers neither #}
     {% set _preview = kind == 'conversation' and (preview_in ?? null) and member.visibleToMembers ? path('search_member_preview', { username: member.username, embed: 1, in: preview_in, back: app.request.requestUri }) : null %}

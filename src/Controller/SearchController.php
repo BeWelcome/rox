@@ -10,6 +10,7 @@ use App\Entity\GalleryImage;
 use App\Entity\Group;
 use App\Entity\Leg;
 use App\Entity\Member;
+use App\Entity\MemberPhoto;
 use App\Entity\Preference;
 use App\Form\CustomDataClass\SearchFormRequest;
 use App\Form\SearchFormType;
@@ -235,6 +236,7 @@ class SearchController extends AbstractController
             'leg' => $leg,
             'comments_count' => $commentRepository->getCommentsCountMemberByQuality($member),
             'pictures' => $galleryImageRepository->getImagesForMember($member),
+            'has_photo' => $this->entityManager->getRepository(MemberPhoto::class)->count(['member' => $member]) > 0,
         ]);
     }
 }

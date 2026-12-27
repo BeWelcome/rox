@@ -65,15 +65,15 @@
     <section class="fp-hero">
         <div class="fp-wrap fp-hero__in">
             <div class="fp-hero__copy">
-                <p class="fp-badge"><i class="fas fa-heart" aria-hidden="true"></i> {{ 'frontpage.badge'|trans }}</p>
+                {# The official tagline, the one place where the hero says free #}
+                <p class="fp-badge"><i class="fas fa-heart" aria-hidden="true"></i> {{ 'frontpage.tagline'|trans }}</p>
                 <h1 class="fp-hero__title">
                     <span>{{ 'frontpage.title.stay'|trans }}</span>
-                    <span>{{ 'frontpage.title.host'|trans }}</span>
-                    <span class="fp-orange">{{ 'frontpage.title.free'|trans }}</span>
+                    <span class="fp-orange">{{ 'frontpage.title.host'|trans }}</span>
                 </h1>
                 <p class="fp-hero__lead">{{ 'frontpage.lead'|trans }}</p>
                 <div class="fp-hero__actions">
-                    <a class="fp-btn fp-btn--primary" href="{{ url('signup') }}">{{ 'frontpage.join.button'|trans }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <a class="fp-btn fp-btn--primary" href="{{ url('signup') }}">{{ 'frontpage.join.bewelcome'|trans }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     <a class="fp-btn fp-btn--light" href="#how">{{ 'frontpage.how'|trans }}</a>
                 </div>
                 <dl class="fp-hero__facts">
@@ -148,40 +148,23 @@
 
             <div class="fp-how__grid js-fp-how">
                 <article class="fp-step fp-step--wide">
-                    <div class="fp-step__art fp-map" aria-hidden="true">
-                        <div class="fp-map__tiles js-fp-map"></div>
-                        <div class="fp-map__search" data-at="0"><i class="fas fa-search"></i> <strong>Berlin</strong> · Nov 2–5 <span class="fp-map__chip"><i class="fas fa-home"></i> {{ 'frontpage.how.hosting'|trans }}</span></div>
-                        <span data-at="430" class="fp-pin fp-av fp-av--green" style="left: 18%; top: 38%;"><img src="{{ asset('images/avatars/2.webp') }}" alt=""></span>
-                        <span data-at="610" class="fp-pin fp-av fp-av--brown" style="left: 45%; top: 26%;"><img src="{{ asset('images/avatars/3.webp') }}" alt=""></span>
-                        <span data-at="790" class="fp-pin fp-av fp-av--purple" style="left: 34%; top: 53%;"><img src="{{ asset('images/avatars/8.webp') }}" alt=""></span>
-                        <span data-at="970" class="fp-pin fp-av fp-av--orange" style="left: 59%; top: 59%;"><img src="{{ asset('images/avatars/10.webp') }}" alt=""></span>
-                        <span data-at="1150" class="fp-pin fp-av fp-av--slate" style="left: 82%; top: 64%;"><img src="{{ asset('images/avatars/7.webp') }}" alt=""></span>
-                        <span data-at="1330" class="fp-pin fp-av fp-av--green" style="left: 72%; top: 40%;"><img src="{{ asset('images/avatars/11.webp') }}" alt=""></span>
-                        <div class="fp-map__card" data-at="1700"><span class="fp-av fp-av--green fp-av--big"><img src="{{ asset('images/avatars/2.webp') }}" alt=""></span><div><strong>Lena</strong><small>Kreuzberg · German, English</small></div><span class="fp-tag fp-tag--green"><i class="fas fa-thumbs-up"></i> 13</span></div>
-                    </div>
                     <div class="fp-step__text">
-                        <h3><span class="fp-num">1</span> {{ 'frontpage.how.search'|trans }}</h3>
+                        <h3><span class="fp-num">1</span> {{ 'frontpage.how.search.members'|trans }}</h3>
                         <p>{{ 'frontpage.how.search.with.comments'|trans }}</p>
                     </div>
+                    <div class="fp-step__art fp-results" aria-hidden="true">
+                        <div class="fp-map__search" data-at="0"><i class="fas fa-search"></i> <strong>Berlin</strong> · Nov 2–5 <span class="fp-map__chip"><i class="fas fa-home"></i> {{ 'frontpage.how.hosting'|trans }}</span></div>
+                        {% for _host in [['2', 'green', 'Lena', 'Kreuzberg · German, English', 13], ['3', 'brown', 'Tomás', 'Neukölln · Spanish, English', 8], ['8', 'purple', 'Mia', 'Prenzlauer Berg · German, French', 21]] %}
+                            <div class="fp-mini fp-results__row" data-at="{{ 400 + loop.index0 * 300 }}"><span class="fp-av fp-av--{{ _host[1] }}"><img src="{{ asset('images/avatars/' ~ _host[0] ~ '.webp') }}" alt=""></span><div><strong>{{ _host[2] }}</strong><small>{{ _host[3] }}</small></div><span class="fp-tag fp-tag--green"><i class="fas fa-thumbs-up"></i> {{ _host[4] }}</span></div>
+                        {% endfor %}
+                    </div>
                 </article>
 
                 <article class="fp-step">
-                    <div class="fp-step__art" aria-hidden="true">
-                        <div class="fp-mini">
-                            <div class="fp-mini__head"><span class="fp-av fp-av--purple fp-av--sm"><img src="{{ asset('images/avatars/5.webp') }}" alt=""></span><strong>{{ 'frontpage.how.trip.name'|trans }}</strong><span class="fp-tag fp-tag--orange"><i class="fas fa-globe"></i> {{ 'frontpage.how.trip.public'|trans }}</span></div>
-                            {% for _leg in [['Berlin', 'Nov 2 – 5'], ['Prague', 'Nov 5 – 8'], ['Vienna', 'Nov 8 – 11']] %}
-                                <div class="fp-mini__leg" data-at="{{ 300 + loop.index0 * 350 }}"><span class="fp-num fp-num--{{ loop.first ? 'on' : 'off' }}">{{ loop.index }}</span><strong>{{ _leg[0] }}</strong><small>{{ _leg[1] }}</small></div>
-                            {% endfor %}
-                        </div>
-                        <p class="fp-stackline"><span class="fp-stack"><span class="fp-av fp-av--green fp-av--sm" data-at="1500"><img src="{{ asset('images/avatars/2.webp') }}" alt=""></span><span class="fp-av fp-av--brown fp-av--sm" data-at="1700"><img src="{{ asset('images/avatars/9.webp') }}" alt=""></span><span class="fp-av fp-av--slate fp-av--sm" data-at="1900"><img src="{{ asset('images/avatars/11.webp') }}" alt=""></span></span> <span data-at="2100">{{ 'frontpage.how.trip.invited'|trans }}</span></p>
-                    </div>
                     <div class="fp-step__text">
-                        <h3><span class="fp-num">2</span> {{ 'frontpage.how.trip'|trans }}</h3>
-                        <p>{{ 'frontpage.how.trip.text'|trans }}</p>
+                        <h3><span class="fp-num">2</span> {{ 'frontpage.how.request'|trans }}</h3>
+                        <p>{{ 'frontpage.how.request.text'|trans }}</p>
                     </div>
-                </article>
-
-                <article class="fp-step">
                     <div class="fp-step__art" aria-hidden="true">
                         {# A conversation: the request, Tomás writes, Lena answers, accepted; new lines push the old ones up #}
                         <div class="fp-chat">
@@ -197,13 +180,29 @@
                             <p class="fp-accepted fp-chat__row" data-at="3700"><span class="fp-pill-green"><i class="fas fa-check"></i> {{ 'frontpage.how.request.accepted'|trans }}</span></p>
                         </div>
                     </div>
+                </article>
+
+                <article class="fp-step">
                     <div class="fp-step__text">
-                        <h3><span class="fp-num">3</span> {{ 'frontpage.how.request'|trans }}</h3>
-                        <p>{{ 'frontpage.how.request.text'|trans }}</p>
+                        <h3><span class="fp-num">3</span> {{ 'frontpage.how.trip'|trans }}</h3>
+                        <p>{{ 'frontpage.how.trip.text'|trans }}</p>
+                    </div>
+                    <div class="fp-step__art" aria-hidden="true">
+                        <div class="fp-mini">
+                            <div class="fp-mini__head"><span class="fp-av fp-av--purple fp-av--sm"><img src="{{ asset('images/avatars/5.webp') }}" alt=""></span><strong>{{ 'frontpage.how.trip.name'|trans }}</strong><span class="fp-tag fp-tag--orange"><i class="fas fa-globe"></i> {{ 'frontpage.how.trip.public'|trans }}</span></div>
+                            {% for _leg in [['Berlin', 'Nov 2 – 5'], ['Prague', 'Nov 5 – 8'], ['Vienna', 'Nov 8 – 11']] %}
+                                <div class="fp-mini__leg" data-at="{{ 300 + loop.index0 * 350 }}"><span class="fp-num fp-num--{{ loop.first ? 'on' : 'off' }}">{{ loop.index }}</span><strong>{{ _leg[0] }}</strong><small>{{ _leg[1] }}</small></div>
+                            {% endfor %}
+                        </div>
+                        <p class="fp-stackline"><span class="fp-stack"><span class="fp-av fp-av--green fp-av--sm" data-at="1500"><img src="{{ asset('images/avatars/2.webp') }}" alt=""></span><span class="fp-av fp-av--brown fp-av--sm" data-at="1700"><img src="{{ asset('images/avatars/9.webp') }}" alt=""></span><span class="fp-av fp-av--slate fp-av--sm" data-at="1900"><img src="{{ asset('images/avatars/11.webp') }}" alt=""></span></span> <span data-at="2100">{{ 'frontpage.how.trip.invited'|trans }}</span></p>
                     </div>
                 </article>
 
                 <article class="fp-step">
+                    <div class="fp-step__text">
+                        <h3><span class="fp-num">4</span> {{ 'frontpage.how.meet'|trans }}</h3>
+                        <p>{{ 'frontpage.how.meet.text'|trans }}</p>
+                    </div>
                     <div class="fp-step__art" aria-hidden="true">
                         {% for _event in [['2', 'frontpage.how.meet.picnic', 12], ['9', 'frontpage.how.meet.cafe', 7]] %}
                             <div class="fp-mini fp-event" data-at="{{ loop.index0 * 450 }}">
@@ -212,23 +211,19 @@
                             </div>
                         {% endfor %}
                     </div>
-                    <div class="fp-step__text">
-                        <h3><span class="fp-num">4</span> {{ 'frontpage.how.meet'|trans }}</h3>
-                        <p>{{ 'frontpage.how.meet.text'|trans }}</p>
-                    </div>
                 </article>
 
                 <article class="fp-step">
+                    <div class="fp-step__text">
+                        <h3><span class="fp-num">5</span> {{ 'frontpage.how.trust'|trans }}</h3>
+                        <p>{{ 'frontpage.how.trust.with.comments'|trans }}</p>
+                    </div>
                     <div class="fp-step__art" aria-hidden="true">
                         <div class="fp-mini" data-at="0">
                             <div class="fp-mini__head"><span class="fp-av fp-av--brown fp-av--sm"><img src="{{ asset('images/avatars/3.webp') }}" alt=""></span><strong>Tomás</strong><span class="fp-tag fp-tag--green" data-at="1300"><i class="fas fa-thumbs-up"></i> {{ 'frontpage.how.trust.positive'|trans }}</span></div>
                             <p class="fp-mini__msg" data-at="400">“{{ 'frontpage.how.trust.quote'|trans }}”</p>
                         </div>
                         <p class="fp-center" data-at="1000"><span class="fp-tag fp-tag--green"><i class="fas fa-thumbs-up"></i> <span class="js-fp-tick" data-count="13" data-start="1000">13</span></span> <span class="fp-tag">− 1</span></p>
-                    </div>
-                    <div class="fp-step__text">
-                        <h3><span class="fp-num">5</span> {{ 'frontpage.how.trust'|trans }}</h3>
-                        <p>{{ 'frontpage.how.trust.with.comments'|trans }}</p>
                     </div>
                 </article>
             </div>
@@ -261,7 +256,7 @@
                     <span class="fp-stack fp-stack--big" aria-hidden="true"><span class="fp-av fp-av--brown"><img src="{{ asset('images/avatars/2.webp') }}" alt=""></span><span class="fp-av fp-av--purple"><img src="{{ asset('images/avatars/10.webp') }}" alt=""></span><span class="fp-av fp-av--slate"><img src="{{ asset('images/avatars/8.webp') }}" alt=""></span><span class="fp-av"><img src="{{ asset('images/avatars/1.webp') }}" alt=""></span><span class="fp-av"><img src="{{ asset('images/avatars/7.webp') }}" alt=""></span></span>
                     <h2 class="fp-h2">{{ 'frontpage.last.title'|trans }} <span class="fp-orange">{{ 'frontpage.last.world'|trans }}</span></h2>
                     <p>{{ 'frontpage.last.text'|trans }}</p>
-                    <a class="fp-btn fp-btn--primary" href="{{ url('signup') }}">{{ 'frontpage.last.join'|trans }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    <a class="fp-btn fp-btn--primary" href="{{ url('signup') }}">{{ 'frontpage.join.bewelcome'|trans }} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
                 <img class="fp-last__photo" src="{{ asset(images[3].high) }}" srcset="{{ asset(images[3].high) }} 1200w, {{ asset(images[3].low) }} 576w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy">
             </div>

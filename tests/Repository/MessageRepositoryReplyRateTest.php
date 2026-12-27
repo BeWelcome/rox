@@ -2,7 +2,9 @@
 
 namespace App\Tests\Repository;
 
+use App\Doctrine\MemberStatusType;
 use App\Dto\ReplyRate;
+use App\Entity\HostingRequest;
 use App\Entity\Member;
 use App\Entity\Message;
 use App\Repository\MessageRepository;
@@ -90,6 +92,31 @@ class MessageRepositoryReplyRateTest extends KernelTestCase
         self::assertSame(2, $replyRate->answered);
     }
 
+    public function testTheRequestStatusAnswersAndCancelledFreshOrBannedRequestsDontCount(): void
+    {
+        // declined and accepted with the buttons, no message
+        $this->message($this->guest, $this->host, $this->request(HostingRequest::REQUEST_DECLINED), created: '-1 month');
+        $this->message($this->guest, $this->host, $this->request(HostingRequest::REQUEST_ACCEPTED), created: '-1 month');
+
+        // cancelled by the guest before the host answered
+        $this->message($this->guest, $this->host, $this->request(HostingRequest::REQUEST_CANCELLED), created: '-1 month');
+
+        // sent two days ago, the host still has time
+        $this->message($this->guest, $this->host, $this->request(), created: '-2 days');
+
+        // sent ten days ago and still unanswered
+        $this->message($this->guest, $this->host, $this->request(), created: '-10 days');
+
+        // sent by a member banned since
+        $this->message($this->otherGuest, $this->host, $this->request(), created: '-1 month');
+        $this->connection->update('member', ['Status' => MemberStatusType::BANNED], ['id' => $this->otherGuest]);
+
+        $replyRate = $this->replyRate($this->host);
+
+        self::assertSame(3, $replyRate->received);
+        self::assertSame(2, $replyRate->answered);
+    }
+
     public function testTwigFunctionReturnsTheReplyRate(): void
     {
         $this->createConversations();
@@ -124,8 +151,8 @@ class MessageRepositoryReplyRateTest extends KernelTestCase
         $followUp = $this->message($this->otherGuest, $this->host, $this->request(), $request);
         $this->message($this->host, $this->otherGuest, $this->request(), $followUp);
 
-        // request the host only drafted an answer to
-        $request = $this->message($this->otherGuest, $this->host, $this->request());
+        // request the host only drafted an answer to, a month ago (older than the grace days)
+        $request = $this->message($this->otherGuest, $this->host, $this->request(), created: '-1 month');
         $this->message($this->host, $this->otherGuest, $this->request(), $request, status: 'Draft');
 
         // request that ended up as spam
@@ -142,12 +169,12 @@ class MessageRepositoryReplyRateTest extends KernelTestCase
         $this->message($this->guest, $this->host, $this->request(), $request);
     }
 
-    private function request(): int
+    private function request(int $status = HostingRequest::REQUEST_OPEN): int
     {
         $this->connection->insert('request', [
             'arrival' => new DateTimeImmutable('+1 month')->format('Y-m-d H:i:s'),
             'number_of_travellers' => 1,
-            'status' => 0,
+            'status' => $status,
             'created' => new DateTimeImmutable()->format('Y-m-d H:i:s'),
         ]);
 

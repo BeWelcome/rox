@@ -142,8 +142,8 @@ class SearchAdapter implements AdapterInterface
         $replyRates = $messageRepository->getReplyRates($memberIds, new DateTimeImmutable('-12 months'));
 
         return array_map(
-            static fn (MemberSearchResult $result): MemberSearchResult => $result->withReplyRate(
-                ($replyRates[$result->member->getId()] ?? null)?->getShownPercentage()
+            static fn (MemberSearchResult $result): MemberSearchResult => $result->withReplyLevel(
+                ($replyRates[$result->member->getId()] ?? null)?->getShownLevel()
             ),
             $results
         );

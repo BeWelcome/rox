@@ -15092,9 +15092,9 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .p-search-preview__hero-count i, .p-search-preview__hero-count svg { font-size: 0.75rem; }
 
 /* The member's preview in the side panel (from a conversation or a trip) with a large picture: no band with
-   "Back to the conversation", only the round back arrow on the picture's right */
+   "Back to the conversation", only the round back arrow on the picture's top left */
 .c-contact--preview { position: relative; }
-.c-contact--preview:has(.p-search-preview__hero) .c-contact-head { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 5; padding: 0; border: 0; background: none; }
+.c-contact--preview:has(.p-search-preview__hero) .c-contact-head { position: absolute; top: 0.75rem; left: 0.75rem; z-index: 5; padding: 0; border: 0; background: none; }
 .c-contact--preview:has(.p-search-preview__hero) .c-contact-head__backlabel { display: none; }
 .c-contact--preview:has(.p-search-preview__hero) .c-contact-head__back { border: 0; background: rgba(255, 255, 255, 0.92); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25); }
 

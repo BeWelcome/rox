@@ -19,7 +19,7 @@
 <header class="c-contact-head">
     {% set _backLabel = kind == 'preview' ? (app.request.query.get('back') starts with '/conversation' ? 'contact.conversation.back' : 'contact.trip.back')|trans : 'back'|trans %}
     {% if _goesBack %}
-    {# The member's preview with a large picture: the arrow alone, round on the picture's right (the words as its label) #}
+    {# The member's preview with a large picture: the arrow alone, round on the picture's top left (the words as its label) #}
     <button type="button" class="c-contact-head__back js-contact-back" aria-label="{{ _backLabel }}">
         <i class="fas fa-arrow-left" aria-hidden="true"></i>
     </button>

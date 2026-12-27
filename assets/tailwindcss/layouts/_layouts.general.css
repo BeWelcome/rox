@@ -15092,11 +15092,15 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .p-search-preview__hero-count i, .p-search-preview__hero-count svg { font-size: 0.75rem; }
 
 /* The member's preview in the side panel (from a conversation or a trip) with a large picture: no band with
-   "Back to the conversation", only the round back arrow on the picture's top left */
+   "Back to the conversation", only a round cross on the picture's top right, as in the search preview */
 .c-contact--preview { position: relative; }
-.c-contact--preview:has(.p-search-preview__hero) .c-contact-head { position: absolute; top: 0.75rem; left: 0.75rem; z-index: 5; padding: 0; border: 0; background: none; }
+.c-contact--preview:has(.p-search-preview__hero) .c-contact-head { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 5; padding: 0; border: 0; background: none; }
 .c-contact--preview:has(.p-search-preview__hero) .c-contact-head__backlabel { display: none; }
-.c-contact--preview:has(.p-search-preview__hero) .c-contact-head__back { border: 0; background: rgba(255, 255, 255, 0.92); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25); }
+.c-contact--preview:has(.p-search-preview__hero) .c-contact-head__back { width: 2.25rem; height: 2.25rem; border: 0; background: rgba(255, 255, 255, 0.92); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18); color: #0f172a; }
+.c-contact--preview:has(.p-search-preview__hero) .c-contact-head__back:hover { background: #fff; color: #c2410c; }
+@media (max-width: 767.98px) {
+  .c-contact--preview:has(.p-search-preview__hero) .c-contact-head__back { width: 2rem; height: 2rem; }
+}
 
 /* Member preview: no elastic bounce past the top or bottom (drawer, phone sheet and side panel) */
 .p-search-preview__body,

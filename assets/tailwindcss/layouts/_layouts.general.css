@@ -15097,3 +15097,8 @@ a.p-cmt__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .c-contact--preview:has(.p-search-preview__hero) .c-contact-head { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 5; padding: 0; border: 0; background: none; }
 .c-contact--preview:has(.p-search-preview__hero) .c-contact-head__backlabel { display: none; }
 .c-contact--preview:has(.p-search-preview__hero) .c-contact-head__back { border: 0; background: rgba(255, 255, 255, 0.92); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25); }
+
+/* Member preview: no elastic bounce past the top or bottom (drawer, phone sheet and side panel) */
+.p-search-preview__body,
+html:has(.c-contact--preview),
+html:has(.c-contact--preview) body { overscroll-behavior: none; }

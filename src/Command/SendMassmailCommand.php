@@ -111,7 +111,7 @@ class SendMassmailCommand extends Command
                         ->setUnsubscribeKey($unsubscribeKey)
                     ;
                     ++$sent;
-                } catch (UntranslatedNewsletterException|DbalException $e) {
+                } catch (UntranslatedNewsletterException | DbalException $e) {
                     // Leave the message on ToSend so the next run tries again, and stop the batch.
                     $io->error('Sending stopped, the message stays queued: ' . $e->getMessage());
                     $failed = true;

@@ -12,6 +12,7 @@ use App\Service\Mailer;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 
 class SendMassmailCommandTest extends TestCase
@@ -47,6 +48,35 @@ class SendMassmailCommandTest extends TestCase
         $this->assertSame(1, $exitCode);
         $this->assertSame('Sent', $first->getStatus());
         $this->assertSame('ToSend', $second->getStatus());
+    }
+
+    public function testSendsAllMessagesAndSucceeds(): void
+    {
+        $newsletter = $this->createStub(Newsletter::class);
+        $newsletter->method('getId')->willReturn(1);
+        $newsletter->method('getTranslations')->willReturn([['body' => 'Hello']]);
+
+        $first = $this->createBroadcastMessage($newsletter);
+        $second = $this->createBroadcastMessage($newsletter);
+
+        $repository = $this->createStub(EntityRepository::class);
+        $repository->method('findBy')->willReturn([$first, $second]);
+
+        $entityManager = $this->createMock(EntityManagerInterface::class);
+        $entityManager->method('getRepository')->willReturn($repository);
+        $entityManager->expects($this->once())->method('flush');
+
+        $mailer = $this->createMock(Mailer::class);
+        $mailer->expects($this->exactly(2))
+            ->method('sendNewsletterEmail')
+            ->willReturn(true);
+
+        $tester = new CommandTester(new SendMassmailCommand($entityManager, $mailer, 100));
+        $exitCode = $tester->execute([]);
+
+        $this->assertSame(Command::SUCCESS, $exitCode);
+        $this->assertSame('Sent', $first->getStatus());
+        $this->assertSame('Sent', $second->getStatus());
     }
 
     private function createBroadcastMessage(Newsletter $newsletter): BroadcastMessage

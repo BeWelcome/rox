@@ -9,6 +9,7 @@ use App\Entity\Member;
 use App\Entity\Newsletter;
 use App\Exception\UntranslatedNewsletterException;
 use App\Service\Mailer;
+use Doctrine\DBAL\Exception;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
 use PHPUnit\Framework\TestCase;
@@ -101,7 +102,7 @@ class SendMassmailCommandTest extends TestCase
             ->method('sendNewsletterEmail')
             ->willReturnOnConsecutiveCalls(
                 true,
-                $this->throwException(new \Doctrine\DBAL\Exception('connection lost'))
+                $this->throwException(new Exception('connection lost'))
             );
 
         $tester = new CommandTester(new SendMassmailCommand($entityManager, $mailer, 100));

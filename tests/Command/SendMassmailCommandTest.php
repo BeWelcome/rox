@@ -79,6 +79,39 @@ class SendMassmailCommandTest extends TestCase
         $this->assertSame('Sent', $second->getStatus());
     }
 
+    public function testDatabaseErrorKeepsMessageQueuedAndFails(): void
+    {
+        $newsletter = $this->createStub(Newsletter::class);
+        $newsletter->method('getId')->willReturn(1);
+        $newsletter->method('getTranslations')->willReturn([['body' => 'Hello']]);
+
+        $first = $this->createBroadcastMessage($newsletter);
+        $second = $this->createBroadcastMessage($newsletter);
+
+        $repository = $this->createStub(EntityRepository::class);
+        $repository->method('findBy')->willReturn([$first, $second]);
+
+        $entityManager = $this->createMock(EntityManagerInterface::class);
+        $entityManager->method('getRepository')->willReturn($repository);
+        // The message sent before the failure must be saved, so nobody gets it twice.
+        $entityManager->expects($this->once())->method('flush');
+
+        $mailer = $this->createMock(Mailer::class);
+        $mailer->expects($this->exactly(2))
+            ->method('sendNewsletterEmail')
+            ->willReturnOnConsecutiveCalls(
+                true,
+                $this->throwException(new \Doctrine\DBAL\Exception('connection lost'))
+            );
+
+        $tester = new CommandTester(new SendMassmailCommand($entityManager, $mailer, 100));
+        $exitCode = $tester->execute([]);
+
+        $this->assertSame(1, $exitCode);
+        $this->assertSame('Sent', $first->getStatus());
+        $this->assertSame('ToSend', $second->getStatus());
+    }
+
     private function createBroadcastMessage(Newsletter $newsletter): BroadcastMessage
     {
         $receiver = $this->createStub(Member::class);

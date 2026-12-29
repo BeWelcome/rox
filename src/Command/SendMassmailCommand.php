@@ -5,7 +5,9 @@ namespace App\Command;
 use App\Doctrine\MemberStatusType;
 use App\Entity\BroadcastMessage;
 use App\Entity\Newsletter;
+use App\Exception\UntranslatedNewsletterException;
 use App\Service\Mailer;
+use Doctrine\DBAL\Exception as DbalException;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use Symfony\Component\Console\Command\Command;
@@ -41,6 +43,9 @@ class SendMassmailCommand extends Command
         ;
     }
 
+    /**
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);
@@ -62,6 +67,7 @@ class SendMassmailCommand extends Command
 
         $sent = 0;
         $lastBroadcastId = 0;
+        $failed = false;
         if (!empty($scheduledBroadcastMessages)) {
             /** @var BroadcastMessage $scheduled */
             foreach ($scheduledBroadcastMessages as $scheduled) {
@@ -105,6 +111,12 @@ class SendMassmailCommand extends Command
                         ->setUnsubscribeKey($unsubscribeKey)
                     ;
                     ++$sent;
+                } catch (UntranslatedNewsletterException | DbalException $e) {
+                    // Leave the message on ToSend so the next run tries again, and stop the batch.
+                    $io->error('Sending stopped, the message stays queued: ' . $e->getMessage());
+                    $failed = true;
+
+                    break;
                 } catch (Exception $e) {
                     $io->error('Message Frozen: ' . $e->getMessage());
                     $scheduled->setStatus('Freeze');
@@ -112,6 +124,12 @@ class SendMassmailCommand extends Command
                 $this->entityManager->persist($scheduled);
             }
             $this->entityManager->flush();
+        }
+
+        if ($failed) {
+            $io->warning(sprintf('Sent %d messages before the failure', $sent));
+
+            return Command::FAILURE;
         }
 
         $io->success(sprintf('Sent %d messages', $sent));
